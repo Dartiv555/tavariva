@@ -1,0 +1,5 @@
+tv_service_forms.own:
+  title: 'Zwroty i reklamacje'
+  route_name: tv_service_forms.own
+  base_route: entity.user.canonical
+  weight: 12

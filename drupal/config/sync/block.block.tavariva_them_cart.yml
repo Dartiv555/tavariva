@@ -1,0 +1,24 @@
+uuid: 5eaa027b-9062-4915-85c5-cbb195dbfa7c
+langcode: pl
+status: true
+dependencies:
+  module:
+    - commerce_cart
+  theme:
+    - tavariva_them
+_core:
+  default_config_hash: SsR9LWyL7Zze5TVV8z_GyOhps5fXKa-bN09wQG-IgrE
+id: tavariva_them_cart
+theme: tavariva_them
+region: header_actions
+weight: 0
+provider: null
+plugin: commerce_cart
+settings:
+  id: commerce_cart
+  label: Cart
+  label_display: '0'
+  provider: commerce_cart
+  dropdown: true
+  show_if_empty: true
+visibility: {  }

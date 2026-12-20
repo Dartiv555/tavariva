@@ -1,0 +1,25 @@
+uuid: 1cfcf337-1efa-4343-b81e-8aa82aa5ad7b
+langcode: pl
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.default
+    - field.storage.commerce_product.field_brand
+    - taxonomy.vocabulary.tv_brands
+id: commerce_product.default.field_brand
+field_name: field_brand
+entity_type: commerce_product
+bundle: default
+label: Marka
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      tv_brands: tv_brands
+    auto_create: true
+field_type: entity_reference

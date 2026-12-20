@@ -1,0 +1,8 @@
+name: Tavariva ERLI
+type: module
+description: 'ERLI Shop API adapter with offer snapshots and cursor-based order downloads.'
+package: Tavariva Marketplaces
+core_version_requirement: ^11.5 || ^12
+version: 1.0.0
+dependencies:
+  - tv_marketplace:tv_marketplace

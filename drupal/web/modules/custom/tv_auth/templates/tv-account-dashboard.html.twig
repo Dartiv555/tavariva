@@ -1,0 +1,11 @@
+<div class="tv-account-dashboard">
+  <section class="tv-account-welcome"><p class="tv-account-eyebrow">{{ 'DOBRZE CIĘ WIDZIEĆ'|t }}</p><h2>{{ 'Cześć, @name!'|t({'@name': summary.name}) }}</h2><p>{{ 'Tutaj sprawdzisz zakupy, zapiszesz adres i zadbasz o swoje konto.'|t }}</p><a class="tv-account-button" href="{{ path('view.tavariva_catalog.page_1') }}">{{ 'Przejdź do sklepu'|t }} →</a></section>
+  <div class="tv-account-shortcuts">
+    {% for key, title in {'orders': 'Zamówienia', 'addresses': 'Adresy', 'settings': 'Dane konta'} %}{% if summary.links[key] %}<div class="tv-account-shortcut"><span class="tv-account-shortcut__symbol" aria-hidden="true">{{ loop.index == 1 ? '▤' : (loop.index == 2 ? '⌂' : '⚙') }}</span><h3>{{ title|t }}</h3>{% if key == 'orders' %}<p>{{ 'Liczba złożonych zamówień: @count'|t({'@count': summary.orders_count}) }}</p>{% elseif key == 'addresses' %}<p>{{ 'Wygodnie uzupełnij dane do kolejnego zakupu.'|t }}</p>{% else %}<p>{{ 'Zmień e-mail, hasło i swoje preferencje.'|t }}</p>{% endif %}{{ summary.links[key] }}</div>{% endif %}{% endfor %}
+  </div>
+  <section class="tv-account-card"><div class="tv-account-section-heading"><h2>{{ 'Ostatnie zamówienia'|t }}</h2>{% if summary.links.orders %}{{ summary.links.orders }}{% endif %}</div>
+    {% if summary.orders %}<ul class="tv-account-recent">{% for order in summary.orders %}<li><div><a href="{{ order.url }}">{{ 'Zamówienie nr @number'|t({'@number': order.number}) }}</a><span>{{ order.date }}</span></div><span class="tv-account-badge">{{ order.status }}</span><strong>{{ order.total|commerce_price_format }}</strong></li>{% endfor %}</ul>
+    {% else %}<div class="tv-account-empty"><h3>{{ 'Twoje zakupy pojawią się tutaj'|t }}</h3><p>{{ 'Po złożeniu zamówienia na tym koncie zobaczysz jego status i szczegóły.'|t }}</p><a href="{{ path('view.tavariva_catalog.page_1') }}">{{ 'Odkryj produkty'|t }} →</a></div>{% endif %}
+  </section>
+  <section class="tv-account-card"><h2>{{ 'Twoje dane kontaktowe'|t }}</h2><dl class="tv-account-contact"><div><dt>{{ 'Adres e-mail'|t }}</dt><dd>{{ summary.email }}</dd></div><div><dt>{{ 'Konto od'|t }}</dt><dd>{{ summary.since }}</dd></div></dl>{% if summary.links.settings %}{{ summary.links.settings }}{% endif %}</section>
+</div>

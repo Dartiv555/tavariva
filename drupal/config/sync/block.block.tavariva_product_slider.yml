@@ -1,0 +1,73 @@
+uuid: 9223235c-fd6c-4d11-b1aa-c6d96fe6113a
+langcode: pl
+status: true
+dependencies:
+  content:
+    - 'commerce_product:default:4c3a8411-3d77-4f41-8b96-804c49441576'
+    - 'commerce_product:default:d79f4d5b-e8c2-4cc3-83d4-cc5e42f834af'
+  module:
+    - hs_slider
+    - system
+    - tv_merchandising
+  theme:
+    - tavariva_them
+id: tavariva_product_slider
+theme: tavariva_them
+region: hero
+weight: 0
+provider: null
+plugin: hs_slider
+settings:
+  id: hs_slider
+  label: 'Slider produktów Tavariva'
+  label_display: ''
+  provider: hs_slider
+  gradient:
+    enabled: true
+    start_color: '#14253d'
+    end_color: '#14253d'
+    start_opacity: 91
+    end_opacity: 12
+    mobile_end_opacity: 65
+    angle: 90
+  effect: fade
+  duration: 600
+  autoplay: false
+  interval: 6000
+  heading_tag: p
+  slides:
+    -
+      product_uuid: 4c3a8411-3d77-4f41-8b96-804c49441576
+      product_link: true
+      enabled: true
+      image_media: 0
+      mobile_image_media: 0
+      badge: 'Wybrane dla Ciebie'
+      title: ''
+      highlight: ''
+      description: ''
+      primary_label: 'Zobacz produkt'
+      primary_url: ''
+      secondary_label: ''
+      secondary_url: ''
+      position: center
+    -
+      product_uuid: d79f4d5b-e8c2-4cc3-83d4-cc5e42f834af
+      product_link: true
+      enabled: true
+      image_media: 0
+      mobile_image_media: 0
+      badge: 'Wybrane dla Ciebie'
+      title: ''
+      highlight: ''
+      description: ''
+      primary_label: 'Zobacz produkt'
+      primary_url: ''
+      secondary_label: ''
+      secondary_url: ''
+      position: center
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

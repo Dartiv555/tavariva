@@ -1,0 +1,15 @@
+import stock csv:
+  title: 'Import stanów magazynowych CSV'
+  description: 'Dostęp do importu CSV i zmiana stanów wariantów.'
+  restrict access: true
+import variation prices csv:
+  title: 'Import cen wariantów CSV'
+  description: 'Zmiana pola Price wariantów. Wymaga również uprawnienia do importu stanów magazynowych CSV.'
+  restrict access: true
+access own customer prices:
+  title: 'Dostęp do własnych cen i klucza API'
+  description: 'Podgląd i pobieranie wyłącznie własnych cen grupowych brutto oraz generowanie klucza odczytu.'
+  restrict access: true
+administer customer price feeds:
+  title: 'Konfiguracja udostępniania cenników klientom'
+  restrict access: true

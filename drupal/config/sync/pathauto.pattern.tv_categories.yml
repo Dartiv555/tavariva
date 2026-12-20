@@ -1,0 +1,23 @@
+uuid: f31bfdde-1d62-4ed9-9c32-32b1f6749e07
+langcode: pl
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.tv_categories
+  module:
+    - taxonomy
+id: tv_categories
+label: 'Kategorie Tavariva'
+type: 'canonical_entities:taxonomy_term'
+pattern: '/kategorie/[term:name]'
+selection_criteria:
+  15cd44b5-bb6f-4675-a540-afce6bb7709d:
+    id: 'entity_bundle:taxonomy_term'
+    negate: false
+    context_mapping:
+      taxonomy_term: taxonomy_term
+    bundles:
+      tv_categories: tv_categories
+selection_logic: and
+weight: 0
+relationships: {  }

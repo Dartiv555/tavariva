@@ -1,0 +1,22 @@
+uuid: e8f80b8b-135f-467d-b664-880cb9ab3b05
+langcode: pl
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - tavariva_admin
+_core:
+  default_config_hash: RRrFE37qC-3IdwVk1A0jQLfg_paetHryx4JKd2lPiWk
+id: tavariva_admin_content
+theme: tavariva_admin
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Zawartość główna'
+  label_display: '0'
+  provider: system
+visibility: {  }

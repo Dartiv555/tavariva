@@ -1,0 +1,11 @@
+uuid: 0fa8438d-4ef8-475a-8850-e1ec82564861
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_promotion
+id: commerce_promotion.token
+label: Token
+description: null
+targetEntityType: commerce_promotion
+cache: true

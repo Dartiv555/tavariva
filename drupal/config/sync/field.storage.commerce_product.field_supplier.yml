@@ -1,0 +1,21 @@
+uuid: 86a1cc01-c626-4507-bf06-6386008a7129
+langcode: pl
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product.field_supplier
+field_name: field_supplier
+entity_type: commerce_product
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

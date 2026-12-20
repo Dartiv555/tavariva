@@ -1,0 +1,26 @@
+.tv-footer { margin-top: 4rem; background: #fff; color: #334155; }
+.tv-footer__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; padding: 3rem 0 2.5rem; }
+.tv-footer h2 { margin: 0 0 1rem; color: #0f172a; font-size: .9rem; font-weight: 750; }
+.tv-footer ul { display: grid; gap: .75rem; list-style: none; margin: 0; padding: 0; }
+.tv-footer a, .tv-footer button { color: #334155; text-decoration: none; font-size: .875rem; }
+.tv-footer button { border: 0; background: transparent; padding: 0; font: inherit; font-size: .875rem; text-align: left; cursor: pointer; }
+.tv-footer a:hover, .tv-footer button:hover { color: #114b7a; text-decoration: underline; }
+.tv-footer .tv-logo { color: #0f172a; font-size: 1.2rem; }
+.tv-footer__description { max-width: 20rem; margin: 1rem 0; color: #475569; font-size: .875rem; line-height: 1.75; }
+.tv-footer__seller { font-size: .8rem; color: #64748b; line-height: 1.65; }
+.tv-footer__bottom { display: flex; justify-content: space-between; gap: 1rem; padding: 1.4rem 0; border-top: 1px solid #f1f5f9; color: #64748b; font-size: .75rem; }
+.tv-information { max-width: 54rem; padding-bottom: 2rem; font-size: 1rem; line-height: 1.85; }
+.tv-information h2 { font-size: 1.3rem; line-height: 1.4; margin-top: 2rem; }
+.tv-draft-notice { border: 1px solid #f5c27b; background: #fffbeb; color: #78350f; padding: 1rem 1.25rem; border-radius: .6rem; }
+.tv-seller-details { border-bottom: 1px solid #e2e8f0; padding-bottom: 1.5rem; }
+.tv-service-form { max-width: 48rem; padding: 1.5rem; background: #fff; border: 1px solid #e2e8f0; border-radius: .8rem; }
+.tv-service-form > .form-item { margin-block: 1.25rem; }
+.tv-service-form label { display: block; font-weight: 650; margin-bottom: .4rem; }
+.tv-service-form input[type=text], .tv-service-form input[type=email], .tv-service-form input[type=date], .tv-service-form textarea { width: 100%; max-width: 100%; padding: .8rem; border: 1px solid #94a3b8; border-radius: .45rem; font: inherit; }
+.tv-service-form input[type=checkbox] + label { display: inline; font-weight: 500; }
+.tv-service-link { display: inline-block; margin: 1rem 1rem 0 0; color: #114b7a; text-decoration: underline; }
+.tv-form-trap { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.klaro { --green1: #114b7a; --green2: #114b7a; --green3: #e8f0f7; --font-family: system-ui, sans-serif; }
+.klaro .cookie-notice button, .klaro .cookie-modal button { min-height: 2.75rem; }
+@media (max-width: 65rem) { .tv-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 38rem) { .tv-footer__grid { grid-template-columns: 1fr; gap: 2rem; } .tv-footer__bottom { flex-direction: column; gap: 0; } .tv-service-form { padding: 1rem; } }

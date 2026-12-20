@@ -1,0 +1,13 @@
+uuid: a708aa63-e646-4438-b94c-97ee027b3103
+langcode: pl
+status: true
+dependencies:
+  module:
+    - commerce_shipping
+_core:
+  default_config_hash: G40vv9Xuc6Jt1V5H0UcORDW-EUbERkckHwBYkH7mG_Y
+id: commerce_shipment.user
+label: Użytkownik
+description: null
+targetEntityType: commerce_shipment
+cache: true

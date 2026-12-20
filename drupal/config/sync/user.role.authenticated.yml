@@ -1,0 +1,41 @@
+uuid: d043bccc-a0ec-4dcb-9fec-61b16066d180
+langcode: pl
+status: true
+dependencies:
+  config:
+    - filter.format.basic_html
+    - filter.format.webform_default
+  module:
+    - commerce_checkout
+    - commerce_order
+    - commerce_payment
+    - commerce_product
+    - commerce_shipping
+    - file
+    - filter
+    - klaro
+    - media
+    - profile
+    - system
+_core:
+  default_config_hash: wkW7P5A53YhGmsgamrmTbfwpZrqdnPYiJdoAZQtdmJg
+id: authenticated
+label: 'Użytkownik uwierzytelniony'
+weight: 1
+is_admin: false
+permissions:
+  - 'access checkout'
+  - 'access content'
+  - 'create customer profile'
+  - 'delete own customer profile'
+  - 'delete own files'
+  - 'manage own commerce_payment_method'
+  - 'update own customer profile'
+  - 'use klaro'
+  - 'use text format basic_html'
+  - 'use text format webform_default'
+  - 'view commerce_product'
+  - 'view commerce_shipping_method'
+  - 'view media'
+  - 'view own commerce_order'
+  - 'view own customer profile'

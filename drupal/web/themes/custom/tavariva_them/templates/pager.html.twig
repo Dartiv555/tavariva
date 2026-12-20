@@ -1,0 +1,14 @@
+{% if items %}
+<nav class="pager tv-pager" aria-labelledby="{{ heading_id }}">
+  <{{ pagination_heading_level }} id="{{ heading_id }}" class="visually-hidden">{{ 'Paginacja'|t }}</{{ pagination_heading_level }}>
+  <ul class="pager__items js-pager__items">
+    {% if items.first %}<li class="pager__item pager__item--first"><a href="{{ items.first.href }}" aria-label="{{ 'Pierwsza strona'|t }}"{{ items.first.attributes|without('href', 'title', 'aria-label') }}><span aria-hidden="true">«</span><span class="tv-pager__label">{{ 'Pierwsza'|t }}</span></a></li>{% endif %}
+    {% if items.previous %}<li class="pager__item pager__item--previous"><a href="{{ items.previous.href }}" rel="prev" aria-label="{{ 'Poprzednia strona'|t }}"{{ items.previous.attributes|without('href', 'title', 'rel', 'aria-label') }}><span aria-hidden="true">‹</span><span class="tv-pager__label">{{ 'Poprzednia'|t }}</span></a></li>{% endif %}
+    {% if ellipses.previous %}<li class="pager__item pager__item--ellipsis" aria-hidden="true">…</li>{% endif %}
+    {% for number, item in items.pages %}<li class="pager__item{{ current == number ? ' is-active' : '' }}">{% if current == number %}<span class="tv-pager__current" aria-current="page"><span class="visually-hidden">{{ 'Strona'|t }} </span>{{ number }}</span>{% else %}<a href="{{ item.href }}" aria-label="{{ 'Strona @number'|t({'@number': number}) }}"{{ item.attributes|without('href', 'title', 'aria-label') }}>{{ number }}</a>{% endif %}</li>{% endfor %}
+    {% if ellipses.next %}<li class="pager__item pager__item--ellipsis" aria-hidden="true">…</li>{% endif %}
+    {% if items.next %}<li class="pager__item pager__item--next"><a href="{{ items.next.href }}" rel="next" aria-label="{{ 'Następna strona'|t }}"{{ items.next.attributes|without('href', 'title', 'rel', 'aria-label') }}><span class="tv-pager__label">{{ 'Następna'|t }}</span><span aria-hidden="true">›</span></a></li>{% endif %}
+    {% if items.last %}<li class="pager__item pager__item--last"><a href="{{ items.last.href }}" aria-label="{{ 'Ostatnia strona'|t }}"{{ items.last.attributes|without('href', 'title', 'aria-label') }}><span class="tv-pager__label">{{ 'Ostatnia'|t }}</span><span aria-hidden="true">»</span></a></li>{% endif %}
+  </ul>
+</nav>
+{% endif %}

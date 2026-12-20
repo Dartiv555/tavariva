@@ -1,0 +1,10 @@
+uuid: 008edae5-5d35-443d-ab66-49f2ec3fbce9
+langcode: pl
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: q7pDV2d9qFh1IVqvymOxUUYGSziZDeg961wURC0cSLs
+id: medium
+label: 'Domyślna data średnia'
+locked: false
+pattern: 'D, j M Y - H:i'

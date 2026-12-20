@@ -1,0 +1,20 @@
+uuid: 9d6780dd-b002-45eb-aede-5b18f5157be7
+langcode: pl
+status: true
+dependencies:
+  theme:
+    - tavariva_admin
+_core:
+  default_config_hash: Ho0nOMm0zcFdPQ8UgO_uXVXYIlqwcjP6KFcl--8OGJQ
+id: tavariva_admin_actions
+theme: tavariva_admin
+region: pre_content
+weight: -10
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Podstawowe akcje administratora'
+  label_display: '0'
+  provider: core
+visibility: {  }

@@ -1,0 +1,10 @@
+name: Tavariva Admin Menu
+type: module
+description: 'Static dropdown administration bar on storefront and administrative pages.'
+package: Tavariva
+core_version_requirement: ^11.5 || ^12
+version: 1.4.1
+dependencies:
+  - drupal:system
+
+

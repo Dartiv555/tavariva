@@ -1,0 +1,13 @@
+hs_stock_csv.customer_feed:
+  type: config_object
+  label: 'Udostępnianie cen klientom'
+  mapping:
+    enabled:
+      type: boolean
+      label: 'Włączone'
+    store_id:
+      type: string
+      label: 'ID sklepu'
+    gross_confirmed:
+      type: boolean
+      label: 'Potwierdzenie kwot brutto'

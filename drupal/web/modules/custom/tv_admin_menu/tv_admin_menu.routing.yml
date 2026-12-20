@@ -1,0 +1,7 @@
+tv_admin_menu.dashboard:
+  path: '/admin/tavariva'
+  defaults:
+    _controller: '\Drupal\tv_admin_menu\Controller\Dashboard::page'
+    _title: 'Panel Tavariva'
+  requirements: {_permission: 'access administration pages'}
+  options: {_admin_route: true}

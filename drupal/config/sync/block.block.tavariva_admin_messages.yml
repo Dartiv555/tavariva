@@ -1,0 +1,22 @@
+uuid: b1c6278c-5e15-4fad-a8fe-b7867e8046f4
+langcode: pl
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - tavariva_admin
+_core:
+  default_config_hash: SgakuFyJArFpjXYnZSky1zCSfdIUTx0GZ3E2Wphg6CY
+id: tavariva_admin_messages
+theme: tavariva_admin
+region: highlighted
+weight: 0
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Wiadomości statusu'
+  label_display: '0'
+  provider: system
+visibility: {  }

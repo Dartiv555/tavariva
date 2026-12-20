@@ -1,0 +1,15 @@
+form:
+  css:
+    component:
+      css/tv-auth.css: {}
+dialog:
+  js:
+    js/tv-auth.js: {}
+  dependencies:
+    - core/drupal.dialog.ajax
+    - core/drupalSettings
+account:
+  css:
+    theme:
+      css/account.css: {}
+

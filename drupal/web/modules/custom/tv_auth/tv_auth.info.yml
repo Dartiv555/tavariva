@@ -1,0 +1,14 @@
+name: Tavariva Auth
+type: module
+description: 'Account dialogs and styled authentication pages for Tavariva.'
+package: Tavariva
+core_version_requirement: ^11.5 || ^12
+version: 1.4.0
+dependencies:
+  - drupal:user
+  - commerce:commerce_order
+  - commerce:commerce_payment
+interface translation project: tv_auth
+interface translation server pattern: modules/custom/tv_auth/translations/tv_auth.%language.po
+
+

@@ -1,0 +1,10 @@
+name: HS Stock CSV
+type: module
+version: '1.7.1'
+description: Edycja stanow i cen, import CSV oraz prywatne cenniki brutto klientow z indywidualnym kluczem API.
+package: Commerce
+core_version_requirement: ^11
+dependencies:
+  - commerce:commerce_product
+  - commerce:commerce_price
+  - commerce_stock:commerce_stock_local

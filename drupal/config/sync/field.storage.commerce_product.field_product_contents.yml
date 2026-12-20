@@ -1,0 +1,19 @@
+uuid: 8aac14dc-0bed-495f-bf46-4bd41c50ee0f
+langcode: pl
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product.field_product_contents
+field_name: field_product_contents
+entity_type: commerce_product
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

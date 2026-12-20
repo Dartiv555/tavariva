@@ -1,0 +1,5 @@
+langcode: pl
+enabled: true
+heading: 'Dobierz do zamówienia'
+limit: 4
+fallback: true

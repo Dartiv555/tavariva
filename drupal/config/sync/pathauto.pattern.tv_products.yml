@@ -1,0 +1,23 @@
+uuid: d4e3b08e-f751-4cc3-9d03-51b52a5725eb
+langcode: pl
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.default
+  module:
+    - commerce_product
+id: tv_products
+label: 'Produkty Tavariva'
+type: 'canonical_entities:commerce_product'
+pattern: '/produkty/[commerce_product:title]'
+selection_criteria:
+  16265591-3657-4138-a2f7-695b49b7e10c:
+    id: 'entity_bundle:commerce_product'
+    negate: false
+    context_mapping:
+      commerce_product: commerce_product
+    bundles:
+      default: default
+selection_logic: and
+weight: 0
+relationships: {  }

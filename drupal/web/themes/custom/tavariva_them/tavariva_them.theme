@@ -1,0 +1,142 @@
+<?php
+
+use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Core\Url;
+
+/** Keep the checkout footer at the bottom of short pages. */
+function tavariva_them_preprocess_html(array &$variables): void {
+  if (\Drupal::routeMatch()->getRouteName() === 'commerce_checkout.form') { $variables['attributes']['class'][] = 'tv-checkout-body'; }
+}
+
+/** Prepare accessible category links and simple product metadata. */
+function tavariva_them_preprocess_commerce_product(array &$variables): void {
+  $entity = $variables['product_entity'];
+  $cache = CacheableMetadata::createFromObject($entity);
+  $variables['tv_name'] = $entity->label();
+  $variables['tv_product_facts'] = \Drupal\tv_catalog\ProductFacts::rows($entity);
+  $variables['tv_spec_rows'] = \Drupal\tv_catalog\ProductFacts::allRows($entity);
+  $variables['tv_key_facts'] = array_slice($variables['tv_product_facts'], 0, 3);
+  if (\Drupal::moduleHandler()->moduleExists('tv_catalog_facets')) { \Drupal\tv_catalog_facets\ProductView::prepare($variables, $entity); }
+  $variables['tv_product_updated'] = \Drupal::service('date.formatter')->format($entity->getChangedTime(), 'custom', 'd.m.Y');
+  $variables['tv_product_updated_iso'] = gmdate('c', $entity->getChangedTime());
+  $variables['tv_features'] = [];
+  if ($entity->hasField('field_features') && $entity->get('field_features')->access('view')) {
+    foreach ($entity->get('field_features') as $feature) {
+      $variables['tv_features'][] = $feature->value;
+    }
+  }
+  $variables['tv_categories'] = [];
+  if ($entity->hasField('field_categories') && $entity->get('field_categories')->access('view')) {
+    foreach ($entity->get('field_categories')->referencedEntities() as $term) {
+      $access = $term->access('view', NULL, TRUE);
+      $cache->addCacheableDependency($term)->addCacheableDependency($access);
+      if ($access->isAllowed()) {
+        $variables['tv_categories'][] = ['name' => $term->label(), 'url' => $term->toUrl()];
+      }
+    }
+  }
+  $variables['tv_is_new'] = $entity->hasField('field_is_new') && $entity->get('field_is_new')->access('view') && (bool) $entity->get('field_is_new')->value;
+  $variables['tv_badges'] = [];
+  foreach (['field_is_new' => ['new', t('Nowość')], 'field_is_promotion' => ['promotion', t('Promocja')], 'field_is_best_price' => ['best-price', t('Super cena')], 'field_is_limited' => ['limited', t('Oferta limitowana')]] as $field => [$key, $label]) {
+    if ($entity->hasField($field) && $entity->get($field)->access('view') && $entity->get($field)->value) $variables['tv_badges'][] = ['key' => $key, 'label' => $label];
+  }
+  $variations = \Drupal::entityTypeManager()->getStorage('commerce_product_variation')->loadEnabled($entity);
+  $variables['tv_variation_count'] = count($variations);
+  $variables['tv_variant_rows'] = [];
+  if (($variables['elements']['#view_mode'] ?? 'default') !== 'tv_card') {
+    foreach ($variations as $variation) {
+      $access = $variation->access('view', NULL, TRUE);
+      $cache->addCacheableDependency($variation)->addCacheableDependency($access);
+      if (!$access->isAllowed()) { continue; }
+      $labels = [];
+      foreach ($variation->getAttributeValues() as $value) { $labels[] = $value->label(); $cache->addCacheableDependency($value); }
+      $variables['tv_variant_rows'][] = ['name' => implode(' / ', $labels) ?: $variation->getSku(), 'sku' => $variation->getSku(), 'ean' => $variation->get('field_ean')->access('view') ? $variation->get('field_ean')->value : '', 'price' => $variation->getPrice(), 'stock' => $variation->get('field_stock_quantity')->view(['type' => 'tv_stock', 'label' => 'hidden']), 'url' => $entity->toUrl('canonical', ['query' => ['v' => $variation->id()]])];
+    }
+  }
+  $variables['tv_cache'] = [];
+  $cache->addCacheContexts(['user.permissions'])->applyTo($variables['tv_cache']);
+}
+
+/** Product templates supply their own title. */
+function tavariva_them_preprocess_page(array &$variables): void {
+  $variables['tv_header_account'] = ['#lazy_builder' => ['tv_auth.header:build', []], '#create_placeholder' => TRUE];
+  if (\Drupal::routeMatch()->getRouteName() === 'commerce_cart.page') { $variables['page']['content']['tv_cart_recommendations'] = \Drupal\tv_catalog\CartRecommendations::build(); }
+  $variables['tv_is_checkout'] = \Drupal::routeMatch()->getRouteName() === 'commerce_checkout.form';
+  if ($variables['tv_is_checkout']) {
+    unset($variables['page']['content']['tavariva_them_title'], $variables['page']['breadcrumb']);
+    $variables['#attached']['library'][] = 'tavariva_them/checkout';
+  }
+  $settings = \Drupal::config('tv_support.settings');
+  $variables['tv_footer_seller'] = $settings->get('seller_name');
+  $variables['tv_footer_nip'] = $settings->get('nip');
+  $cache = (new CacheableMetadata())->addCacheTags(['config:tv_support.settings', 'taxonomy_term_list:tv_categories'])->addCacheContexts(['user.permissions', 'languages:language_interface']);
+  $variables['tv_footer_categories'] = [];
+  $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  $ids = $storage->getQuery()->accessCheck(TRUE)->condition('vid', 'tv_categories')->condition('parent.target_id', 0)->sort('weight')->sort('name')->range(0, 5)->execute();
+  foreach ($storage->loadMultiple($ids) as $term) {
+    $access = $term->access('view', NULL, TRUE);
+    $cache->addCacheableDependency($term)->addCacheableDependency($access);
+    if ($access->isAllowed()) { $variables['tv_footer_categories'][] = ['name' => $term->label(), 'url' => $term->toUrl()]; }
+  }
+  $variables['page']['tv_footer_cache'] = [];
+  $cache->applyTo($variables['page']['tv_footer_cache']);
+  if (\Drupal::routeMatch()->getRouteName() === 'entity.commerce_product.canonical') {
+    unset($variables['page']['content']['tavariva_them_title']);
+    unset($variables['page']['breadcrumb']);
+  }
+  $query = \Drupal::request()->query->get('search');
+  $variables['tv_catalog_query'] = is_string($query) ? $query : '';
+}
+
+/** Prepare a consistent three-stage checkout without exposing future steps as links. */
+function tavariva_them_preprocess_commerce_checkout_form(array &$variables): void {
+  $step = $variables['form']['#step_id'] ?? 'order_information';
+  $stage = match ($step) { 'review', 'payment' => 2, 'complete' => 3, default => 1 };
+  $titles = ['login' => 'Jak chcesz kupić?', 'order_information' => 'Dane do zamówienia', 'review' => 'Sprawdź i zamów', 'payment' => 'Dokończ płatność', 'complete' => 'Dziękujemy za zamówienie'];
+  $intros = ['login' => 'Kup bez rejestracji lub zaloguj się na swoje konto.', 'order_information' => 'Uzupełnij dane. Przed zakupem sprawdzisz pełne podsumowanie.', 'review' => 'Sprawdź produkty, kwotę i swoje dane przed potwierdzeniem.', 'payment' => 'Postępuj zgodnie z instrukcjami wybranej metody płatności.', 'complete' => 'Poniżej znajdziesz numer i szczegóły swojego zamówienia.'];
+  $variables['tv_checkout_title'] = t($titles[$step] ?? 'Twoje zamówienie');
+  $variables['tv_checkout_intro'] = t($intros[$step] ?? '');
+  $variables['tv_checkout_stage'] = $stage;
+  $variables['tv_checkout_can_edit'] = in_array($step, ['login', 'order_information', 'review'], TRUE);
+  $variables['tv_checkout_steps'] = [t('Dane'), t('Podsumowanie'), t('Potwierdzenie')];
+}
+
+/** Build a compact summary from actual order items and access-checked images. */
+function tavariva_them_preprocess_commerce_checkout_order_summary(array &$variables): void {
+  $order = $variables['order_entity'];
+  $cache = CacheableMetadata::createFromObject($order)->addCacheContexts(['user.permissions']);
+  $variables['tv_checkout_items'] = [];
+  foreach ($order->getItems() as $item) {
+    $cache->addCacheableDependency($item);
+    $variation = $item->getPurchasedEntity();
+    $photo = [];
+    $variant = '';
+    if ($variation instanceof \Drupal\commerce_product\Entity\ProductVariationInterface) {
+      $cache->addCacheableDependency($variation);
+      $product = $variation->getProduct();
+      $cache->addCacheableDependency($product);
+      $media = $variation->hasField('field_variant_image') && $variation->get('field_variant_image')->access('view') ? $variation->get('field_variant_image')->entity : NULL;
+      if (!$media && $product->hasField('field_product_images') && $product->get('field_product_images')->access('view')) { $media = $product->get('field_product_images')->entity; }
+      if ($media) {
+        $access = $media->access('view', NULL, TRUE);
+        $cache->addCacheableDependency($media)->addCacheableDependency($access);
+        if ($access->isAllowed() && $media->getSource()->getPluginId() === 'image') {
+          $source = $media->getSource()->getConfiguration()['source_field'];
+          $image = $media->get($source)->first();
+          if ($file = $image?->entity) {
+            $cache->addCacheableDependency($file);
+            $photo = ['#theme' => 'image_style', '#style_name' => 'tv_product_thumb', '#uri' => $file->getFileUri(), '#alt' => '', '#width' => $image->width, '#height' => $image->height, '#attributes' => ['loading' => 'lazy', 'decoding' => 'async']];
+          }
+        }
+      }
+      $values = [];
+      foreach ($variation->getAttributeValues() as $value) { $cache->addCacheableDependency($value); $values[] = $value->label(); }
+      $variant = implode(' · ', $values);
+    }
+    $quantity = $item->getQuantity();
+    if (str_contains($quantity, '.')) { $quantity = rtrim(rtrim($quantity, '0'), '.'); }
+    $variables['tv_checkout_items'][] = ['title' => $item->getTitle(), 'variant' => $variant, 'quantity' => $quantity, 'price' => $item->getTotalPrice(), 'image' => $photo];
+  }
+  $variables['tv_summary_cache'] = [];
+  $cache->applyTo($variables['tv_summary_cache']);
+}

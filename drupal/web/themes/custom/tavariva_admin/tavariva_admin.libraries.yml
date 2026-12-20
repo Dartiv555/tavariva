@@ -1,0 +1,6 @@
+admin:
+  version: 1.3.0
+  css:
+    theme:
+      css/admin.css: {}
+      css/components.css: {}

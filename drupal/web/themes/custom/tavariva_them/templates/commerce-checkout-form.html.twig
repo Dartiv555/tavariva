@@ -1,0 +1,28 @@
+<section class="tv-checkout" aria-labelledby="tv-checkout-title">
+  <div class="tv-checkout__heading">
+    {% if tv_checkout_can_edit %}<a class="tv-checkout__cart-link" href="{{ path('commerce_cart.page') }}">← {{ 'Wróć do koszyka'|t }}</a>{% else %}<a class="tv-checkout__cart-link" href="{{ path('view.tavariva_catalog.page_1') }}">← {{ 'Wróć do sklepu'|t }}</a>{% endif %}
+    <p class="tv-checkout__eyebrow">{{ 'ZAKUPY W TAVARIVA'|t }}</p>
+    <h1 id="tv-checkout-title">{{ tv_checkout_title }}</h1>
+    <p>{{ tv_checkout_intro }}</p>
+  </div>
+  <ol class="tv-checkout__progress" aria-label="{{ 'Etapy zamówienia'|t }}">
+    {% for label in tv_checkout_steps %}
+      <li class="{{ loop.index < tv_checkout_stage ? 'is-complete' : '' }} {{ loop.index == tv_checkout_stage ? 'is-current' : '' }}"{% if loop.index == tv_checkout_stage %} aria-current="step"{% endif %}>
+        <span class="tv-checkout__step-number" aria-hidden="true">{% if loop.index < tv_checkout_stage %}✓{% else %}{{ loop.index }}{% endif %}</span><span>{{ label }}</span>
+      </li>
+    {% endfor %}
+  </ol>
+  <div class="tv-checkout__layout{{ form.sidebar ? ' tv-checkout__layout--summary' : '' }}">
+    <div class="tv-checkout__main">{{ form|without('sidebar', 'actions') }}</div>
+    {% if form.sidebar %}
+      <aside class="tv-checkout__sidebar" aria-labelledby="tv-checkout-summary-title">
+        <div class="tv-checkout__summary-card">
+          <div class="tv-checkout__summary-heading"><h2 id="tv-checkout-summary-title">{{ 'Twoje zamówienie'|t }}</h2>{% if tv_checkout_can_edit %}<a href="{{ path('commerce_cart.page') }}">{{ 'Zmień'|t }}</a>{% endif %}</div>
+          {{ form.sidebar }}
+        </div>
+        <p class="tv-checkout__help">{{ 'Pytania dotyczące zamówienia?'|t }} <a href="{{ path('tv_support.contact') }}">{{ 'Napisz do nas'|t }}</a></p>
+      </aside>
+    {% endif %}
+    <div class="tv-checkout__actions">{{ form.actions }}<p data-tv-checkout-status role="status" aria-live="polite"></p></div>
+  </div>
+</section>

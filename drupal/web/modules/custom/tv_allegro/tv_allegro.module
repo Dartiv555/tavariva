@@ -1,0 +1,2 @@
+<?php
+function tv_allegro_tv_marketplace_adapters(): array {return ['allegro'=>\Drupal\tv_allegro\AllegroAdapter::class];}

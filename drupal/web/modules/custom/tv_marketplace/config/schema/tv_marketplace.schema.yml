@@ -1,0 +1,65 @@
+tv_marketplace.channel.*:
+  type: config_object
+  label: 'Marketplace channel connection'
+  mapping:
+    enabled:
+      type: boolean
+      label: 'enabled'
+    allow_publish:
+      type: boolean
+      label: 'allow_publish'
+    environment:
+      type: string
+      label: 'environment'
+    store_id:
+      type: integer
+      label: 'store_id'
+    seller_id:
+      type: string
+      label: 'seller_id'
+    marketplace_id:
+      type: string
+      label: 'marketplace_id'
+    currency:
+      type: string
+      label: 'currency'
+    client_id:
+      type: string
+      label: 'client_id'
+    client_secret_key:
+      type: string
+      label: 'client_secret_key'
+    refresh_token_key:
+      type: string
+      label: 'refresh_token_key'
+    api_key:
+      type: string
+      label: 'api_key'
+    category_id:
+      type: string
+      label: 'category_id'
+    shipping_rate_id:
+      type: string
+      label: 'shipping_rate_id'
+    return_policy_id:
+      type: string
+      label: 'return_policy_id'
+    warranty_id:
+      type: string
+      label: 'warranty_id'
+    product_type:
+      type: string
+      label: 'product_type'
+    locale:
+      type: string
+      label: 'locale'
+    region:
+      type: string
+      label: 'region'
+    market:
+      type: string
+      label: 'market'
+    order_interval:
+      type: integer
+      label: 'order_interval'
+

@@ -1,0 +1,3 @@
+administer tavariva marketplaces:
+  title: 'Zarządzaj kontami, ofertami i zamówieniami marketplace'
+  restrict access: true

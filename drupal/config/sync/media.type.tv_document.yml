@@ -1,0 +1,13 @@
+uuid: 290e9003-c38f-4e32-80b2-300e438bab7e
+langcode: pl
+status: true
+dependencies: {  }
+id: tv_document
+label: 'Dokument produktu'
+description: null
+source: file
+queue_thumbnail_downloads: false
+new_revision: true
+source_configuration:
+  source_field: field_media_file
+field_map: {  }

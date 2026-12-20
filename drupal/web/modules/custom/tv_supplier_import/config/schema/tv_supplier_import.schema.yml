@@ -1,0 +1,48 @@
+tv_supplier_import.source.*:
+  type: config_entity
+  label: 'Źródło produktów dostawcy'
+  mapping:
+    id: {type: string, label: 'Identyfikator'}
+    label: {type: label, label: 'Nazwa'}
+    settings:
+      type: mapping
+      label: 'Ustawienia importu'
+      mapping:
+        url: {type: uri, label: 'Adres źródła'}
+        format: {type: string, label: 'Format'}
+        auth: {type: string, label: 'Autoryzacja'}
+        key_id: {type: string, label: 'Referencja klucza Key'}
+        auth_name: {type: string, label: 'Nazwa parametru lub nagłówka'}
+        enabled: {type: boolean, label: 'Aktywne'}
+        interval: {type: integer, label: 'Odstęp synchronizacji'}
+        delimiter: {type: string, label: 'Separator CSV'}
+        encoding: {type: string, label: 'Kodowanie CSV'}
+        xml_item: {type: string, label: 'Element XML'}
+        json_pointer: {type: string, label: 'JSON Pointer'}
+        pagination: {type: boolean, label: 'Stronicowanie API'}
+        page_parameter: {type: string, label: 'Parametr strony'}
+        size_parameter: {type: string, label: 'Parametr limitu'}
+        page_size: {type: integer, label: 'Wielkość strony'}
+        max_pages: {type: integer, label: 'Limit stron'}
+        max_mb: {type: integer, label: 'Limit MB'}
+        batch_size: {type: integer, label: 'Partia'}
+        currency: {type: string, label: 'Waluta'}
+        purchase_basis: {type: string, label: 'Podstawa ceny zakupu'}
+        publish_new: {type: boolean, label: 'Publikuj nowe'}
+        overwrite_content: {type: boolean, label: 'Nadpisuj opisy'}
+        download_images: {type: boolean, label: 'Importuj zdjęcia'}
+        store_id: {type: integer, label: 'Sklep'}
+        category_id: {type: integer, label: 'Kategoria domyślna'}
+        mapping:
+          type: sequence
+          label: 'Mapowanie pól'
+          sequence: {type: string}
+        technical:
+          type: sequence
+          label: 'Parametry techniczne'
+          sequence:
+            type: mapping
+            mapping:
+              label: {type: string, label: 'Nazwa'}
+              unit: {type: string, label: 'Jednostka'}
+              path: {type: string, label: 'Ścieżka źródłowa'}

@@ -1,0 +1,8 @@
+<?php
+/** Enable the owner's address book on a fresh installation. */
+function tv_auth_install(): void {
+  if (!\Drupal::service('config.installer')->isSyncing()) { \Drupal\tv_auth\AccountSetup::install(); }
+}
+
+/** Make the customer's own address book accessible. */
+function tv_auth_update_12001(): void { \Drupal\tv_auth\AccountSetup::install(); }

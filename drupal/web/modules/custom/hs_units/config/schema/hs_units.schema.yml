@@ -1,0 +1,10 @@
+hs_units.settings:
+  type: config_object
+  label: 'Jednostki sprzedaży'
+  mapping:
+    units:
+      type: sequence
+      label: 'Symbole według kodu'
+      sequence:
+        type: string
+        label: Symbol

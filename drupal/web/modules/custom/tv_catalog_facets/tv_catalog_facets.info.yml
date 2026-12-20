@@ -1,0 +1,11 @@
+name: Tavariva Catalog Facets
+type: module
+description: 'Search API and Facets filters matching a single published product variant.'
+package: Tavariva
+core_version_requirement: ^11.5 || ^12
+version: 1.1.0
+dependencies:
+  - tv_catalog:tv_catalog
+  - search_api:search_api_db
+  - facets:facets_exposed_filters
+  - better_exposed_filters:better_exposed_filters

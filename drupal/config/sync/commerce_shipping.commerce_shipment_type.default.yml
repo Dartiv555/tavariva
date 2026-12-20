@@ -1,0 +1,12 @@
+uuid: c5e98fe1-2e70-4818-8475-8e2c628ef5c1
+langcode: pl
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: hqMH9C7kamyh9ei_oI1WgbF9blY8Fy9J9zXuu0XHFpU
+id: default
+label: Domyślny
+traits: {  }
+profileType: customer
+sendConfirmation: false
+confirmationBcc: null

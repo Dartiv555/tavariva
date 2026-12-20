@@ -1,0 +1,7 @@
+<?php
+function tv_marketplace_file_download($uri) {if(str_starts_with($uri,'private://marketplace-keys/'))return -1;}
+function tv_marketplace_cron(): void {
+  foreach(\Drupal::database()->select('tv_market_job','j')->fields('j')->condition('status','running')->condition('changed',time()-300,'<')->execute()as$stale)\Drupal\tv_marketplace\Jobs::update((int)$stale->id,['status'=>in_array($stale->operation,['submit','publish'],TRUE)?'uncertain':'retry','next_attempt'=>time(),'result'=>json_encode(['message'=>'Przerwano poprzedni proces. Sprawdź wynik operacji przed kolejnym zapisem.'])]);
+  $ids=\Drupal::database()->select('tv_market_job','j')->fields('j',['id'])->condition('status',['queued','retry'],'IN')->condition('next_attempt',time(),'<=')->range(0,20)->execute()->fetchCol();
+  foreach($ids as$id)\Drupal::queue('tv_marketplace')->createItem(['id'=>(int)$id]);
+}

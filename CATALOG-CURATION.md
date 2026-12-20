@@ -1,0 +1,11 @@
+# Kategorie i przykładowe opisy produktów Hydrostrefy
+
+Przypisano 435 pobranych produktów do 36 grup produktowych. Aktualny podział obejmuje kuchnię w „Dom i ogród”, uzdatnianie i hydraulikę w „Budowa i remont”, filtry terenowe w turystyce oraz sprzęt serwisowy w narzędziach. Szczegóły i migracja wcześniejszych ścieżek: [CATEGORIES.md](CATEGORIES.md). Zachowano identyfikatory kategorii szczegółowych i stare adresy, odświeżono przodków produktów oraz indeksy. Dodano krótkie opisy kart i pełne przykładowe opisy z zastosowaniem, wskazówkami doboru oraz kodem dostawcy. Puste pola uzupełniono; istniejące treści są zachowywane.
+
+Kategorie mają hierarchię, odnośniki w natywnym menu katalogu oraz aliasy stron z filtrowaniem Search API. Produkt otrzymuje kategorię szczegółową i przodków, więc występuje także w dziale nadrzędnym. Indeksy wariantów i produktów przeliczono po zapisie. Zakładki produktu oraz paginacja korzystają z nowych szablonów i wspólnego arkusza nawigacji; katalog pokazuje pięć sąsiadujących numerów stron i obsługuje AJAX paginacji.
+
+Reguły `HydrostrefaContent` rozpoznają rodziny po nazwach. Przykładowe teksty są napisane od nowa i opisują rodzaj produktu, bez wymyślonych wydajności, certyfikatów i zapewnień o usuwaniu zanieczyszczeń. To baza do dalszej redakcji kart, a nie pełna dokumentacja techniczna każdego modelu.
+
+Przegląd nazw niejednoznacznych oparto m.in. na [dzbankach Aquaphor](https://aquaphor.com/pitchers), [częściach Cintropur](https://www.cintropur.com/en/products/ranges/consumables/), [dokumentacji Hydro Line](https://dtr.hydro-line.eu/), [wkładach Hydrostrefy](https://hydrostrefa.com/wklady-do-filtrow), [filtrach podzlewozmywakowych](https://hydrostrefa.com/filtry-podzlewozmywakowe) i [osłonach UV](https://hydrostrefa.com/promienniki-i-oslony-kwarcowe/oslona-kwarcowa-do-lamp-uv-tma-seria-d-i-v). Nie kopiowano opisów ofert.
+
+Skrypt `scripts/enrich-hydrostrefa-products.php` bez zmiennej środowiskowej tworzy wyłącznie plan w `.local/catalog-enrichment-plan.json`. Zapis wymaga `TAVARIVA_ENRICH_APPLY=1`. Jest idempotentny dla uzupełnionych pól i nie zmienia cen ani stanów. Dziennik wcześniejszych wartości oraz kopia bazy pozostają w `.local/`, poza paczką kodu.

@@ -1,0 +1,4 @@
+access tavariva storefront admin menu:
+  title: 'Use the Tavariva administration bar'
+  description: 'Display the administration bar on storefront and administrative pages.'
+  restrict access: true

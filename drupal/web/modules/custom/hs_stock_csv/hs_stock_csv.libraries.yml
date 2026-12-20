@@ -1,0 +1,25 @@
+customer:
+  version: 1.7.1
+  css:
+    theme:
+      css/customer.css: {}
+  js:
+    js/customer.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+csv_mapping:
+  js:
+    js/csv-mapping.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+worksheet:
+  js:
+    js/worksheet.js: {}
+  css:
+    component:
+      css/worksheet.css: {}
+  dependencies:
+    - core/drupal
+    - core/once

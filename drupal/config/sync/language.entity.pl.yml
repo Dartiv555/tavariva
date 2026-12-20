@@ -1,0 +1,9 @@
+uuid: 145e8fdd-2fbd-4756-8e16-a5b9d3bb266a
+langcode: pl
+status: true
+dependencies: {  }
+id: pl
+label: Polish
+direction: ltr
+weight: 0
+locked: false

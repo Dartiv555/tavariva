@@ -1,0 +1,16 @@
+uuid: 9e3f7a70-a15b-4b78-9272-a69fbfcd2fd4
+langcode: pl
+status: true
+dependencies:
+  module:
+    - commerce_shipping
+  enforced:
+    module:
+      - commerce_shipping
+_core:
+  default_config_hash: 1bnpgBoQkFVTW5iuhIGMkb6C8UCozgvSVi6CwcDpNcw
+id: commerce_shipment.edit_modal
+label: 'Edit modal'
+description: null
+targetEntityType: commerce_shipment
+cache: true

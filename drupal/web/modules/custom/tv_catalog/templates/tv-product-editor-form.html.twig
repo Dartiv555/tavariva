@@ -1,0 +1,7 @@
+<div class="tv-editor-layout">
+  {{ form.tv_editor_intro }}
+  <div class="tv-editor-columns">
+    <div class="tv-editor-body">{{ form|without('tv_editor_intro', 'tv_editor_sidebar', 'actions') }}</div>
+    <aside class="tv-editor-aside" aria-label="{{ 'Publikacja i zapis'|t }}">{{ form.tv_editor_sidebar.heading }}<div class="tv-editor-footer"><span>{{ 'Zapisz zmiany ze wszystkich zakładek.'|t }}</span>{{ form.actions }}</div>{{ form.tv_editor_sidebar|without('heading') }}</aside>
+  </div>
+</div>

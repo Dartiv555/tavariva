@@ -1,0 +1,102 @@
+{
+  "elektronika": {
+    "shortDesc": "Audio, komputery, smartfony i akcesoria codziennego uzytku",
+    "iconName": "Headphones",
+    "kicker": "Kolekcja dzialu",
+    "title": "Elektronika na co dzien",
+    "subtitle": "Sluchawki ANC, monitory 4K i ladowarki GaN z szybka wysylka.",
+    "ctaLabel": "Odkryj promocje",
+    "imageUrl": "tile_elektronika_codzien_1797359287313.jpg",
+    "accentBg": "#EEF4FA"
+  },
+  "dom-i-ogrod": {
+    "shortDesc": "Oswietlenie, meble, taras oraz narzedzia pielegnacji zieleni",
+    "iconName": "LampDesk",
+    "kicker": "Aranzacja tarasu",
+    "title": "Weekend w ogrodzie",
+    "subtitle": "Fotele tarasowe, donice kamionkowe i ciche sekatory akumulatorowe.",
+    "ctaLabel": "Zobacz kolekcje",
+    "imageUrl": "tile_weekend_ogrod_1797359288406.jpg",
+    "accentBg": "#EFF6F2"
+  },
+  "agd": {
+    "shortDesc": "Male AGD do kuchni, ekspresy do kawy i sprzet sprzatajacy",
+    "iconName": "Coffee",
+    "kicker": "Kuchnia i kawa",
+    "title": "Barista w Twoim domu",
+    "subtitle": "Ekspresy cisnieniowe, mlynki zarnowe i czajniki z regulacja temperatury.",
+    "ctaLabel": "Sprawdz AGD",
+    "imageUrl": "product_ekspres_kawa_1797359287815.jpg",
+    "accentBg": "#F4F5F7"
+  },
+  "narzedzia": {
+    "shortDesc": "Elektronarzedzia 18V, zestawy kluczy i pomiary laserowe",
+    "iconName": "Wrench",
+    "kicker": "Warsztat i remont",
+    "title": "Solidny sprzet do zadan domowych",
+    "subtitle": "Wkretarki bezszczotkowe, poziomice laserowe i walizki narzedziowe.",
+    "ctaLabel": "Przejdz do narzedzi",
+    "accentBg": "#F3F4F6"
+  },
+  "biuro-i-szkola": {
+    "shortDesc": "Ergonomia stanowiska pracy, fotele, biurka i artykuly pismiennicze",
+    "iconName": "Briefcase",
+    "kicker": "Kampania główna",
+    "title": "Domowe biuro",
+    "subtitle": "Ergonomiczne fotele, podstawki pod monitor i oswietlenie chroniace wzrok.",
+    "ctaLabel": "Skompletuj biuro",
+    "imageUrl": "hero_domowe_biuro_1797359286106.jpg",
+    "accentBg": "#EDF4FA"
+  },
+  "sport-i-turystyka": {
+    "shortDesc": "Kolarstwo, trekking, fitness domowy i akcesoria outdoorowe",
+    "iconName": "Bike",
+    "kicker": "Aktywnie na co dzien",
+    "title": "Ruch w miescie i na szlaku",
+    "subtitle": "Kaski miejskie, termosy próżniowe i maty treningowe o wysokiej przyczepnosci.",
+    "ctaLabel": "Zobacz dzial Sport",
+    "accentBg": "#EEF6F1"
+  },
+  "motoryzacja": {
+    "shortDesc": "Wideorejestratory, kompresory, kosmetyki do pielegnacji auta",
+    "iconName": "Car",
+    "kicker": "Bezpieczna droga",
+    "title": "Akcesoria do samochodu",
+    "subtitle": "Wideorejestratory QHD, kompresory bezprzewodowe i zestawy detailingowe.",
+    "ctaLabel": "Sprawdz oferte",
+    "accentBg": "#F1F5F9"
+  },
+  "dziecko-i-zabawki": {
+    "shortDesc": "Klocki konstrukcyjne, drewniane zestawy edukacyjne i gry rodzinne",
+    "iconName": "Blocks",
+    "kicker": "Madra zabawa",
+    "title": "Zabawki rozwijajace wyobraznie",
+    "subtitle": "Bezpieczne materialy z certyfikatem CE i gry planszowe dla calej rodziny.",
+    "ctaLabel": "Zobacz zabawki",
+    "accentBg": "#F8F4EE"
+  },
+  "uroda": {
+    "shortDesc": "Pielegnacja skóry, suszarki z jonizacja i szczoteczki soniczne",
+    "iconName": "Sparkles",
+    "kicker": "Codzienna pielegnacja",
+    "title": "Swiadoma pielegnacja i higiena",
+    "subtitle": "Sera z witamina C, urzadzenia soniczne i suszarki dbajace o wlosy.",
+    "ctaLabel": "Odkryj dzial Uroda",
+    "accentBg": "#F7F3F6"
+  },
+  "budowa-i-remont": {"shortDesc": "Materiały, wykończenie wnętrz, elektryka i ogrzewanie", "iconName": "Wrench"},
+  "moda": {"shortDesc": "Odzież, obuwie, biżuteria i dodatki", "iconName": "Shirt"},
+  "uroda-i-zdrowie": {"shortDesc": "Kosmetyki, higiena i urządzenia do domowej pielęgnacji", "iconName": "Sparkles"},
+  "supermarket": {"shortDesc": "Kawa, żywność i środki do utrzymania domu", "iconName": "ShoppingBag"},
+  "kultura-i-hobby": {"shortDesc": "Książki, gry, muzyka i materiały do twórczości", "iconName": "Book"},
+  "firma-i-przemysl": {"shortDesc": "Wyposażenie firmy, magazynu i warsztatu", "iconName": "Briefcase"},
+  "zwierzeta": {
+    "shortDesc": "Legowiska ortopedyczne, fontanny poidelka i akcesoria spacerowe",
+    "iconName": "PawPrint",
+    "kicker": "Komfort pupila",
+    "title": "Wszystko dla psa i kota",
+    "subtitle": "Wytrzymale legowiska, miski spowalniajace i automatyczne poidla.",
+    "ctaLabel": "Przejdz do dzialu",
+    "accentBg": "#F3F6F4"
+  }
+}

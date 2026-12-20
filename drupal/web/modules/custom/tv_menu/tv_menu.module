@@ -1,0 +1,17 @@
+<?php
+
+/**
+ * @file
+ * Theme hooks for the Tavariva catalog navigation.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function tv_menu_theme($existing, $type, $theme, $path): array {
+  return [
+    'tv_menu_catalog' => [
+      'variables' => ['items' => [], 'shortcuts' => [], 'department_shortcuts' => []],
+    ],
+  ];
+}

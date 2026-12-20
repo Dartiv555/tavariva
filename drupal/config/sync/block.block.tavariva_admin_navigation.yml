@@ -1,0 +1,27 @@
+uuid: abaea5cb-ca1b-4d97-b107-896cbaefa8fd
+langcode: pl
+status: false
+dependencies:
+  config:
+    - system.menu.admin
+  module:
+    - system
+  theme:
+    - tavariva_admin
+_core:
+  default_config_hash: upQxqfADhgLpDPaKTKR8ZTC7qVL4dCjLpAaRUR7WoT4
+id: tavariva_admin_navigation
+theme: tavariva_admin
+region: sidebar_first
+weight: 0
+provider: null
+plugin: 'system_menu_block:admin'
+settings:
+  id: 'system_menu_block:admin'
+  label: Administracja
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 3
+  expand_all_items: true
+visibility: {  }

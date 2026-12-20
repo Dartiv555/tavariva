@@ -1,0 +1,71 @@
+pages:
+  regulamin:
+    title: 'Regulamin sklepu Tavariva'
+    body: |
+      <h2>1. Sprzedawca i kontakt</h2>
+      <p>Sklep Tavariva prowadzi sprzedawca wskazany powyżej. Dane adresowe, kontaktowe i adres do zwrotów wymagają uzupełnienia. Regulamin opisuje sprzedaż towarów przez internet na terytorium Polski. Zasady dostaw zagranicznych wymagają odrębnego określenia.</p>
+      <h2>2. Korzystanie ze sklepu</h2>
+      <p>Do korzystania ze sklepu potrzebne są przeglądarka z obsługą JavaScript i cookies niezbędnych do działania koszyka oraz adres e-mail. Konto jest dobrowolne; zamówienie można złożyć jako gość. Nie wolno przesyłać treści bezprawnych.</p>
+      <h2>3. Produkty, ceny i zamówienie</h2>
+      <p>Opis, wariant, cena w PLN i dostępność są podane przy produkcie. Przed zakupem klient otrzymuje podsumowanie ceny, podatków i kosztów dostawy. W przypadku ogłoszenia obniżki ceny prezentowana jest także wymagana prawem najniższa cena z okresu poprzedzającego obniżkę. Zamówienie z obowiązkiem zapłaty składa się przyciskiem o jednoznacznej treści. Moment zawarcia umowy i sposób potwierdzenia jej przyjęcia należy ustalić zgodnie z ostatecznym procesem zamówienia i wysyłanymi wiadomościami.</p>
+      <h2>4. Płatności i dostawa</h2>
+      <p>Planowane płatności online obsługuje Przelewy24, a dostawy InPost i DPD. Sposoby płatności, konkretne usługi, rzeczywiste ceny i terminy będą udostępnione przed złożeniem zamówienia po uruchomieniu integracji. Nieaktywna metoda nie jest ofertą świadczenia usługi. Termin realizacji, zasady pobrania i odbioru osobistego wymagają określenia przez sprzedawcę.</p>
+      <h2>5. Odstąpienie od umowy</h2>
+      <p>Konsument, a w ustawowo określonym zakresie także przedsiębiorca korzystający z praw konsumenta, może odstąpić od umowy zawartej na odległość bez podania przyczyny w terminie 14 dni. Przy sprzedaży towaru termin co do zasady biegnie od jego otrzymania; dla dostaw oddzielnych obowiązują reguły ustawowe. Do zachowania terminu wystarczy wysłanie oświadczenia przed jego upływem. Można użyć formularza w sklepie, e-maila lub pisma; użycie formularza nie jest obowiązkowe.</p>
+      <p>Towar należy zwrócić nie później niż 14 dni od odstąpienia, chyba że sprzedawca zaproponował odbiór. Zwrot płatności, w tym kosztu najtańszej zwykłej dostawy oferowanej przy zakupie, następuje nie później niż w ciągu 14 dni od otrzymania oświadczenia. Sprzedawca może w ustawowych przypadkach wstrzymać zwrot do otrzymania towaru lub dowodu odesłania. Zwrot następuje tą samą metodą płatności, chyba że konsument wyraźnie zgodzi się na inną bez dodatkowych kosztów.</p>
+      <p>Bezpośredni koszt zwrotu ponosi konsument, o ile został o tym prawidłowo poinformowany przed zakupem. Informacje o kosztach zwrotu towarów, których nie można odesłać zwykłą pocztą, wymagają uzupełnienia dla właściwych produktów. Konsument odpowiada wyłącznie za zmniejszenie wartości wynikające z korzystania wykraczającego poza konieczne ustalenie charakteru, cech i funkcjonowania towaru. Wyłączenia prawa odstąpienia stosuje się jedynie w granicach ustawy i należy wskazać je dla produktów, których rzeczywiście dotyczą.</p>
+      <h2>6. Reklamacje</h2>
+      <p>Sprzedawca odpowiada wobec konsumenta za zgodność towaru z umową na zasadach ustawy o prawach konsumenta. W odpowiednich przypadkach klient może żądać naprawy albo wymiany, obniżenia ceny lub odstąpienia od umowy. Reklamację można przesłać na adres sprzedawcy, e-mailem lub formularzem kontaktowym. Podanie numeru zamówienia i opisu problemu ułatwi obsługę; paragon i oryginalne opakowanie nie są warunkiem rozpatrzenia reklamacji. Sprzedawca odpowiada na reklamację konsumenta w terminie 14 dni. Uprawnienia z gwarancji, jeśli udzielono jej na produkt, są niezależne od uprawnień ustawowych.</p>
+      <h2>7. Pomoc i spory</h2>
+      <p>Konsument może skorzystać z pomocy miejskiego lub powiatowego rzecznika konsumentów oraz informacji UOKiK o pozasądowym rozwiązywaniu sporów. Udział sprzedawcy w konkretnym postępowaniu zależy od obowiązujących przepisów i wymaganych oświadczeń. Regulamin nie ogranicza praw bezwzględnie obowiązujących. Nie dodano odnośnika do zamkniętej unijnej platformy ODR.</p>
+      <h2>8. Przed uruchomieniem sprzedaży</h2>
+      <p>Wersja robocza wymaga ustalenia momentu zawarcia umowy, terminów realizacji, adresów i kosztów zwrotów, aktywnych metod płatności i dostaw oraz zasad usług elektronicznych. Regulamin należy uzgodnić z rzeczywistym działaniem sklepu i zweryfikować przed zatwierdzeniem.</p>
+  polityka-prywatnosci:
+    title: 'Polityka prywatności'
+    body: |
+      <h2>Administrator danych</h2>
+      <p>Administratorem jest sprzedawca wskazany powyżej. Adres i e-mail do realizacji praw wymagają uzupełnienia. Przed publikacją należy potwierdzić, czy wyznaczono inspektora ochrony danych; jeśli tak, podać jego dane kontaktowe.</p>
+      <h2>Cele i podstawy przetwarzania</h2>
+      <p>Dane zamówienia, dostawy, kontaktu i płatności służą zawarciu i wykonaniu umowy lub podjęciu działań na żądanie klienta (art. 6 ust. 1 lit. b RODO). Dokumentacja księgowa i obsługa ustawowych obowiązków, w tym odstąpień i reklamacji, opierają się na obowiązku prawnym (lit. c). Zwykła korespondencja, bezpieczeństwo i dochodzenie roszczeń mogą opierać się na prawnie uzasadnionym interesie administratora (lit. f). Opcjonalna analityka i marketing wymagające zgody działają dopiero po jej uzyskaniu (lit. a). Samo wysłanie formularza obsługi nie wymaga zgody marketingowej.</p>
+      <h2>Zakres danych i odbiorcy</h2>
+      <p>Przetwarzane mogą być imię i nazwisko, adres, e-mail, telefon, dane firmy, informacje o zamówieniu, płatności i treść korespondencji. Dane mogą być przekazane dostawcom hostingu, poczty i usług IT, księgowości oraz wybranym operatorom płatności i dostaw w niezbędnym zakresie. Planowani operatorzy to Przelewy24, InPost i DPD; przed uruchomieniem należy wskazać właściwe podmioty i ustalić ich role. Sklep nie prosi w formularzu kontaktowym o hasło ani pełne dane karty.</p>
+      <h2>Czas przechowywania</h2>
+      <p>Dane są przechowywane przez czas potrzebny do realizacji celu, obowiązków prawnych i obrony roszczeń. Konkretny harmonogram retencji dla zamówień, księgowości, kont, zgłoszeń, logów i kopii zapasowych należy przyjąć przed publikacją. Zgłoszenia z formularzy są zapisywane w panelu dostępnym tylko uprawnionej obsłudze. Ograniczanie nadużyć używa skrótu adresu IP; wpisy limitu wygasają po godzinie.</p>
+      <h2>Prawa osoby</h2>
+      <p>Przysługują prawa dostępu do danych, sprostowania, usunięcia i ograniczenia przetwarzania oraz, w przypadkach określonych prawem, przenoszenia danych i sprzeciwu. Zgodę można wycofać bez wpływu na zgodność wcześniejszego przetwarzania. Można złożyć skargę do Prezesa UODO. Żądania należy kierować na podany kontakt administratora; realizacja niektórych praw może podlegać ograniczeniom wynikającym z obowiązków prawnych.</p>
+      <h2>Dobrowolność, transfery i profilowanie</h2>
+      <p>Podanie danych jest dobrowolne, lecz dane niezbędne do zamówienia lub odpowiedzi warunkują wykonanie tych czynności. W obecnej wersji testowej nie dodano zewnętrznej analityki ani profilowania reklamowego. Przed podłączeniem dostawców należy ustalić ewentualne transfery poza EOG, ich podstawy i zabezpieczenia oraz uzupełnić tę informację. Ewentualne zautomatyzowane decyzje i profilowanie wymagają odrębnego opisania zgodnego ze stanem faktycznym.</p>
+  cookies:
+    title: 'Polityka cookies'
+    body: |
+      <h2>Cookies niezbędne</h2>
+      <p>Pliki sesyjne Drupala (nazwy zaczynające się od SESS lub SSESS) obsługują logowanie, formularze i koszyk. Cookie klaro zapamiętuje wybór dotyczący zgód przez maksymalnie 180 dni. Niezbędne pliki nie służą reklamie i są potrzebne do usługi wyraźnie żądanej przez użytkownika lub zapisania jego wyboru.</p>
+      <h2>Opcjonalne usługi</h2>
+      <p>Analityka, reklamy i zewnętrzne multimedia wymagające zgody powinny być domyślnie wyłączone. W tej instalacji nie uruchomiono Google Analytics, pikseli reklamowych ani osadzonych map. Przed dodaniem usługi trzeba zarejestrować ją w Klaro, opisać cel, dostawcę, okres przechowywania i ewentualne transfery danych oraz powiązać ładowanie zasobu ze zgodą.</p>
+      <h2>Twój wybór</h2>
+      <p>Możesz odrzucić opcjonalne usługi, zaakceptować je lub zmienić decyzję przez „Ustawienia cookies” w stopce. Brak zgody nie blokuje zakupów ani treści sklepu. Wycofanie zgody powinno zatrzymać kolejne wywołania danej usługi; wcześniej zapisane dane i cookies mogą dodatkowo wymagać usunięcia zgodnie z zasadami jej dostawcy. Cookies można też usuwać w ustawieniach przeglądarki.</p>
+  dostawa-i-platnosci:
+    title: 'Dostawa i płatności'
+    body: |
+      <h2>Płatności Przelewy24</h2>
+      <p>Przygotowujemy płatność przez przekierowanie do operatora. Zamówienie może zostać oznaczone jako opłacone dopiero po sprawdzeniu autentycznego powiadomienia i weryfikacji transakcji u operatora. Powrót z ekranu płatności sam w sobie nie potwierdza wpłaty. Integracja wymaga konta sprzedawcy, danych API i testów sandbox.</p>
+      <h2>InPost i DPD</h2>
+      <p>Przygotowane metody obejmują dostawę kurierską oraz punkty odbioru InPost. Rzeczywiste stawki, terminy nadania i doręczenia, dostępność punktów oraz obsługiwane gabaryty wymagają konfiguracji. Ceny testowe nie stanowią oferty. Nadawanie i druk etykiet wymagają aktywnych umów oraz danych API przewoźników.</p>
+  zwroty-i-reklamacje:
+    title: 'Zwroty i reklamacje'
+    body: |
+      <h2>Odstąpienie od umowy</h2>
+      <p>Dla standardowego zakupu konsumenckiego przez internet przysługuje co do zasady 14 dni na odstąpienie od otrzymania towaru. Nie musisz podawać przyczyny. Możesz użyć formularza poniżej, e-maila lub pisma. Kopię zgłoszenia złożonego przez formularz wysyłamy e-mailem. Szczegóły terminów, kosztów i wyjątków opisuje regulamin.</p>
+      <h2>Zwrot towaru</h2>
+      <p>Adres do zwrotów wymaga potwierdzenia przez sprzedawcę. Nie wysyłaj towaru na adres znaleziony w zewnętrznych katalogach firm. Zachowaj potwierdzenie nadania.</p>
+      <h2>Reklamacja</h2>
+      <p>Opisz problem i towar, którego dotyczy. Numer zamówienia ułatwi obsługę, lecz brak oryginalnego opakowania lub paragonu nie wyklucza ustawowych praw. Reklamację można złożyć przez formularz kontaktowy.</p>
+  pomoc:
+    title: 'Pomoc i najczęstsze pytania'
+    body: |
+      <h2>Czy muszę zakładać konto?</h2>
+      <p>Nie. Sklep pozwala złożyć zamówienie jako gość.</p>
+      <h2>Jak wybrać wariant?</h2>
+      <p>Na stronie produktu wybierz wariant. Cena, SKU i deklarowana dostępność aktualizują się po wyborze.</p>
+      <h2>Gdzie zgłosić problem z zakupem?</h2>
+      <p>Użyj formularza kontaktowego. Otrzymasz numer zgłoszenia. Dla odstąpienia od umowy dostępny jest osobny formularz.</p>

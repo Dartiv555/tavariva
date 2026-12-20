@@ -1,0 +1,19 @@
+uuid: 12bfd642-6f10-4a0d-aaf4-a69cfc19f3b2
+langcode: pl
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.default
+    - field.storage.commerce_product_variation.field_ean
+id: commerce_product_variation.default.field_ean
+field_name: field_ean
+entity_type: commerce_product_variation
+bundle: default
+label: 'EAN / GTIN'
+description: 'Opcjonalny kod GTIN-8, GTIN-12, EAN-13 lub GTIN-14. Zachowuje zera na początku.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

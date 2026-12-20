@@ -1,0 +1,51 @@
+uuid: 6fa82610-76b6-468f-8d79-6c750589a20f
+langcode: pl
+status: true
+dependencies:
+  config:
+    - key.key.tv_supplier_hydrostrefa
+id: hydrostrefa
+label: 'Hydrostrefa — produkty, ceny i stany'
+settings:
+  url: 'https://hydrostrefa.com/wholesaler.csv'
+  format: csv
+  auth: bearer
+  key_id: tv_supplier_hydrostrefa
+  auth_name: X-API-Key
+  enabled: false
+  interval: 0
+  delimiter: ;
+  encoding: UTF-8
+  xml_item: product
+  json_pointer: ''
+  pagination: false
+  page_parameter: page
+  size_parameter: limit
+  page_size: 500
+  max_pages: 10000
+  max_mb: 2048
+  batch_size: 50
+  currency: PLN
+  purchase_basis: gross
+  publish_new: true
+  overwrite_content: false
+  download_images: true
+  store_id: 1
+  category_id: 0
+  mapping:
+    sku: sku
+    product_id: ''
+    title: nazwa
+    price: cena_sprzedazy_brutto
+    currency: waluta_sprzedazy
+    purchase_price: cena_zakupu_brutto
+    stock: stock
+    ean: ''
+    mpn: ''
+    description: ''
+    image_url: image_url
+    brand: ''
+    category: ''
+    delivery_days: ''
+    purchase_currency: waluta_zakupu
+  technical: {  }

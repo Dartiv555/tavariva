@@ -1,0 +1,5 @@
+<div{{ attributes.addClass('tv-account-order-history') }}>
+  {{ title_prefix }}{{ title_suffix }}{{ header }}{{ exposed }}{{ attachment_before }}
+  {% if rows %}{{ rows }}{% else %}<div class="tv-account-empty"><span aria-hidden="true">▤</span><h2>{{ 'Nie masz jeszcze zamówień'|t }}</h2><p>{{ 'Zakupy złożone na tym koncie pojawią się tutaj. Będziesz mieć pod ręką datę, wartość i status każdego zamówienia.'|t }}</p><a class="tv-account-button" href="{{ path('view.tavariva_catalog.page_1') }}">{{ 'Przejdź do sklepu'|t }} →</a></div>{% endif %}
+  {{ pager }}{{ attachment_after }}{{ more }}{{ footer }}{{ feed_icons }}
+</div>

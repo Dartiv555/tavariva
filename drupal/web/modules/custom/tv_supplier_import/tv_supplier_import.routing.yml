@@ -1,0 +1,51 @@
+tv_supplier_import.dashboard:
+  path: '/admin/commerce/suppliers'
+  defaults:
+    _controller: '\Drupal\tv_supplier_import\Controller\ImportController::dashboard'
+    _title: 'Dostawcy i importy'
+  requirements: {_permission: 'administer supplier imports'}
+  options: {_admin_route: true}
+tv_supplier_import.add:
+  path: '/admin/commerce/suppliers/add'
+  defaults:
+    _form: '\Drupal\tv_supplier_import\Form\SourceForm'
+    _title: 'Nowe źródło produktów'
+  requirements: {_permission: 'administer supplier imports'}
+  options: {_admin_route: true}
+tv_supplier_import.source:
+  path: '/admin/commerce/suppliers/{source}/edit'
+  defaults:
+    _form: '\Drupal\tv_supplier_import\Form\SourceForm'
+    _title: 'Konfiguracja źródła'
+  requirements: {_permission: 'administer supplier imports'}
+  options:
+    _admin_route: true
+    parameters:
+      source: {type: 'entity:tv_supplier_source'}
+tv_supplier_import.run:
+  path: '/admin/commerce/suppliers/{source}/run'
+  defaults:
+    _form: '\Drupal\tv_supplier_import\Form\RunForm'
+    _title: 'Pobieranie i import'
+  requirements: {_permission: 'administer supplier imports'}
+  options:
+    _admin_route: true
+    parameters:
+      source: {type: 'entity:tv_supplier_source'}
+tv_supplier_import.job:
+  path: '/admin/commerce/supplier-jobs/{job}'
+  defaults:
+    _form: '\Drupal\tv_supplier_import\Form\JobForm'
+    _title: 'Przebieg pobierania i importu'
+  requirements:
+    _permission: 'administer supplier imports'
+    job: '\d+'
+  options: {_admin_route: true}
+tv_supplier_import.download:
+  path: '/admin/commerce/supplier-jobs/{job}/download'
+  defaults:
+    _controller: '\Drupal\tv_supplier_import\Controller\ImportController::download'
+  requirements:
+    _permission: 'administer supplier imports'
+    job: '\d+'
+  options: {_admin_route: true}

@@ -1,0 +1,19 @@
+uuid: a414aa9b-7d14-4afe-8be6-9560952ef56c
+langcode: pl
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - tv_catalog
+id: commerce_product_variation.field_variant_facts
+field_name: field_variant_facts
+entity_type: commerce_product_variation
+type: tv_product_fact
+settings: {  }
+module: tv_catalog
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,14 @@
+name: Tavariva Supplier Import
+type: module
+description: 'Private API downloads and streaming, queued multi-supplier imports.'
+package: Tavariva
+core_version_requirement: ^11.5 || ^12
+version: 1.2.0
+dependencies:
+  - key:key
+  - queue_ui:queue_ui
+  - hs_stock_csv:hs_stock_csv
+  - tv_catalog_facets:tv_catalog_facets
+  - tv_inventory:tv_inventory
+  - tv_content:tv_content
+

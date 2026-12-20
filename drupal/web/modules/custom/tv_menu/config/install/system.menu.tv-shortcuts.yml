@@ -1,0 +1,10 @@
+langcode: pl
+status: true
+dependencies:
+  enforced:
+    module:
+      - tv_menu
+id: tv-shortcuts
+label: 'Skróty Tavariva'
+description: 'Skróty obok przycisku Wszystkie kategorie.'
+locked: false

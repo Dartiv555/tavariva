@@ -1,0 +1,22 @@
+uuid: 8267c2b1-519a-42aa-a494-8f10247fd0d8
+langcode: pl
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - tavariva_them
+_core:
+  default_config_hash: RScMYSVpg3sTHNhrz_asGVtn31hD9I9NXGNTbQX7Mjo
+id: tavariva_them_breadcrumb
+theme: tavariva_them
+region: breadcrumb
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumby
+  label_display: '0'
+  provider: system
+visibility: {  }

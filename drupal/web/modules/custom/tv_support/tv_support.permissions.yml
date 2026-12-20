@@ -1,0 +1,3 @@
+administer tavariva customer service:
+  title: 'Manage Tavariva customer submissions and legal information'
+  restrict access: true

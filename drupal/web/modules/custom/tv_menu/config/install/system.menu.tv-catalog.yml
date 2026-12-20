@@ -1,0 +1,10 @@
+langcode: pl
+status: true
+dependencies:
+  enforced:
+    module:
+      - tv_menu
+id: tv-catalog
+label: 'Katalog Tavariva'
+description: 'Działy, grupy i podkategorie megamenu sklepu.'
+locked: false

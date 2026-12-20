@@ -1,0 +1,19 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - block
+  theme:
+    - tavariva_admin
+id: tavariva_admin_title
+theme: tavariva_admin
+region: header
+weight: -30
+provider: null
+plugin: 'page_title_block'
+settings:
+  id: 'page_title_block'
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility: { }

@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - block
+    - help
+  theme:
+    - tavariva_them
+id: tavariva_them_help
+theme: tavariva_them
+region: help
+weight: 0
+provider: null
+plugin: 'help_block'
+settings:
+  id: 'help_block'
+  label: 'Help'
+  label_display: '0'
+  provider: help
+
+visibility: {}

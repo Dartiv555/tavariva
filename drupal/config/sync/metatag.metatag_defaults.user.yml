@@ -1,0 +1,12 @@
+uuid: 02935c34-bd4d-42f4-a142-449ff0c24f10
+langcode: pl
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: MvQPTbQx0Vxwy0ordSHyixdZmLCMpvMdLD69dlwkrKc
+id: user
+label: Użytkownik
+tags:
+  canonical_url: '[user:url]'
+  description: '[site:name]'
+  title: '[user:display-name] | [site:name]'

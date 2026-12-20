@@ -1,0 +1,392 @@
+# Native Tavariva taxonomy, including the reviewed water-product distribution.
+Elektronika:
+  'Telefony i akcesoria':
+    - Smartfony
+    - 'Telefony klasyczne'
+    - 'Etui i szkła ochronne'
+    - 'Ładowarki i kable'
+    - Powerbanki
+    - 'Uchwyty do telefonów'
+  'Komputery i peryferia':
+    - Laptopy
+    - 'Komputery stacjonarne'
+    - Monitory
+    - 'Klawiatury i myszy'
+    - 'Dyski i pamięci'
+    - 'Sieci i routery'
+  'Audio i telewizja':
+    - Telewizory
+    - 'Głośniki i soundbary'
+    - 'Radia i odtwarzacze'
+    - Wzmacniacze
+    - 'Akcesoria RTV'
+  Słuchawki:
+    - 'Słuchawki bezprzewodowe'
+    - 'Słuchawki przewodowe'
+    - 'Słuchawki gamingowe'
+  'Fotografia i wideo':
+    - Aparaty
+    - Obiektywy
+    - Kamery
+    - 'Statywy i torby'
+  'Gaming i urządzenia smart':
+    - Konsole
+    - 'Gry na konsole'
+    - Kontrolery
+    - Smartwatche
+    - 'Inteligentny dom'
+'Dom i ogród':
+  Meble:
+    - 'Salon i jadalnia'
+    - Sypialnia
+    - 'Meble biurowe'
+    - 'Regały i przechowywanie'
+  'Wyposażenie kuchni':
+    - 'Garnki i patelnie'
+    - 'Naczynia i sztućce'
+    - 'Pojemniki kuchenne'
+    - 'Akcesoria do pieczenia'
+    - 'Dzbanki filtrujące'
+    - 'Filtry podzlewozmywakowe'
+    - 'Systemy odwróconej osmozy'
+    - 'Wkłady do dzbanków'
+    - Mineralizatory
+    - 'Baterie i wylewki'
+  'Tekstylia i dekoracje':
+    - 'Pościel i koce'
+    - Ręczniki
+    - 'Firany i zasłony'
+    - 'Dekoracje wnętrz'
+  Oświetlenie:
+    - 'Lampki biurkowe'
+    - 'Lampy sufitowe'
+    - 'Kinkiety i lampy stojące'
+    - 'Żarówki i taśmy LED'
+    - 'Oświetlenie ogrodowe'
+  'Ogród i taras':
+    - 'Meble ogrodowe'
+    - 'Grille i akcesoria'
+    - 'Donice i osłonki'
+    - 'Rośliny i nasiona'
+    - 'Narzędzia ogrodnicze'
+    - Nawadnianie
+  'Porządek i organizacja':
+    - 'Akcesoria do sprzątania'
+    - 'Kosze i pojemniki'
+    - 'Suszarki na pranie'
+    - 'Organizery domowe'
+AGD:
+  'Ekspresy do kawy':
+    - 'Ekspresy ciśnieniowe'
+    - 'Ekspresy przelewowe'
+    - 'Ekspresy kapsułkowe'
+    - 'Akcesoria do ekspresów'
+  'Małe AGD kuchenne':
+    - Czajniki
+    - 'Blendery i miksery'
+    - 'Roboty kuchenne'
+    - Frytkownice
+    - 'Tostery i opiekacze'
+    - 'Młynki do kawy'
+  'Duże AGD':
+    - 'Lodówki i zamrażarki'
+    - 'Pralki i suszarki'
+    - Zmywarki
+    - 'Piekarniki i płyty'
+    - Okapy
+  'Sprzątanie i prasowanie':
+    - Odkurzacze
+    - 'Roboty sprzątające'
+    - 'Myjki parowe'
+    - 'Żelazka i parownice'
+  'Klimat w domu':
+    - 'Oczyszczacze powietrza'
+    - 'Nawilżacze i osuszacze'
+    - Wentylatory
+    - 'Klimatyzatory przenośne'
+Narzędzia:
+  Elektronarzędzia:
+    - 'Wiertarki i wkrętarki'
+    - Szlifierki
+    - 'Pilarki i wyrzynarki'
+    - 'Młoty udarowe'
+    - 'Akumulatory i ładowarki narzędziowe'
+  'Narzędzia ręczne':
+    - 'Klucze i zestawy'
+    - Wkrętaki
+    - Szczypce
+    - 'Młotki i przecinaki'
+  'Pomiary i warsztat':
+    - 'Miary i poziomice'
+    - Dalmierze
+    - 'Mierniki elektryczne'
+    - 'Skrzynki narzędziowe'
+    - 'Stoły i regały warsztatowe'
+    - 'Narzędzia i sprzęt serwisowy'
+  'Osprzęt i bezpieczeństwo':
+    - 'Wiertła i bity'
+    - 'Tarcze i brzeszczoty'
+    - 'Materiały ścierne'
+    - 'Rękawice i okulary ochronne'
+'Budowa i remont':
+  'Materiały budowlane':
+    - 'Zaprawy i kleje'
+    - Izolacje
+    - 'Płyty budowlane'
+    - 'Materiały dachowe'
+  'Wykończenie wnętrz':
+    - 'Farby i akcesoria malarskie'
+    - 'Podłogi i listwy'
+    - 'Płytki i fuga'
+    - 'Drzwi i klamki'
+  'Instalacje elektryczne':
+    - 'Kable i przewody instalacyjne'
+    - 'Gniazdka i włączniki'
+    - 'Rozdzielnice i zabezpieczenia'
+    - Przedłużacze
+  'Ogrzewanie i wentylacja':
+    - Grzejniki
+    - Termostaty
+    - 'Ogrzewanie podłogowe'
+    - 'Wentylacja i rekuperacja'
+  'Wyposażenie łazienki':
+    - 'Umywalki i ceramika'
+    - 'Kabiny i brodziki'
+    - Wanny
+    - 'Baterie łazienkowe'
+  'Uzdatnianie wody':
+    - 'Sól i środki eksploatacyjne'
+    - 'Zmiękczacze wody'
+    - 'Odżelaziacze i odmanganiacze'
+    - 'Stacje wielofunkcyjne'
+    - 'Filtry węglowe'
+    - 'Złoża filtracyjne'
+    - 'Korpusy filtrów'
+    - 'Filtry mechaniczne'
+    - 'Wkłady Cintropur'
+    - 'Części do filtrów'
+    - 'Membrany osmotyczne'
+    - 'Sterylizatory UV'
+    - 'Promienniki i osłony UV'
+    - 'Akcesoria do lamp UV'
+    - 'Wkłady filtrujące'
+    - 'Butle ciśnieniowe'
+    - 'Pokrowce zbiorników'
+    - 'Zbiorniki solanki'
+    - 'Głowice sterujące'
+    - 'Części do głowic'
+    - 'Części do zmiękczaczy'
+    - 'Złączki i akcesoria RO'
+  'Instalacje hydrauliczne':
+    - 'Rury PE'
+    - 'Złączki PE'
+    - 'Przyłącza elastyczne'
+    - 'Zbiorniki hydroforowe'
+    - 'Zawory i elektrozawory'
+    - 'Uszczelki instalacyjne'
+Motoryzacja:
+  'Części samochodowe':
+    - 'Filtry samochodowe'
+    - 'Układ hamulcowy'
+    - Zawieszenie
+    - 'Części silnika'
+    - 'Elektryka samochodowa'
+  'Eksploatacja i pielęgnacja':
+    - 'Oleje i płyny'
+    - 'Kosmetyki samochodowe'
+    - 'Akcesoria do mycia'
+    - Wycieraczki
+  'Akcesoria samochodowe':
+    - 'Dywaniki i pokrowce'
+    - 'Uchwyty i organizery'
+    - Wideorejestratory
+    - 'Prostowniki i akumulatory'
+  'Koła i motocykle':
+    - Opony
+    - Felgi
+    - 'Akcesoria do kół'
+    - 'Części motocyklowe'
+    - 'Kaski i ochrona motocyklisty'
+'Sport i turystyka':
+  'Rowery i akcesoria':
+    - Rowery
+    - 'Kaski rowerowe'
+    - 'Oświetlenie rowerowe'
+    - 'Części i narzędzia rowerowe'
+  'Fitness i trening':
+    - 'Maty i gumy treningowe'
+    - 'Hantle i obciążenia'
+    - 'Sprzęt fitness'
+    - 'Akcesoria do ćwiczeń'
+  'Turystyka i biwak':
+    - 'Plecaki turystyczne'
+    - 'Namioty i śpiwory'
+    - 'Termosy i bidony'
+    - 'Latarki turystyczne'
+    - 'Filtry turystyczne'
+  'Dyscypliny sportowe':
+    - Bieganie
+    - 'Sporty zespołowe'
+    - 'Sporty wodne'
+    - 'Sporty zimowe'
+    - Wędkarstwo
+'Dziecko i zabawki':
+  Zabawki:
+    - 'Klocki i konstrukcje'
+    - 'Zabawki edukacyjne'
+    - 'Lalki i figurki'
+    - 'Pojazdy dla dzieci'
+    - 'Gry i puzzle dla dzieci'
+  'Niemowlę i opieka':
+    - Karmienie
+    - 'Pielęgnacja dziecka'
+    - 'Smoczki i gryzaki'
+    - 'Elektroniczne nianie'
+  'Wózki i podróż':
+    - 'Wózki dziecięce'
+    - 'Foteliki samochodowe'
+    - Nosidełka
+    - 'Akcesoria do wózków'
+  'Pokój i odzież dziecka':
+    - 'Meble dziecięce'
+    - 'Pościel dziecięca'
+    - 'Ubrania dziecięce'
+    - 'Buty dziecięce'
+Moda:
+  'Odzież damska':
+    - 'Sukienki i spódnice'
+    - 'Bluzki i koszule damskie'
+    - 'Spodnie damskie'
+    - 'Kurtki i płaszcze damskie'
+  'Odzież męska':
+    - 'Koszulki i bluzy męskie'
+    - 'Koszule męskie'
+    - 'Spodnie męskie'
+    - 'Kurtki i płaszcze męskie'
+  Obuwie:
+    - 'Buty damskie'
+    - 'Buty męskie'
+    - 'Obuwie sportowe'
+    - 'Akcesoria do obuwia'
+  'Dodatki i biżuteria':
+    - 'Torebki i plecaki'
+    - 'Portfele i paski'
+    - Zegarki
+    - Biżuteria
+    - 'Walizki podróżne'
+'Uroda i zdrowie':
+  Kosmetyki:
+    - 'Pielęgnacja twarzy'
+    - 'Pielęgnacja ciała'
+    - 'Pielęgnacja włosów'
+    - Makijaż
+  'Zapachy i higiena':
+    - Perfumy
+    - 'Higiena jamy ustnej'
+    - 'Higiena osobista'
+    - 'Akcesoria kosmetyczne'
+  'Urządzenia do pielęgnacji':
+    - 'Suszarki i prostownice'
+    - 'Golarki i maszynki'
+    - 'Szczoteczki elektryczne'
+    - Masażery
+  'Sprzęt do domowej kontroli':
+    - Termometry
+    - Ciśnieniomierze
+    - 'Wagi osobowe'
+    - 'Apteczki i opatrunki'
+Supermarket:
+  'Kawa i napoje':
+    - 'Kawa ziarnista'
+    - 'Kawa mielona i kapsułki'
+    - Herbata
+    - Napoje
+  'Artykuły spożywcze':
+    - 'Produkty sypkie'
+    - 'Przyprawy i dodatki'
+    - Przekąski
+    - Przetwory
+  'Chemia gospodarcza':
+    - 'Środki do prania'
+    - 'Środki do zmywania'
+    - 'Środki czystości'
+    - 'Worki i artykuły jednorazowe'
+Zwierzęta:
+  Psy:
+    - 'Karma dla psów'
+    - 'Smycze i obroże'
+    - 'Legowiska dla psów'
+    - 'Zabawki dla psów'
+  Koty:
+    - 'Karma dla kotów'
+    - 'Żwirek i kuwety'
+    - Drapaki
+    - 'Zabawki dla kotów'
+  'Małe zwierzęta i ptaki':
+    - 'Karma dla gryzoni'
+    - 'Klatki i wyposażenie'
+    - 'Karma dla ptaków'
+    - 'Akcesoria dla ptaków'
+  Akwarystyka:
+    - Akwaria
+    - 'Filtry akwariowe'
+    - 'Oświetlenie akwariowe'
+    - 'Pokarmy dla ryb'
+'Biuro i szkoła':
+  'Artykuły papiernicze':
+    - 'Papier i zeszyty'
+    - 'Długopisy i ołówki'
+    - 'Organizacja dokumentów'
+    - 'Przybory plastyczne'
+  'Wyposażenie stanowiska':
+    - 'Krzesła i fotele biurowe'
+    - 'Podstawki i uchwyty'
+    - 'Akcesoria ergonomiczne'
+    - 'Organizery biurkowe'
+  'Drukowanie i prezentacja':
+    - 'Drukarki i skanery'
+    - 'Tusze i tonery'
+    - Niszczarki
+    - 'Tablice i flipcharty'
+  'Artykuły szkolne':
+    - 'Plecaki szkolne'
+    - Piórniki
+    - 'Śniadaniówki i bidony szkolne'
+    - 'Akcesoria szkolne'
+'Kultura i hobby':
+  'Książki i publikacje':
+    - Literatura
+    - Poradniki
+    - 'Książki dla dzieci'
+    - Podręczniki
+  'Gry i rozrywka':
+    - 'Gry planszowe'
+    - 'Gry karciane'
+    - 'Puzzle dla dorosłych'
+    - 'Akcesoria do gier'
+  'Twórczość i kolekcje':
+    - Rękodzieło
+    - Modelarstwo
+    - Kolekcjonerstwo
+    - 'Materiały artystyczne'
+  Muzyka:
+    - Instrumenty
+    - 'Akcesoria muzyczne'
+    - Nagłośnienie
+    - 'Wydawnictwa muzyczne'
+'Firma i przemysł':
+  'Magazyn i logistyka':
+    - 'Regały magazynowe'
+    - 'Wózki transportowe'
+    - 'Opakowania wysyłkowe'
+    - 'Taśmy i materiały pakowe'
+  'Warsztat i produkcja':
+    - 'Narzędzia pneumatyczne'
+    - Spawanie
+    - 'Elementy złączne'
+    - 'Łożyska i napędy'
+  'Wyposażenie firmy':
+    - 'Wyposażenie sklepu'
+    - 'Wyposażenie gastronomii'
+    - Oznakowanie
+    - 'Artykuły BHP'

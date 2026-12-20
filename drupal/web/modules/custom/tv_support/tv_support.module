@@ -1,0 +1,7 @@
+<?php
+
+/** Implements hook_mail(). */
+function tv_support_mail($key, &$message, $params): void {
+  $message['subject'] = $params['subject'];
+  $message['body'][] = $params['body'];
+}

@@ -1,0 +1,4 @@
+sections:
+  css:
+    theme:
+      css/sections.css: {}

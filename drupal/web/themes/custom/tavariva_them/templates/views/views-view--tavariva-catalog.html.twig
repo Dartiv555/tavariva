@@ -1,0 +1,9 @@
+{{ attach_library('tavariva_them/products') }}
+<div{{ attributes.addClass('view', 'tv-product-grid') }}>
+  {{ title_prefix }}{{ title }}{{ title_suffix }}
+  {% if exposed %}<div class="view-filters">{{ exposed }}</div>{% endif %}
+  {% if tv_ajax_catalog %}<p class="tv-catalog-status visually-hidden" data-tv-catalog-status role="status" aria-live="polite" aria-atomic="true"></p>{% endif %}
+  {% if header %}<div class="view-header">{{ header }}</div>{% endif %}
+  {% if rows %}<div class="view-content">{{ rows }}</div>{% elseif empty %}<div class="view-empty">{{ empty }}</div>{% endif %}
+  {{ pager }}{{ attachment_after }}{{ more }}{{ footer }}{{ feed_icons }}
+</div>

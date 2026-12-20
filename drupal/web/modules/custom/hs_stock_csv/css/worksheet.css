@@ -1,0 +1,5 @@
+.hs-worksheet input[type="text"] { min-width: 8em; max-width: 12em; }
+.hs-worksheet img { max-width: 64px; height: auto; }
+.hs-worksheet td { vertical-align: middle; }
+.hs-bulk .details-wrapper { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+.hs-bulk [role="status"] { flex-basis: 100%; }

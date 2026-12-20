@@ -1,0 +1,20 @@
+uuid: a83ea7af-f733-490b-a5c1-9a9aac5a54b6
+langcode: pl
+status: true
+dependencies:
+  module:
+    - tv_menu
+  theme:
+    - tavariva_them
+id: tavariva_catalog_menu
+theme: tavariva_them
+region: primary_menu
+weight: 0
+provider: null
+plugin: tv_menu_catalog
+settings:
+  id: tv_menu_catalog
+  label: Katalog
+  label_display: ''
+  provider: tv_menu
+visibility: {  }

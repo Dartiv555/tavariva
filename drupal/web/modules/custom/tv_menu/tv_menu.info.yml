@@ -1,0 +1,10 @@
+name: Tavariva Megamenu
+type: module
+description: 'Megamenu katalogu Tavariva zarządzane w menu Drupala.'
+package: Tavariva
+core_version_requirement: ^11.5 || ^12
+version: 1.4.0
+dependencies:
+  - drupal:block
+  - drupal:menu_ui
+

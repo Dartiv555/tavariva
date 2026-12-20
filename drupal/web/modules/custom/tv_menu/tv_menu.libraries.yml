@@ -1,0 +1,10 @@
+navigation:
+  version: 1.4.0
+  css:
+    component:
+      css/menu.css: {}
+  js:
+    js/menu.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

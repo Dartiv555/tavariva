@@ -1,0 +1,8 @@
+name: Tavariva Allegro
+type: module
+description: 'Allegro REST API adapter, OAuth connection, offer drafts and order downloads.'
+package: Tavariva Marketplaces
+core_version_requirement: ^11.5 || ^12
+version: 1.0.0
+dependencies:
+  - tv_marketplace:tv_marketplace

@@ -1,0 +1,22 @@
+uuid: d4d96496-8868-4b8f-96eb-1e5eb869edf8
+langcode: pl
+status: true
+dependencies:
+  config:
+    - comment.type.tv_product_review
+    - field.storage.comment.comment_body
+  module:
+    - text
+id: comment.tv_product_review.comment_body
+field_name: comment_body
+entity_type: comment
+bundle: tv_product_review
+label: Comment
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

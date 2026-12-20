@@ -1,0 +1,24 @@
+uuid: bb731faf-c757-46a7-a125-3ae96e78ae38
+langcode: pl
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.tv_information
+  module:
+    - text
+id: node.tv_information.body
+field_name: body
+entity_type: node
+bundle: tv_information
+label: Treść
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: 0
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

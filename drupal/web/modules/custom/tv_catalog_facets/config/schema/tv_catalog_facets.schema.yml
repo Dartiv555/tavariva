@@ -1,0 +1,16 @@
+tv_catalog_facets.settings:
+  type: config_object
+  label: 'Parametry filtrów wariantów'
+  mapping:
+    attributes:
+      type: sequence
+      label: 'Atrybuty wariantów'
+      sequence: {type: string}
+    parameters:
+      type: sequence
+      label: 'Parametry techniczne'
+      sequence: {type: string}
+plugin.plugin_configuration.search_api_processor.tv_variant_values:
+  type: search_api.default_processor_configuration
+plugin.plugin_configuration.search_api_backend.tv_variant_database:
+  type: plugin.plugin_configuration.search_api_backend.search_api_db

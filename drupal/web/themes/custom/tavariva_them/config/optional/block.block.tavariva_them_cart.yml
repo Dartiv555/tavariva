@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - block
+    - commerce_cart
+  theme:
+    - tavariva_them
+id: tavariva_them_cart
+theme: tavariva_them
+region: header_actions
+weight: 0
+provider: null
+plugin: 'commerce_cart'
+settings:
+  id: 'commerce_cart'
+  label: 'Cart'
+  label_display: '0'
+  provider: commerce_cart
+  dropdown: false
+visibility: {}

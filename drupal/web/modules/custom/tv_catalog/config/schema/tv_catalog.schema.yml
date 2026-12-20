@@ -1,0 +1,19 @@
+field.formatter.settings.tv_gallery:
+  type: mapping
+  label: 'Galeria Tavariva'
+  mapping:
+    card:
+      type: boolean
+      label: 'Pokaż tylko okładkę'
+field.formatter.settings.tv_documents:
+  type: mapping
+  label: 'Dokumenty Tavariva'
+  mapping: { }
+field.formatter.settings.tv_stock:
+  type: mapping
+  label: 'Stan magazynowy Tavariva'
+  mapping: { }
+field.formatter.settings.tv_dispatch:
+  type: mapping
+  label: 'Czas wysyłki Tavariva'
+  mapping: { }

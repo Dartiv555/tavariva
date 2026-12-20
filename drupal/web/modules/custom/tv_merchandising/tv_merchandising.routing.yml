@@ -1,0 +1,7 @@
+tv_merchandising.settings:
+  path: '/admin/structure/tavariva-merchandising'
+  defaults:
+    _form: '\Drupal\tv_merchandising\Form\PromotionForm'
+    _title: 'Banery i produkty w menu'
+  requirements:
+    _permission: 'administer blocks'

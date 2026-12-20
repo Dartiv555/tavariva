@@ -1,0 +1,10 @@
+uuid: fecf25eb-12d6-46e2-869d-cfbe6e442ee7
+langcode: pl
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: iIBLu1j9n6Oo5PW-wpu5gdyNs9Kvv4LMRqtQUdJjRz8
+id: fallback
+label: 'Awaryjny format zapisu daty'
+locked: true
+pattern: 'D, j M Y - H:i'

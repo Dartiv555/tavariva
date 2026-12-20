@@ -1,0 +1,9 @@
+tv_support.submissions:
+  title: 'Wiadomości i odstąpienia'
+  parent: commerce.admin_commerce
+  route_name: tv_support.submissions
+  weight: 20
+tv_support.settings:
+  title: 'Tavariva — sprzedawca i dokumenty'
+  parent: commerce.configuration
+  route_name: tv_support.settings

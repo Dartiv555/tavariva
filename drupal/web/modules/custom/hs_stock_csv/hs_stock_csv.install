@@ -1,0 +1,10 @@
+<?php
+
+/**
+ * Implements hook_uninstall().
+ */
+function hs_stock_csv_uninstall(): void {
+  \Drupal::keyValue('hs_stock_csv.api_keys')->deleteAll();
+  \Drupal::keyValue('hs_stock_csv.api_users')->deleteAll();
+  \Drupal::configFactory()->getEditable('hs_stock_csv.customer_feed')->delete();
+}

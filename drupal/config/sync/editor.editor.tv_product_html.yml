@@ -1,0 +1,33 @@
+uuid: cbf3fa9b-33c1-4c1b-a6d2-d70fa662e7c6
+langcode: pl
+status: true
+dependencies:
+  config:
+    - filter.format.tv_product_html
+  module:
+    - ckeditor5
+format: tv_product_html
+editor: ckeditor5
+settings:
+  toolbar:
+    items:
+      - heading
+      - '|'
+      - bold
+      - italic
+      - link
+      - bulletedList
+      - numberedList
+      - '|'
+      - insertTable
+      - '|'
+      - undo
+      - redo
+  plugins:
+    ckeditor5_heading:
+      enabled_headings:
+        - heading2
+        - heading3
+        - heading4
+image_upload:
+  status: false

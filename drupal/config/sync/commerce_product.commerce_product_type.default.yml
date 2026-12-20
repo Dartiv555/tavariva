@@ -1,0 +1,15 @@
+uuid: 6cd0a780-855f-46ff-96b8-68b495cc4fb0
+langcode: pl
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: _z3gRqT6raSp9842zsMlka4awElMiTaIMS4tZpjP3_E
+id: default
+label: Domyślny
+traits: {  }
+locked: false
+description: ''
+variationTypes:
+  - default
+multipleVariations: true
+injectVariationFields: true

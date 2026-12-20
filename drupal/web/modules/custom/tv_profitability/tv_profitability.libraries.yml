@@ -1,0 +1,5 @@
+calculator:
+  css:
+    theme:
+      css/calculator.css: {}
+      css/bulk.css: {}

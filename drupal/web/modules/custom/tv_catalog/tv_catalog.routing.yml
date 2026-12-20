@@ -1,0 +1,9 @@
+tv_catalog.recommendations:
+  path: '/admin/commerce/config/tavariva-recommendations'
+  defaults:
+    _form: '\Drupal\tv_catalog\Form\CartRecommendationsSettingsForm'
+    _title: 'Polecenia produktów w koszyku'
+  requirements:
+    _permission: 'administer commerce_product'
+  options:
+    _admin_route: true

@@ -1,0 +1,17 @@
+{{ tv_summary_cache }}
+<div{{ attributes.addClass('tv-checkout-summary') }}>
+  <ul class="tv-checkout-summary__items">
+    {% for item in tv_checkout_items %}
+      <li>
+        <div class="tv-checkout-summary__image">{% if item.image %}{{ item.image }}{% else %}<span aria-hidden="true">T</span>{% endif %}</div>
+        <div class="tv-checkout-summary__details"><p class="tv-checkout-summary__name">{{ item.title }}</p>{% if item.variant %}<p>{{ item.variant }}</p>{% endif %}<p>{{ 'Ilość:'|t }} {{ item.quantity }}</p></div>
+        <strong class="tv-checkout-summary__price">{{ item.price|commerce_price_format }}</strong>
+      </li>
+    {% endfor %}
+  </ul>
+  <dl class="tv-checkout-summary__totals">
+    {% if totals.subtotal %}<div><dt>{{ 'Wartość produktów'|t }}</dt><dd>{{ totals.subtotal|commerce_price_format }}</dd></div>{% endif %}
+    {% for adjustment in totals.adjustments %}<div><dt>{{ adjustment.label }}</dt><dd>{{ adjustment.amount|commerce_price_format }}</dd></div>{% endfor %}
+    {% if totals.total %}<div class="tv-checkout-summary__total"><dt>{{ 'Razem do zapłaty'|t }}</dt><dd>{{ totals.total|commerce_price_format }}</dd></div>{% endif %}
+  </dl>
+</div>

@@ -1,0 +1,25 @@
+html.tv-lightbox-open { overflow: hidden; }
+.tv-lightbox { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 1rem; border: 0; background: transparent; color: #172b42; box-sizing: border-box; }
+.tv-lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.tv-lightbox::backdrop { background: rgb(5 13 24 / 88%); }
+.tv-lightbox__panel { width: min(100%, 80rem); max-height: 100%; overflow: auto; border-radius: .75rem; background: #fff; box-shadow: 0 1rem 5rem #0005; }
+.tv-lightbox__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 1rem; }
+.tv-lightbox button { border: 0; border-radius: .4rem; padding: .6rem .9rem; min-width: 44px; min-height: 44px; background: #edf2f7; color: #172b42; cursor: pointer; font: inherit; }
+.tv-lightbox button:hover { background: #dce8f3; }
+.tv-lightbox button:focus-visible { outline: 3px solid #1770b0; outline-offset: 3px; }
+.tv-lightbox__stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .5rem; padding: 0 .75rem; background: #f5f7fa; }
+.tv-lightbox__image { display: block; width: 100%; height: min(70dvh, 56rem); object-fit: contain; touch-action: pan-y; }
+.tv-lightbox__stage button { font-size: 2rem; line-height: 1; }
+.tv-lightbox__stage button[hidden] { display: none; }
+.tv-lightbox__stage:has(button[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.tv-lightbox__caption { margin: .75rem 1rem; overflow-wrap: anywhere; font-size: .9rem; }
+.tv-lightbox__status { margin: .5rem 1rem; font-size: .85rem; }
+.tv-lightbox__status:empty { display: none; }
+@media (max-width: 40rem) {
+  .tv-lightbox { padding: .5rem; }
+  .tv-lightbox__stage { position: relative; display: block; padding: 0; }
+  .tv-lightbox__stage button { position: absolute; z-index: 1; top: calc(50% - 24px); background: #ffffffe8; }
+  .tv-lightbox__prev { left: .4rem; }
+  .tv-lightbox__next { right: .4rem; }
+  .tv-lightbox__image { height: 65dvh; }
+}

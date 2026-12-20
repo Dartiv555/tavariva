@@ -1,0 +1,10 @@
+uuid: ccb01d10-e878-44a9-bd8e-8e26df49e8d4
+langcode: pl
+status: true
+dependencies: {  }
+id: tv_image_text
+label: 'Zdjęcie i opis'
+icon_uuid: null
+icon_default: null
+description: 'Zdjęcie po lewej lub po prawej, tekst po przeciwnej stronie.'
+behavior_plugins: {  }

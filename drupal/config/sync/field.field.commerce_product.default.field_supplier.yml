@@ -1,0 +1,19 @@
+uuid: ef9adbc8-c315-4ccb-a043-dadcbbb9b17e
+langcode: pl
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.default
+    - field.storage.commerce_product.field_supplier
+id: commerce_product.default.field_supplier
+field_name: field_supplier
+entity_type: commerce_product
+bundle: default
+label: 'Dostawca / producent'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

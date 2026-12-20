@@ -1,0 +1,11 @@
+uuid: 7f999fd9-d81a-4c03-b2d6-5caf6f3d30df
+langcode: en
+status: true
+dependencies:
+  module:
+    - path_alias
+id: path_alias.token
+label: Token
+description: null
+targetEntityType: path_alias
+cache: true

@@ -1,0 +1,20 @@
+uuid: 31160986-01ae-42d0-b739-838ceaa4845b
+langcode: pl
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product_variation.field_delivery_days
+field_name: field_delivery_days
+entity_type: commerce_product_variation
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

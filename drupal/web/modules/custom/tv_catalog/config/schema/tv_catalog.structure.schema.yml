@@ -1,0 +1,31 @@
+field.widget.settings.tv_product_fact:
+  type: mapping
+field.widget.settings.tv_product_answer:
+  type: mapping
+field.formatter.settings.tv_product_fact:
+  type: mapping
+field.formatter.settings.tv_product_answer:
+  type: mapping
+field.value.tv_product_fact:
+  type: mapping
+  mapping:
+    label: {type: string, label: 'Parameter'}
+    value: {type: string, label: 'Value'}
+    unit: {type: string, label: 'Unit'}
+field.value.tv_product_answer:
+  type: mapping
+  mapping:
+    question: {type: string, label: 'Question'}
+    answer: {type: text, label: 'Answer'}
+commerce_product.commerce_product_attribute.*.third_party.tv_catalog:
+  type: mapping
+  mapping:
+    schema_property: {type: string, label: 'Schema.org variant property'}
+tv_catalog.recommendations:
+  type: config_object
+  label: 'Polecenia produktów w koszyku'
+  mapping:
+    enabled: {type: boolean, label: 'Enabled'}
+    heading: {type: label, label: 'Heading'}
+    limit: {type: integer, label: 'Maximum products'}
+    fallback: {type: boolean, label: 'Fill with other products'}

@@ -1,0 +1,13 @@
+units:
+  pcs: 'szt.'
+  kg: kg
+  g: g
+  l: l
+  ml: ml
+  m: m
+  m2: m²
+  m3: m³
+  pack: opak.
+  bag: worek
+  set: kpl.
+  pallet: pal.

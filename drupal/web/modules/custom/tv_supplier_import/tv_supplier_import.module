@@ -1,0 +1,13 @@
+<?php
+function tv_supplier_import_cron(): void { \Drupal\tv_supplier_import\Jobs::schedule(); }
+function tv_supplier_import_file_download($uri) {
+  if (str_starts_with($uri, 'private://supplier-keys/')) return -1;
+  if (str_starts_with($uri, 'private://supplier-import/')) return \Drupal::currentUser()->hasPermission('administer supplier imports') ? ['Content-Type' => 'application/octet-stream', 'Cache-Control' => 'private, no-store'] : -1;
+}
+function tv_supplier_import_commerce_product_variation_presave($variant): void {
+  $title = \Drupal\tv_supplier_import\RecordImporter::$savingTitle;
+  if ($title !== NULL) { $variant->setTitle($title); return; }
+  if ($variant->isNew()) return;
+  $map = \Drupal::database()->select('tv_supplier_item', 'i')->fields('i', ['external_id'])->condition('variation_id', $variant->id())->range(0, 1)->execute()->fetchAssoc();
+  if ($map && ($product = $variant->getProduct())) $variant->setTitle(mb_substr($product->label() . ' — ' . $map['external_id'], 0, 255));
+}

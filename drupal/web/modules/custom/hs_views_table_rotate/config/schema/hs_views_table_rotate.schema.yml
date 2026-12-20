@@ -1,0 +1,3 @@
+views.style.hs_views_table_rotate:
+  type: views_style
+  label: 'HS Views Table Rotate'

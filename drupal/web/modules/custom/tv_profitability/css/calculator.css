@@ -1,0 +1,4 @@
+.tv-profit-result { margin-top: 2rem; padding: 1.5rem; border: 1px solid #b9d8c8; border-radius: 1rem; background: #f0faf5; }
+.tv-profit-result h2 { color: #176345; }
+.tv-profit-result--negative { border-color: #e2b9bc; background: #fff3f3; }
+.tv-profit-result--negative h2 { color: #a52c39; }

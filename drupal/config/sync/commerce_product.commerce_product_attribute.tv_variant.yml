@@ -1,0 +1,12 @@
+uuid: cdca27c1-69d1-46c5-9bd0-2c30dce10d34
+langcode: pl
+status: true
+dependencies:
+  module:
+    - tv_catalog
+third_party_settings:
+  tv_catalog:
+    schema_property: color
+id: tv_variant
+label: Wariant
+elementType: select

@@ -1,0 +1,8 @@
+uuid: 4535d368-dcd6-4ec7-87ce-1f1433012585
+langcode: pl
+status: true
+dependencies: {  }
+id: tv-footer-information
+label: 'Stopka — informacje'
+description: null
+locked: false

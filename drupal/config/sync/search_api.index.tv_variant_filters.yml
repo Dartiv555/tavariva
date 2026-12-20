@@ -1,0 +1,193 @@
+uuid: bdaaf434-f45f-4db3-a1c6-1aa786ee64cb
+langcode: pl
+status: true
+dependencies:
+  config:
+    - field.storage.commerce_product.field_categories
+    - search_api.server.tv_faceted_database
+  module:
+    - commerce_product
+    - tv_catalog_facets
+id: tv_variant_filters
+name: 'Warianty do filtracji Tavariva'
+description: null
+read_only: false
+field_settings:
+  attr_tv_variant:
+    label: Kolor
+    property_path: tv_attr_tv_variant
+    type: string
+  brand:
+    label: brand
+    property_path: tv_brand
+    type: text
+  category:
+    label: category
+    datasource_id: 'entity:commerce_product_variation'
+    property_path: 'product_id:entity:field_categories'
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product.field_categories
+      module:
+        - commerce_product
+  category_name:
+    label: category_name
+    property_path: tv_category_name
+    type: text
+  ean:
+    label: ean
+    property_path: tv_ean
+    type: text
+    boost: 8.0
+  facet_brand:
+    label: Marka
+    property_path: tv_facet_brand
+    type: string
+  facet_delivery:
+    label: 'Czas wysyłki'
+    property_path: tv_facet_delivery
+    type: string
+  facet_stock:
+    label: Dostępność
+    property_path: tv_facet_stock
+    type: string
+  model:
+    label: model
+    property_path: tv_model
+    type: text
+  mpn:
+    label: mpn
+    property_path: tv_mpn
+    type: text
+  parent_key:
+    label: parent_key
+    property_path: tv_parent_key
+    type: string
+  sku:
+    label: sku
+    property_path: tv_sku
+    type: text
+    boost: 8.0
+  spec_2956fb6732cc0e54:
+    label: 'Pojemność zbiornika'
+    property_path: tv_spec_2956fb6732cc0e54
+    type: string
+  spec_29e5199eb727b719:
+    label: Regulacja
+    property_path: tv_spec_29e5199eb727b719
+    type: string
+  spec_2c79072c7d787908:
+    label: Zastosowanie
+    property_path: tv_spec_2c79072c7d787908
+    type: string
+  spec_5b8ea8283b0d3494:
+    label: Łączność
+    property_path: tv_spec_5b8ea8283b0d3494
+    type: string
+  spec_c5719a9cb72562ce:
+    label: 'Źródło światła'
+    property_path: tv_spec_c5719a9cb72562ce
+    type: string
+  spec_e6876a897830117b:
+    label: 'Czas pracy'
+    property_path: tv_spec_e6876a897830117b
+    type: string
+  spec_f05461a3b202d5c0:
+    label: 'Redukcja hałasu'
+    property_path: tv_spec_f05461a3b202d5c0
+    type: string
+  spec_fcdd841f16600b56:
+    label: Moc
+    property_path: tv_spec_fcdd841f16600b56
+    type: string
+  status:
+    label: status
+    property_path: tv_status
+    type: boolean
+  summary:
+    label: summary
+    property_path: tv_summary
+    type: text
+  title:
+    label: title
+    property_path: tv_title
+    type: text
+  variation_id:
+    label: variation_id
+    property_path: tv_variation_id
+    type: integer
+datasource_settings:
+  'entity:commerce_product_variation':
+    bundles:
+      default: false
+      selected:
+        - default
+    languages:
+      default: true
+      selected: {  }
+processor_settings:
+  add_url: {  }
+  aggregated_field: {  }
+  custom_value: {  }
+  entity_type: {  }
+  ignorecase:
+    weights:
+      preprocess_index: -5
+      preprocess_query: -8
+    all_fields: false
+    fields:
+      - brand
+      - category_name
+      - ean
+      - model
+      - mpn
+      - sku
+      - summary
+      - title
+  language_with_fallback: {  }
+  rendered_item: {  }
+  tokenizer:
+    weights:
+      preprocess_index: -2
+      preprocess_query: -5
+    all_fields: false
+    fields:
+      - brand
+      - category_name
+      - ean
+      - model
+      - mpn
+      - sku
+      - summary
+      - title
+    spaces: ''
+    ignored: ._-
+    overlap_cjk: 1
+    minimum_word_size: '2'
+  transliteration:
+    weights:
+      preprocess_index: -4
+      preprocess_query: -7
+    all_fields: false
+    fields:
+      - brand
+      - category_name
+      - ean
+      - model
+      - mpn
+      - sku
+      - summary
+      - title
+  tv_variant_values:
+    weights:
+      alter_items: 0
+tracker_settings:
+  default:
+    indexing_order: fifo
+options:
+  cron_limit: 50
+  delete_on_fail: true
+  index_directly: true
+  track_changes_in_references: true
+server: tv_faceted_database

@@ -1,0 +1,10 @@
+{{ hs_units_stock_metadata }}
+{{ hs_stock_metadata }}
+<div{{ attributes.addClass('hs-stock-level', 'hs-supply-row') }}>
+  {% if hs_units_stock_indicator %}
+    <span class="hs-stock-dot hs-stock-dot--{{ hs_units_stock_indicator }}" role="img" aria-label="{{ hs_units_stock_label }}" title="{{ hs_units_stock_label }}"></span>
+  {% endif %}
+  <span{{ title_attributes.addClass('hs-supply-label') }}>{{ label|default('Stan magazynowy') }}</span>
+  <strong class="hs-supply-value">{{ hs_units_stock_label|default('Stan nieznany') }}</strong>
+</div>
+

@@ -1,0 +1,16 @@
+uuid: e4c88423-6489-47c7-b076-4c536562e9d0
+langcode: pl
+status: true
+dependencies:
+  module:
+    - media
+  enforced:
+    module:
+      - media_library
+_core:
+  default_config_hash: h9eGjVAfAa4nod-BMI9TzN2uZwl7_WhRYREJZlOC6fs
+id: media.media_library
+label: 'Biblioteka mediów'
+description: null
+targetEntityType: media
+cache: true

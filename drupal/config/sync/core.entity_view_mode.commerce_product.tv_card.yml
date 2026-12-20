@@ -1,0 +1,11 @@
+uuid: 09e27138-2826-496e-b281-6907961138b2
+langcode: pl
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product.tv_card
+label: 'Karta Tavariva'
+description: null
+targetEntityType: commerce_product
+cache: true

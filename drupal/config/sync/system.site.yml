@@ -1,0 +1,14 @@
+_core:
+  default_config_hash: 8Dt5RwcCjBWPI26uQwNdylRsMslnf_lXx8DlHKso6BQ
+langcode: pl
+uuid: 328c6015-c0b1-4fcb-a94e-f1358cc1851b
+name: 'Tavariva — testy lokalne'
+mail: sklep@tavariva.local
+slogan: ''
+page:
+  403: ''
+  404: ''
+  front: /katalog
+weight_select_max: 100
+default_langcode: pl
+mail_notification: null

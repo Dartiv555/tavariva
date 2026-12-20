@@ -1,0 +1,8 @@
+<article{{ attributes.addClass('tv-account-order-detail') }}>
+  {% if tv_account_order %}<div class="tv-account-section-heading"><h2>{{ 'Zamówienie nr @number'|t({'@number': tv_account_order.number}) }}</h2><span class="tv-account-badge">{{ tv_account_order.status }}</span></div><a class="tv-account-back" href="{{ path('view.commerce_user_orders.order_page', {'user': tv_account_order.user_id}) }}">← {{ 'Wszystkie zamówienia'|t }}</a>{% endif %}
+  <div class="tv-account-order-dates">{{ order.placed }}{{ order.completed }}</div>
+  <section class="tv-account-order-products"><h3>{{ 'Kupione produkty'|t }}</h3>{{ order.order_items }}</section>
+  {{ tv_order_service_actions }}
+  <div class="tv-account-order-columns"><section><h3>{{ 'Dane do zamówienia'|t }}</h3>{{ order.mail }}{% if order.shipping_information %}<h4>{{ 'Dostawa'|t }}</h4>{{ order.shipping_information }}{% endif %}{% if order.billing_information %}<h4>{{ 'Dane rozliczeniowe'|t }}</h4>{{ order.billing_information }}{% endif %}</section><section><h3>{{ 'Podsumowanie płatności'|t }}</h3>{{ order.total_price }}{% if order.balance %}<div class="tv-account-balance"><span>{{ 'Pozostało do zapłaty'|t }}</span>{{ order.balance }}</div>{% endif %}</section></div>
+  {{ order|without('order_number', 'mail', 'placed', 'completed', 'state', 'order_items', 'total_price', 'balance', 'shipping_information', 'billing_information', 'billing_profile') }}
+</article>

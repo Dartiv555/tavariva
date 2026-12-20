@@ -1,0 +1,14 @@
+tv_catalog.recommendations:
+  title: 'Polecenia w koszyku'
+  description: 'Ustaw widoczność i liczbę propozycji produktów w koszyku.'
+  route_name: tv_catalog.recommendations
+  parent: commerce.configuration
+  weight: 30
+tv_catalog.categories:
+  title: 'Kategorie produktów'
+  description: 'Zarządzaj działami, podkategoriami i ich hierarchią.'
+  route_name: entity.taxonomy_vocabulary.overview_form
+  route_parameters:
+    taxonomy_vocabulary: tv_categories
+  parent: commerce.admin_commerce
+  weight: -19

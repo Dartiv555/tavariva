@@ -1,0 +1,6 @@
+quantity:
+  js:
+    quantity.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

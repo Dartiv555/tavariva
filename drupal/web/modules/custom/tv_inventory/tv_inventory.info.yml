@@ -1,0 +1,12 @@
+name: Tavariva Inventory
+type: module
+description: 'Commerce Stock integration, migration and indexed availability for Tavariva.'
+package: Tavariva
+core_version_requirement: ^11.5 || ^12
+version: 1.0.0
+dependencies:
+  - tv_catalog:tv_catalog
+  - commerce_stock:commerce_stock_local
+  - commerce_stock:commerce_stock_field
+  - commerce_stock:commerce_stock_ui
+  - commerce_stock:commerce_stock_enforcement

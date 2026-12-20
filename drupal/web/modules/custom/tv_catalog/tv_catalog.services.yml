@@ -1,0 +1,5 @@
+services:
+  tv_catalog.stock_availability:
+    class: Drupal\tv_catalog\StockAvailability
+    tags:
+      - { name: commerce_order.availability_checker, priority: 100 }

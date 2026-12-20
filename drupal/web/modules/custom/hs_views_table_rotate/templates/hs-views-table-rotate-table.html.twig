@@ -1,0 +1,20 @@
+{# Each Views result is a column; fields with no values are omitted. #}
+{% if rows %}
+<div class="hs-views-table-rotate-wrapper" role="region" aria-label="{{ 'Product specifications'|t }}" tabindex="0">
+<table{{ attributes.addClass('views-table', 'hs-views-table-rotate') }} style="--hs-table-columns: {{ rows|first|length }};">
+  <tbody>
+    {% for row in rows %}
+      <tr>
+        {% for column in row %}
+          {% if loop.first %}
+            <th scope="row">{{ column.data }}</th>
+          {% else %}
+            <td>{{ column.data }}</td>
+          {% endif %}
+        {% endfor %}
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}

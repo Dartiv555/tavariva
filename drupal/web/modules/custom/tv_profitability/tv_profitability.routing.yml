@@ -1,0 +1,15 @@
+tv_profitability.allegro:
+  path: '/admin/commerce/profitability/allegro'
+  defaults:
+    _form: '\Drupal\tv_profitability\Form\BulkForm'
+    _title: 'Allegro — opłacalność całego katalogu'
+  requirements: {_permission: 'calculate tavariva profitability'}
+  options: {_admin_route: true}
+
+tv_profitability.calculator:
+  path: '/admin/commerce/profitability'
+  defaults:
+    _form: '\Drupal\tv_profitability\Form\CalculatorForm'
+    _title: 'Opłacalność sprzedaży'
+  requirements: {_permission: 'calculate tavariva profitability'}
+  options: {_admin_route: true}

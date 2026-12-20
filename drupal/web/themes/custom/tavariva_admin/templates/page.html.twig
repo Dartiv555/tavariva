@@ -1,0 +1,26 @@
+{#
+/**
+ * @file
+ * Administrative page layout for Tavariva.
+ */
+#}
+<div class="ta-shell" data-ta-shell>
+  <main class="ta-workspace">
+    <div class="visually-hidden"><a id="main-content" tabindex="-1"></a></div>
+    {% if page.breadcrumb or page.header %}
+      <header class="ta-page-header">
+        {{ page.breadcrumb }}
+        {{ page.header }}
+      </header>
+    {% endif %}
+
+    {{ page.pre_content }}
+    <div class="page-content clearfix">
+      {{ page.highlighted }}
+      {% if page.help %}
+        <div class="help">{{ page.help }}</div>
+      {% endif %}
+      {{ page.content }}
+    </div>
+  </main>
+</div>

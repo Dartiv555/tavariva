@@ -1,0 +1,14 @@
+<?php
+
+/** Use the catalog editor instead of the base theme's empty node sidebar. */
+function tavariva_admin_form_alter(array &$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id): void {
+  if (!isset($form['#attributes']['data-tv-product-editor'])) return;
+  $form['#theme'] = 'tv_product_editor_form';
+  foreach (['default_admin_sidebar', 'default_admin_sidebar_overlay', 'default_admin_sticky_actions', 'default_admin_move_focus_to_sticky_bar', 'revision_information'] as $name) unset($form[$name]);
+  foreach (['advanced', 'meta', 'author', 'footer'] as $name) if (isset($form[$name])) $form[$name]['#access'] = FALSE;
+  if (isset($form['status'])) $form['status']['#group'] = 'tv_publication';
+  $form['#attached']['library'] = array_values(array_diff($form['#attached']['library'] ?? [], ['default_admin/sidebar', 'default_admin/node-form', 'default_admin/edit_form', 'default_admin/more_actions']));
+  $form['#after_build'] = array_values(array_filter($form['#after_build'] ?? [], static fn($callback) => $callback !== [\Drupal\default_admin\Hook\FormHooks::class, 'formAfterBuild']));
+  $form['#attributes']['class'] = array_values(array_diff($form['#attributes']['class'] ?? [], ['node-edit-form', 'has-sticky-form-actions']));
+  if (isset($form['actions']['#attributes']['class'])) $form['actions']['#attributes']['class'] = array_values(array_diff($form['actions']['#attributes']['class'], ['sticky-form-actions']));
+}

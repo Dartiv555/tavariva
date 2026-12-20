@@ -1,0 +1,16 @@
+uuid: 70367388-a798-401e-a94d-bee21cb79985
+langcode: pl
+status: true
+dependencies:
+  module:
+    - profile
+  enforced:
+    module:
+      - commerce_shipping
+_core:
+  default_config_hash: JPUL4eD5T2YoK0l8mg_Ey9_HY9vGRwqr4BM_GqaAgmw
+id: profile.shipping
+label: Shipping
+description: null
+targetEntityType: profile
+cache: true

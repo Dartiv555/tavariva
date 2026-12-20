@@ -1,0 +1,12 @@
+name: Tavariva Service Forms
+type: module
+description: 'Webform customer service, order returns and complaints with private case tracking.'
+package: Tavariva
+core_version_requirement: ^11.5 || ^12
+version: 1.0.0
+dependencies:
+  - webform:webform
+  - webform:webform_ui
+  - tv_support:tv_support
+  - tv_auth:tv_auth
+  - commerce:commerce_order

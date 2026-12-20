@@ -1,0 +1,70 @@
+<?php
+
+/**
+ * @file
+ * Adds compact administrative navigation to storefront pages.
+ */
+
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Menu\MenuTreeParameters;
+use Drupal\Core\Cache\CacheableMetadata;
+
+/**
+ * Implements hook_theme().
+ */
+function tv_admin_menu_theme(): array {
+  return [
+    'tv_admin_menu' => [
+      'variables' => ['items' => [], 'account_name' => ''],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_page_top().
+ */
+function tv_admin_menu_page_top(array &$page_top): void {
+  $account = \Drupal::currentUser();
+  $access = AccessResult::allowedIf($account->isAuthenticated())
+    ->addCacheContexts(['user.roles:authenticated'])
+    ->andIf(AccessResult::allowedIfHasPermissions($account, [
+      'access tavariva storefront admin menu',
+      'access administration pages',
+    ]));
+
+  $page_top['tv_admin_menu'] = ['#access' => $access];
+  if (!$access->isAllowed()) {
+    return;
+  }
+
+  $menu_tree = \Drupal::menuTree();
+  $active_trail = \Drupal::service('menu.active_trail')->getActiveTrailIds('admin');
+  $parameters = (new MenuTreeParameters())
+    ->setRoot('system.admin')
+    ->excludeRoot()
+    ->setMaxDepth(7)
+    ->setActiveTrail($active_trail)
+    ->onlyEnabledLinks();
+
+  $tree = $menu_tree->load('admin', $parameters);
+  $tree = $menu_tree->transform($tree, [
+    ['callable' => 'menu.default_tree_manipulators:checkAccess'],
+    ['callable' => 'menu.default_tree_manipulators:generateIndexAndSort'],
+  ]);
+
+  $build = $menu_tree->build($tree);
+  $page_top['tv_admin_menu'] += [
+    '#theme' => 'tv_admin_menu',
+    '#items' => $build['#items'] ?? [],
+    '#account_name' => $account->getDisplayName(),
+    '#attached' => ['library' => ['tv_admin_menu/menu']],
+    '#cache' => [
+      'keys' => ['tv_admin_menu', 'topbar'],
+      'contexts' => ['user', 'user.permissions', 'route.menu_active_trails:admin', 'languages:language_interface'],
+      'tags' => ['config:system.menu.admin', 'config:core.extension'],
+    ],
+  ];
+  CacheableMetadata::createFromRenderArray($page_top['tv_admin_menu'])
+    ->merge(CacheableMetadata::createFromRenderArray($build))
+    ->applyTo($page_top['tv_admin_menu']);
+}

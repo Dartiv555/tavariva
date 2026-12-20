@@ -1,0 +1,58 @@
+uuid: b504c19b-781c-4ce6-ac04-b99e6ba39d32
+langcode: pl
+status: true
+dependencies:
+  module:
+    - commerce_payment
+    - tv_checkout
+_core:
+  default_config_hash: 50QUbDL5hfMj6JF3n2JcOsPZtzq8PyU9UR0iXIpVThA
+label: Domyślny
+id: default
+plugin: multistep_default
+configuration:
+  display_checkout_progress: false
+  display_checkout_progress_breadcrumb_links: false
+  display_sidebar_checkout_complete: true
+  guest_order_assign: false
+  guest_new_account: false
+  guest_new_account_notify: false
+  panes:
+    login:
+      step: login
+      weight: 0
+      allow_guest_checkout: true
+      allow_registration: false
+    contact_information:
+      display_label: 'Dane kontaktowe'
+      step: order_information
+      weight: 1
+      double_entry: false
+      always_display: true
+    billing_information:
+      display_label: 'Dane rozliczeniowe'
+      step: order_information
+      weight: 2
+    review:
+      display_label: 'Sprawdź dane'
+      step: review
+      weight: 3
+    completion_message:
+      step: complete
+      weight: 4
+      message:
+        value: 'Numer Twojego zamówienia: [commerce_order:order_number]. Zachowaj go do kontaktu z obsługą.'
+        format: plain_text
+      display_pane_summaries: true
+    order_summary:
+      display_label: 'Twoje zamówienie'
+      step: _sidebar
+      weight: 5
+      view: ''
+    tv_terms:
+      step: review
+      weight: 100
+    payment_information:
+      display_label: 'Adres i płatność'
+    shipping_information:
+      display_label: Dostawa

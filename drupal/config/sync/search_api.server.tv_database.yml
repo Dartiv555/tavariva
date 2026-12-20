@@ -1,0 +1,15 @@
+uuid: 09d8c74f-756c-43e0-93b2-aa0f6a7f188e
+langcode: pl
+status: true
+dependencies:
+  module:
+    - search_api_db
+id: tv_database
+name: 'Tavariva — baza wyszukiwania'
+description: ''
+backend: search_api_db
+backend_config:
+  database: 'default:default'
+  min_chars: 2
+  matching: partial
+  phrase: bigram

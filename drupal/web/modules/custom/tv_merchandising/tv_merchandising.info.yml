@@ -1,0 +1,11 @@
+name: Tavariva — banery i polecane produkty
+type: module
+description: Edytowalny slider produktowy i promocje w menu katalogu.
+package: Tavariva
+core_version_requirement: ^11.2
+version: 1.0.0
+dependencies:
+  - hs_slider:hs_slider
+  - tv_menu:tv_menu
+  - tv_inventory:tv_inventory
+  - commerce:commerce_product

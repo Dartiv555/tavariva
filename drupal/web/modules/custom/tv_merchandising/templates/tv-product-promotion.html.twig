@@ -1,0 +1,5 @@
+<div class="tv-menu__card tv-menu__product" style="--tv-menu-card:#f2f6fa">
+  <div><p class="tv-menu__kicker">{{ heading }}</p><h3>{{ product.title }}</h3>{% if product.description %}<p>{{ product.description }}</p>{% endif %}</div>
+  <a href="{{ product.url }}" tabindex="-1" aria-hidden="true"><img src="{{ product.image }}" alt="" loading="lazy" decoding="async" width="400" height="300" style="object-fit:contain;background:white"></a>
+  <div><strong>{{ product.price }}</strong><div class="tv-menu__card-cta"><a href="{{ product.url }}">{{ 'Zobacz produkt'|t }} <span aria-hidden="true">→</span></a></div></div>
+</div>

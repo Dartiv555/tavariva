@@ -1,0 +1,27 @@
+uuid: 849670f2-1e61-4a9b-a26c-37604e6209d1
+langcode: pl
+status: false
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - system
+  theme:
+    - tavariva_them
+_core:
+  default_config_hash: lLKMZB6RFnsaKxXZHZCvLyqsT8HiO6zcX3oHguwu2cs
+id: tavariva_them_menu
+theme: tavariva_them
+region: primary_menu
+weight: 0
+provider: null
+plugin: 'system_menu_block:main'
+settings:
+  id: 'system_menu_block:main'
+  label: 'Główna nawigacja'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 2
+  expand_all_items: false
+visibility: {  }

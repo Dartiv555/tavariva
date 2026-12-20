@@ -1,0 +1,8 @@
+<?php
+function tv_service_forms_preprocess_commerce_order(array &$variables): void {
+  if(\Drupal::routeMatch()->getRouteName()!=='entity.commerce_order.user_view')return;
+  $order=$variables['order_entity'];if(!\Drupal\tv_service_forms\Cases::orderAccess($order))return;
+  $build=['#type'=>'container','#attributes'=>['class'=>['tv-order-service-actions']],'#attached'=>['library'=>['tv_service_forms/forms']],'#cache'=>['max-age'=>0]];
+  foreach(['return'=>'Zgłoś zwrot towaru','complaint'=>'Zgłoś reklamację']as$kind=>$label)$build[$kind]=['#type'=>'link','#title'=>$label,'#url'=>\Drupal\Core\Url::fromRoute('tv_service_forms.'.$kind,['user'=>$order->getCustomerId(),'commerce_order'=>$order->id()]),'#attributes'=>['class'=>['tv-order-service-action']]];
+  $variables['tv_order_service_actions']=$build;
+}

@@ -1,0 +1,2 @@
+<?php
+function tv_amazon_tv_marketplace_adapters(): array {return ['amazon'=>\Drupal\tv_amazon\AmazonAdapter::class];}

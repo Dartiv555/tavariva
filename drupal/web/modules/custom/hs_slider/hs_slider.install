@@ -1,0 +1,76 @@
+<?php
+
+use Drupal\Core\Utility\UpdateException;
+use Drupal\media\Entity\Media;
+use Drupal\media\Entity\MediaType;
+use Drupal\file\Entity\File;
+
+/**
+ * Convert legacy slider uploads to image Media without changing backgrounds.
+ */
+function hs_slider_update_11001(): string {
+  if (!\Drupal::moduleHandler()->moduleExists('media') || !\Drupal::moduleHandler()->moduleExists('media_library')) {
+    throw new UpdateException('Włącz Media i Media Library (drush en media media_library -y), następnie ponów aktualizację.');
+  }
+  $blocks = \Drupal::entityTypeManager()->getStorage('block')->loadByProperties(['plugin' => 'hs_slider']);
+  $image_type = NULL;
+  foreach (MediaType::loadMultiple() as $type) {
+    if ($type->getSource()->getPluginId() === 'image') {
+      $image_type = $type;
+      break;
+    }
+  }
+  $converted = 0;
+  foreach ($blocks as $block) {
+    $settings = $block->get('settings');
+    $changed = FALSE;
+    foreach ($settings['slides'] ?? [] as $i => $slide) {
+      foreach (['image', 'mobile_image'] as $key) {
+        $fid = (int) ($slide[$key] ?? 0);
+        if ($fid && empty($slide[$key . '_media'])) {
+          if (!$image_type) {
+            throw new UpdateException('Utwórz typ Media ze źródłem Obraz w /admin/structure/media, następnie ponów aktualizację.');
+          }
+          $file = File::load($fid);
+          if (!$file) {
+            throw new UpdateException('Nie znaleziono pliku ' . $fid . ' w bloku ' . $block->id() . '. Przywróć plik lub usuń jego referencję przed ponowieniem aktualizacji.');
+          }
+          $source_field = $image_type->getSource()->getSourceFieldDefinition($image_type)->getName();
+          $matches = \Drupal::entityTypeManager()->getStorage('media')->getQuery()
+            ->accessCheck(FALSE)
+            ->condition('bundle', $image_type->id())
+            ->condition('status', 1)
+            ->condition($source_field . '.target_id', $fid)
+            ->range(0, 1)
+            ->execute();
+          if ($matches) {
+            $mid = reset($matches);
+          }
+          else {
+            $media = Media::create([
+              'bundle' => $image_type->id(),
+              'name' => $file->getFilename(),
+              'uid' => $file->getOwnerId(),
+              'status' => 1,
+              $source_field => ['target_id' => $fid, 'alt' => $file->getFilename()],
+            ]);
+            $media->save();
+            $mid = $media->id();
+          }
+          $settings['slides'][$i][$key . '_media'] = (int) $mid;
+          $converted++;
+        }
+        if (array_key_exists($key, $slide)) {
+          unset($settings['slides'][$i][$key]);
+          $changed = TRUE;
+        }
+      }
+    }
+    if ($changed) {
+      // The legacy presave hook releases only the old block file usage.
+      // Media owns the underlying image usage from this point onward.
+      $block->set('settings', $settings)->save();
+    }
+  }
+  return 'Przeniesiono zdjęcia slidera do Media: ' . $converted . '.';
+}

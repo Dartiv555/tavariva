@@ -1,0 +1,11 @@
+name: Tavariva Marketplace
+type: module
+description: 'Shared private offer outbox, order inbox and API jobs for marketplace adapters.'
+package: Tavariva
+core_version_requirement: ^11.5 || ^12
+version: 1.0.0
+dependencies:
+  - key:key
+  - commerce:commerce_order
+  - tv_inventory:tv_inventory
+  - tv_profitability:tv_profitability

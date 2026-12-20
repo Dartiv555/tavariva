@@ -1,0 +1,3 @@
+administer supplier imports:
+  title: 'Zarządzaj źródłami, kluczami i importami dostawców'
+  restrict access: true

@@ -1,0 +1,70 @@
+<?php
+
+use Drupal\block\BlockInterface;
+use Drupal\file\Entity\File;
+
+/**
+ * Implements hook_theme().
+ */
+function hs_slider_theme($existing, $type, $theme, $path): array {
+  return ['hs_slider' => ['variables' => ['slides' => [], 'autoplay' => FALSE, 'interval' => 6000, 'heading_tag' => 'p', 'effect' => 'fade', 'duration' => 600, 'gradient_style' => ''], 'template' => 'hs-slider']];
+}
+
+/**
+ * Implements hook_block_presave().
+ * Track legacy uploads until update 11001 converts them to Media.
+ */
+function hs_slider_block_presave(BlockInterface $block): void {
+  if ($block->getPluginId() !== 'hs_slider') {
+    return;
+  }
+  $usage = \Drupal::service('file.usage');
+  $previous = $block->isNew() ? NULL : \Drupal::entityTypeManager()->getStorage('block')->loadUnchanged($block->id());
+  $old_ids = hs_slider_file_ids($previous ? $previous->get('settings') : []);
+  $new_ids = hs_slider_file_ids($block->get('settings'));
+  foreach (array_diff($old_ids, $new_ids) as $fid) {
+    if ($file = File::load($fid)) {
+      $usage->delete($file, 'hs_slider', 'block', $block->id(), 0);
+    }
+  }
+  foreach ($new_ids as $fid) {
+    if ($file = File::load($fid)) {
+      if ($file->isTemporary()) {
+        $file->setPermanent();
+        $file->save();
+      }
+      $tracked = $usage->listUsage($file);
+      if (empty($tracked['hs_slider']['block'][$block->id()])) {
+        $usage->add($file, 'hs_slider', 'block', $block->id());
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_block_delete().
+ */
+function hs_slider_block_delete(BlockInterface $block): void {
+  if ($block->getPluginId() === 'hs_slider') {
+    foreach (hs_slider_file_ids($block->get('settings')) as $fid) {
+      if ($file = File::load($fid)) {
+        \Drupal::service('file.usage')->delete($file, 'hs_slider', 'block', $block->id(), 0);
+      }
+    }
+  }
+}
+
+/**
+ * Collect unique file IDs, including images in disabled slides.
+ */
+function hs_slider_file_ids(array $settings): array {
+  $ids = [];
+  foreach ($settings['slides'] ?? [] as $slide) {
+    foreach (['image', 'mobile_image'] as $key) {
+      if (!empty($slide[$key])) {
+        $ids[] = (int) $slide[$key];
+      }
+    }
+  }
+  return array_values(array_unique($ids));
+}

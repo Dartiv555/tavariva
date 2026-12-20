@@ -1,0 +1,19 @@
+hs_stock_csv.import:
+  title: 'Import stanów i cen CSV'
+  parent: commerce.admin_commerce
+  route_name: hs_stock_csv.import
+  weight: 50
+hs_stock_csv.customer_feed_settings:
+  title: 'Udostępnianie cen klientom'
+  parent: commerce.admin_commerce
+  route_name: hs_stock_csv.customer_feed_settings
+  weight: 51
+hs_stock_csv.customer_prices:
+  title: 'Wholesaler'
+  menu_name: account
+  route_name: hs_stock_csv.customer_prices
+hs_stock_csv.variations:
+  title: 'Warianty — ceny i stany'
+  parent: commerce.admin_commerce
+  route_name: hs_stock_csv.variations
+  weight: 49

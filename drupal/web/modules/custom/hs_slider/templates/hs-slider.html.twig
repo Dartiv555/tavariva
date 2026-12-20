@@ -1,0 +1,40 @@
+{% set heading_tag = heading_tag == 'h1' ? 'h1' : 'p' %}
+{% if slides %}
+  <section class="hs-slider" style="{{ gradient_style }}" aria-roledescription="{{ 'karuzela'|t }}" aria-label="{{ 'Oferta Tavariva'|t }}" data-autoplay="{{ autoplay ? 'true' : 'false' }}" data-interval="{{ interval }}" data-effect="{{ effect }}" data-duration="{{ duration }}">
+    <div class="hs-slider__slides">
+      {% for slide in slides %}
+        <article class="hs-slider__slide hs-slider__slide--{{ slide.position }}{{ slide.product_image ? ' hs-slider__slide--product' }}" {% if slide.gradient_style %}style="{{ slide.gradient_style }}"{% endif %} role="group" aria-roledescription="{{ 'slajd'|t }}" aria-label="{{ loop.index }} / {{ slides|length }}" {% if not loop.first %}hidden{% endif %}>
+          {% if slide.image_src %}
+            <picture class="hs-slider__picture">
+              {% if slide.mobile_image_src %}<source media="(max-width: 640px)" srcset="{{ slide.mobile_image_src }}">{% endif %}
+              <img class="hs-slider__image" src="{{ slide.image_src }}" alt="" loading="{{ loop.first ? 'eager' : 'lazy' }}" fetchpriority="{{ loop.first ? 'high' : 'low' }}" decoding="async">
+            </picture>
+          {% endif %}
+          <div class="hs-slider__shade"></div>
+          <div class="hs-slider__container">
+            <div class="hs-slider__content">
+              {% if slide.badge %}<p class="hs-slider__badge"><span aria-hidden="true">✧</span> {{ slide.badge }}</p>{% endif %}
+              <{{ heading_tag }} class="hs-slider__title">{{ slide.title }}{% if slide.highlight %}<span>{{ slide.highlight }}</span>{% endif %}</{{ heading_tag }}>
+              {% if slide.description %}<p class="hs-slider__description">{{ slide.description }}</p>{% endif %}
+              <div class="hs-slider__actions">
+                {% if slide.primary_label and slide.primary_link %}{{ slide.primary_link }}{% endif %}
+                {% if slide.secondary_label and slide.secondary_link %}{{ slide.secondary_link }}{% endif %}
+              </div>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    {% if slides|length > 1 %}
+      <div class="hs-slider__controls" hidden>
+        <button class="hs-slider__arrow" type="button" data-direction="-1" aria-label="{{ 'Poprzedni slajd'|t }}">‹</button>
+        <div class="hs-slider__dots">
+          {% for slide in slides %}<button class="hs-slider__dot" type="button" data-slide="{{ loop.index0 }}" aria-label="{{ 'Pokaż slajd @number'|t({'@number': loop.index}) }}" aria-current="{{ loop.first ? 'true' : 'false' }}"></button>{% endfor %}
+        </div>
+        <button class="hs-slider__arrow" type="button" data-direction="1" aria-label="{{ 'Następny slajd'|t }}">›</button>
+        {% if autoplay %}<button class="hs-slider__pause" type="button" aria-label="{{ 'Wstrzymaj przewijanie'|t }}" aria-pressed="false">{{ 'Pauza'|t }}</button>{% endif %}
+      </div>
+      <span class="hs-slider__status visually-hidden" aria-live="polite" aria-atomic="true"></span>
+    {% endif %}
+  </section>
+{% endif %}

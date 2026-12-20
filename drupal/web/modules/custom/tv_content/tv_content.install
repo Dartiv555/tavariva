@@ -1,0 +1,4 @@
+<?php
+function tv_content_install(): void {
+  if (!\Drupal::service('config.installer')->isSyncing()) \Drupal\tv_content\ContentSetup::install();
+}

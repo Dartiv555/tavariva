@@ -1,0 +1,66 @@
+const {chromium}=require('../.local/browser/node_modules/playwright-core');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const fs=require('node:fs');
+const base=process.env.TAVARIVA_TEST_URL||'http://127.0.0.1:8080';
+const artifacts=process.env.TAVARIVA_TEST_ARTIFACTS||'.local';
+(async()=>{
+ const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
+ try{
+  const page=await browser.newPage({viewport:{width:1440,height:1000}});
+  page.setDefaultNavigationTimeout(90000);
+  const errors=[];page.on('pageerror',error=>errors.push(error.message));
+  await page.goto(base+'/katalog');
+  const reject=page.getByRole('button',{name:'Odrzuć opcjonalne',exact:true});if(await reject.isVisible())await reject.click();
+  const input=await page.locator('#tv-header-search').boundingBox();
+  const submit=await page.locator('.tv-search .form-submit').boundingBox();
+  assert.ok(input.width<550 && Math.abs(input.y-submit.y)<3,'Compact search with inline button');
+  const account=page.locator('.tv-header-menu--account');const cart=page.locator('.tv-header-menu--cart');
+  await account.locator('summary').click();
+  assert.ok(await account.getByRole('link',{name:'Zaloguj się',exact:true}).isVisible());
+  await account.getByRole('link',{name:'Zaloguj się',exact:true}).click();
+  await page.locator('#drupal-modal input[name=name]').waitFor();await page.keyboard.press('Escape');
+  await cart.locator('summary').click();
+  assert.ok((await cart.innerText()).includes('Twój koszyk jest jeszcze pusty.'));
+  assert.equal(await account.getAttribute('open'),null);
+  await page.keyboard.press('Escape');assert.equal(await cart.getAttribute('open'),null);
+  await page.goto(base+'/product/1');await page.locator('.tv-product__buy input[type=submit]').click();
+  await page.goto(base+'/katalog');await cart.locator('summary').click();
+  assert.equal(await cart.locator('.tv-header-cart-count').innerText(),'1');
+  assert.ok((await cart.locator('.tv-mini-cart-items').innerText()).includes('Słuchawki'));
+  await page.screenshot({path:path.join(artifacts,'header-cart-desktop.png'),fullPage:false});
+  await cart.getByRole('link',{name:/Przejdź do koszyka/}).click();
+  const recs=page.locator('.tv-cart-recommendations');
+  assert.ok(await recs.isVisible());
+  assert.equal(await recs.locator('.tv-cart-recommendation').count(),2);
+  assert.ok(!(await recs.innerText()).includes('Słuchawki bezprzewodowe'));
+  await page.screenshot({path:path.join(artifacts,'cart-recommendations.png'),fullPage:true});
+  const coffee=recs.locator('.tv-cart-recommendation').filter({has:page.getByRole('heading',{name:/Ekspres do kawy/})});
+  await coffee.locator('input[type=submit]').click();
+  await page.goto(base+'/cart');
+  assert.ok((await page.locator('.cart-form').innerText()).includes('Ekspres do kawy'));
+  assert.equal(await page.locator('.tv-header-cart-count').innerText(),'2');
+  assert.equal(await page.locator('.tv-cart-recommendation').count(),1,'Added product leaves recommendations');
+  assert.ok(!(await page.locator('.tv-cart-recommendations').innerText()).includes('Ekspres do kawy'));
+  await page.setViewportSize({width:390,height:844});
+  for(const menu of [account,cart]){
+   await menu.locator('summary').click();
+   const panel=await menu.locator('.tv-header-panel').boundingBox();assert.ok(panel.x>=0&&panel.x+panel.width<=390);
+   await page.keyboard.press('Escape');
+  }
+  await page.screenshot({path:path.join(artifacts,'cart-recommendations-mobile.png'),fullPage:true});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Mobile cart fits: '+JSON.stringify(await page.locator('body *').evaluateAll(nodes=>nodes.filter(el=>el.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(el=>el.className))));
+  const visitor=await browser.newPage();await visitor.goto(base+'/katalog');
+  assert.equal(await visitor.locator('.tv-header-cart-count').innerText(),'0','Cart isolation');
+  assert.equal((await visitor.goto(base+'/admin/commerce/config/tavariva-recommendations')).status(),403,'Recommendation settings are protected');
+  const credentials=JSON.parse(fs.readFileSync('.local/admin.json','utf8'));
+  await visitor.goto(base+'/user/login');await visitor.locator('input[name=name]').fill(credentials.username);await visitor.locator('input[name=pass]').fill(credentials.password);await visitor.locator('form#user-login-form input[type=submit]').click();
+  await visitor.goto(base+'/katalog');await visitor.locator('.tv-header-menu--account summary').click();
+  assert.ok(await visitor.getByRole('link',{name:'Panel mojego konta',exact:true}).isVisible());
+  assert.ok(await visitor.getByRole('link',{name:'Moje zamówienia',exact:true}).isVisible());
+  assert.equal((await visitor.goto(base+'/admin/commerce/config/tavariva-recommendations')).status(),200);
+  assert.ok(await visitor.locator('input[name=enabled]').isChecked());
+  assert.deepEqual(errors,[]);
+  console.log('PASS compact search, account/cart dropdowns, modal login, mini-cart, recommendations quick add, mobile, isolation and settings: '+base);
+ }finally{await browser.close()}
+})().catch(error=>{console.error(error);process.exitCode=1});

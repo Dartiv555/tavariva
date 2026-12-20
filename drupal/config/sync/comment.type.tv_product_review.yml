@@ -1,0 +1,8 @@
+uuid: 17f389dd-89f6-4e74-8092-ebfb7ef441d5
+langcode: pl
+status: true
+dependencies: {  }
+id: tv_product_review
+label: 'Opinia o produkcie'
+target_entity_type_id: commerce_product
+description: null

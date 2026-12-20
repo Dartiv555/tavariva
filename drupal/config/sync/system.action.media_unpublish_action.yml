@@ -1,0 +1,13 @@
+uuid: 46a57134-9487-4113-9158-6a8079e656aa
+langcode: pl
+status: true
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: CsK6TseQ2DatEbZgbd30swOlZ28_HHwAESU2LvEnWq0
+id: media_unpublish_action
+label: 'Wstrzymaj publikację mediów'
+type: media
+plugin: 'entity:unpublish_action:media'
+configuration: {  }

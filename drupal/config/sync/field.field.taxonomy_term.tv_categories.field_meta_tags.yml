@@ -1,0 +1,21 @@
+uuid: d87745a9-c705-4480-9a47-149715a8ecd6
+langcode: pl
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_meta_tags
+    - taxonomy.vocabulary.tv_categories
+  module:
+    - metatag
+id: taxonomy_term.tv_categories.field_meta_tags
+field_name: field_meta_tags
+entity_type: taxonomy_term
+bundle: tv_categories
+label: 'SEO — tytuł, opis i udostępnianie'
+description: 'Opcjonalne nadpisanie automatycznych metadanych.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: metatag

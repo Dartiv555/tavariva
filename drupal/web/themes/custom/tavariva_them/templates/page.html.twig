@@ -1,0 +1,111 @@
+{% if tv_is_checkout %}
+  <header class="tv-checkout-header"><div class="tv-wrap tv-checkout-header__inner">
+    <a class="tv-logo" href="{{ path('<front>') }}"><span class="tv-logo__mark" aria-hidden="true">T</span>Tavariva</a>
+    <span class="tv-checkout-header__label">{{ 'Finalizacja zamówienia'|t }}</span>
+    <a class="tv-checkout-header__help" href="{{ path('tv_support.contact') }}">{{ 'Potrzebujesz pomocy?'|t }}</a>
+  </div></header>
+{% else %}
+<header class="tv-header">
+  <div class="tv-wrap tv-header__row">
+    <a class="tv-logo" href="{{ path('<front>') }}">
+      <span class="tv-logo__mark" aria-hidden="true">T</span>
+      Tavariva
+    </a>
+    <div class="tv-search">
+      {% if page.header_search %}{{ page.header_search }}{% else %}
+        <form action="{{ path('view.tavariva_catalog.page_1') }}" method="get" role="search">
+          <label for="tv-header-search" class="visually-hidden">{{ 'Szukaj produktów'|t }}</label>
+          <input id="tv-header-search" type="search" name="search" placeholder="{{ 'Czego szukasz? Nazwa, SKU lub EAN…'|t }}" value="{{ tv_catalog_query }}" maxlength="255">
+          <button type="submit" class="form-submit">{{ 'Szukaj'|t }}</button>
+        </form>
+      {% endif %}
+    </div>
+    <div class="tv-header__actions">
+      {{ tv_header_account }}
+      {{ page.header_actions }}
+    </div>
+  </div>
+  {% if page.primary_menu %}
+    <div class="tv-header__navigation"><div class="tv-wrap">{{ page.primary_menu }}</div></div>
+  {% endif %}
+</header>
+{% endif %}
+
+<main class="tv-wrap tv-main{{ tv_is_checkout ? ' tv-checkout-page' : '' }}">
+  <a id="main-content" tabindex="-1"></a>
+  {{ page.breadcrumb }}
+  {{ page.highlighted }}
+  {{ page.help }}
+  {% block campaigns %}{% endblock %}
+  {% if tv_account %}
+  <div class="tv-account-heading"><p class="tv-account-eyebrow">{{ 'STREFA KLIENTA'|t }}</p><h1>{{ tv_account.title }}</h1><p>{{ tv_account.description }}</p></div>
+  <div class="tv-account-layout">
+    <aside class="tv-account-sidebar"><div class="tv-account-identity"><span aria-hidden="true">{{ tv_account.initial }}</span><div><small>{{ 'Zalogowano jako'|t }}</small><strong>{{ tv_account.name }}</strong></div></div><nav class="tv-account-nav" aria-label="{{ 'Moje konto'|t }}">{{ tv_account_navigation }}</nav><div class="tv-account-sidebar__footer"><a href="{{ path('tv_support.contact') }}">{{ 'Potrzebujesz pomocy?'|t }}</a>{{ tv_account_logout }}</div></aside>
+    <div class="tv-content tv-account-content">{% if tv_account.section != 'overview' %}<div class="tv-account-panel">{{ page.content }}</div>{% else %}{{ page.content }}{% endif %}<div class="tv-account-help"><div><strong>{{ 'Jak możemy pomóc?'|t }}</strong><p>{{ 'Masz pytanie o zakup lub swoje konto? Napisz do nas.'|t }}</p></div><a href="{{ path('tv_support.contact') }}">{{ 'Skontaktuj się z nami'|t }} →</a><a href="{{ path('tv_support.withdrawal') }}">{{ 'Zgłoś odstąpienie od umowy'|t }}</a></div></div>
+  </div>
+  {% else %}
+  <div class="tv-layout{{ page.sidebar_first ? ' tv-layout--sidebar' : '' }}">
+    {% if page.sidebar_first %}
+      <aside class="tv-sidebar">{{ page.sidebar_first }}</aside>
+    {% endif %}
+    <div class="tv-content">{{ page.content }}</div>
+  </div>
+  {% endif %}
+  {% block showcase %}{% endblock %}
+</main>
+
+{% if tv_is_checkout %}
+<footer class="tv-checkout-footer"><div class="tv-wrap">
+  <p>© {{ 'now'|date('Y') }} Tavariva · {{ tv_footer_seller }}</p>
+  <nav aria-label="{{ 'Informacje o zakupie'|t }}">
+    <a href="{{ path('tv_support.page', {'page': 'regulamin'}) }}">{{ 'Regulamin'|t }}</a>
+    <a href="{{ path('tv_support.page', {'page': 'polityka-prywatnosci'}) }}">{{ 'Prywatność'|t }}</a>
+    <a href="{{ path('tv_support.withdrawal') }}">{{ 'Odstąp od umowy'|t }}</a>
+    <button type="button" data-tv-consent-settings>{{ 'Ustawienia cookies'|t }}</button>
+  </nav>
+</div></footer>
+{% else %}
+<footer class="tv-footer">
+  {{ page.tv_footer_cache }}
+  <div class="tv-wrap">
+    <div class="tv-footer__grid">
+      <div>
+        <a class="tv-logo" href="{{ path('<front>') }}"><span class="tv-logo__mark" aria-hidden="true">T</span>Tavariva</a>
+        <p class="tv-footer__description">{{ 'Zakupy w jednym miejscu. Przejrzyste ceny w PLN, wygodny wybór produktów i pomoc w obsłudze zamówień.'|t }}</p>
+        {% if tv_footer_seller %}<p class="tv-footer__seller">{{ tv_footer_seller }}<br>NIP {{ tv_footer_nip }}</p>{% endif %}
+      </div>
+      <nav aria-label="{{ 'Zakupy i obsługa'|t }}">
+        <h2>{{ 'Zakupy i obsługa'|t }}</h2>
+        {% if tv_footer_service_menu is defined %}{{ tv_footer_service_menu }}{% else %}
+        <ul>
+          <li><a href="{{ path('tv_support.page', {'page': 'dostawa-i-platnosci'}) }}">{{ 'Dostawa i płatności'|t }}</a></li>
+          <li><a href="{{ path('tv_support.page', {'page': 'zwroty-i-reklamacje'}) }}">{{ 'Zwroty i reklamacje'|t }}</a></li>
+          <li><a href="{{ path('tv_support.withdrawal') }}">{{ 'Odstąp od umowy tutaj'|t }}</a></li>
+          <li><a href="{{ path('tv_support.page', {'page': 'pomoc'}) }}">{{ 'Pomoc i najczęstsze pytania'|t }}</a></li>
+          <li><a href="{{ path('tv_support.contact') }}">{{ 'Kontakt z obsługą klienta'|t }}</a></li>
+        </ul>
+        {% endif %}
+      </nav>
+      <nav aria-label="{{ 'Popularne działy'|t }}">
+        <h2>{{ 'Popularne działy'|t }}</h2>
+        <ul>{% for category in tv_footer_categories %}<li>{{ link(category.name, category.url) }}</li>{% endfor %}<li><a href="{{ path('view.tavariva_catalog.page_1') }}">{{ 'Wszystkie produkty'|t }}</a></li></ul>
+      </nav>
+      <nav aria-label="{{ 'Informacje i bezpieczeństwo'|t }}">
+        <h2>{{ 'Informacje i bezpieczeństwo'|t }}</h2>
+        {% if tv_footer_information_menu is defined %}{{ tv_footer_information_menu }}{% endif %}
+        <ul>
+          {% if tv_footer_information_menu is not defined %}
+          <li><a href="{{ path('tv_support.page', {'page': 'regulamin'}) }}">{{ 'Regulamin sklepu'|t }}</a></li>
+          <li><a href="{{ path('tv_support.page', {'page': 'polityka-prywatnosci'}) }}">{{ 'Polityka prywatności'|t }}</a></li>
+          <li><a href="{{ path('tv_support.page', {'page': 'cookies'}) }}">{{ 'Polityka cookies'|t }}</a></li>
+          {% endif %}
+          <li><button type="button" data-tv-consent-settings>{{ 'Ustawienia cookies'|t }}</button></li>
+          <li><a href="{{ path('user.page') }}">{{ 'Moje konto i zamówienia'|t }}</a></li>
+        </ul>
+      </nav>
+    </div>
+    {{ page.footer }}
+    <div class="tv-footer__bottom"><p>© {{ 'now'|date('Y') }} Tavariva · {{ tv_footer_seller }}</p><p>{{ 'Jedno konto · Jeden koszyk · Ceny w PLN'|t }}</p></div>
+  </div>
+</footer>
+{% endif %}

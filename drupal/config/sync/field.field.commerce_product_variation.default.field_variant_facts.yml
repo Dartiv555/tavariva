@@ -1,0 +1,21 @@
+uuid: 7690b84f-c19b-4c0f-9d81-90d83dfa2c0b
+langcode: pl
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.default
+    - field.storage.commerce_product_variation.field_variant_facts
+  module:
+    - tv_catalog
+id: commerce_product_variation.default.field_variant_facts
+field_name: field_variant_facts
+entity_type: commerce_product_variation
+bundle: default
+label: 'Parametry techniczne wariantu'
+description: 'Podaj różnice względem produktu. Parametr o tej samej nazwie zastępuje wspólną wartość; pozostałe są dziedziczone. Wartość i jednostka pojawią się w filtrach po aktualizacji indeksu.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: tv_product_fact

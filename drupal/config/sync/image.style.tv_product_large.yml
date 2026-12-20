@@ -1,0 +1,21 @@
+uuid: 6f1b035a-acaa-4566-8f88-e01a249ff0d0
+langcode: pl
+status: true
+dependencies: {  }
+name: tv_product_large
+label: 'Tavariva — galeria'
+effects:
+  1842ff0a-bd39-4ed4-8a76-5ce1320cf10a:
+    uuid: 1842ff0a-bd39-4ed4-8a76-5ce1320cf10a
+    id: image_scale
+    weight: 0
+    data:
+      width: 1200
+      height: null
+      upscale: false
+  18f70c02-d687-4a7b-8ed9-0b9ec0e75a31:
+    uuid: 18f70c02-d687-4a7b-8ed9-0b9ec0e75a31
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp

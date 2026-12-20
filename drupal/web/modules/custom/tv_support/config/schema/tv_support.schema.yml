@@ -1,0 +1,23 @@
+tv_support.settings:
+  type: config_object
+  label: 'Seller details'
+  mapping:
+    seller_name: {type: string, label: 'Seller'}
+    nip: {type: string, label: 'NIP'}
+    regon: {type: string, label: 'REGON'}
+    address: {type: text, label: 'Address'}
+    returns_address: {type: text, label: 'Returns address'}
+    email: {type: email, label: 'Email'}
+    phone: {type: string, label: 'Phone'}
+    documents_approved: {type: boolean, label: 'Documents approved'}
+tv_support.pages:
+  type: config_object
+  label: 'Customer information'
+  mapping:
+    pages:
+      type: sequence
+      sequence:
+        type: mapping
+        mapping:
+          title: {type: label, label: 'Title'}
+          body: {type: text, label: 'Body'}

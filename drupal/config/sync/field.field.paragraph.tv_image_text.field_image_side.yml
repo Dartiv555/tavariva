@@ -1,0 +1,21 @@
+uuid: 48872fd9-8d33-4e55-bed9-839f7df7434c
+langcode: pl
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_image_side
+    - paragraphs.paragraphs_type.tv_image_text
+  module:
+    - options
+id: paragraph.tv_image_text.field_image_side
+field_name: field_image_side
+entity_type: paragraph
+bundle: tv_image_text
+label: 'Położenie zdjęcia'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

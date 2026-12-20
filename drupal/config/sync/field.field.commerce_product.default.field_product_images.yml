@@ -1,0 +1,24 @@
+uuid: ab75b4ca-58dd-473e-8e43-fea5c1d80cb6
+langcode: pl
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.default
+    - field.storage.commerce_product.field_product_images
+    - media.type.tv_image
+id: commerce_product.default.field_product_images
+field_name: field_product_images
+entity_type: commerce_product
+bundle: default
+label: 'Zdjęcia produktu'
+description: 'Pierwsze zdjęcie jest okładką karty produktu. Zmieniaj kolejność zdjęć w bibliotece mediów.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      tv_image: tv_image
+field_type: entity_reference

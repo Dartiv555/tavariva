@@ -1,0 +1,85 @@
+<?php
+
+use Drupal\Core\Form\FormStateInterface;
+
+/** Localize the native Commerce product tab without changing its permissions. */
+function tv_catalog_local_tasks_alter(array &$tasks): void {
+  if (isset($tasks['entity.commerce_product_variation.collection'])) $tasks['entity.commerce_product_variation.collection']['title'] = t('Warianty');
+}
+
+/** Implements hook_theme(). */
+function tv_catalog_theme(): array {
+  return [
+    'tv_media_gallery' => ['variables' => ['photos' => [], 'gallery_id' => '']],
+    'tv_documents' => ['variables' => ['documents' => []]],
+    'tv_cart_recommendations' => ['variables' => ['cards' => [], 'heading' => NULL]],
+    'tv_product_editor_form' => ['render element' => 'form'],
+  ];
+}
+
+/** Organize product fields without changing widget parents or native saving. */
+function tv_catalog_form_commerce_product_form_alter(array &$form, FormStateInterface $form_state): void {
+  \Drupal\tv_catalog\ProductEditor::alter($form, $form_state, FALSE);
+}
+
+/** Use the same editing experience for individual variants. */
+function tv_catalog_form_commerce_product_variation_form_alter(array &$form, FormStateInterface $form_state): void {
+  \Drupal\tv_catalog\ProductEditor::alter($form, $form_state, TRUE);
+}
+
+/** Expose an explicit Schema.org meaning for variant attributes. */
+function tv_catalog_form_commerce_product_attribute_form_alter(array &$form, FormStateInterface $form_state): void {
+  $attribute = $form_state->getFormObject()->getEntity();
+  $form['tv_schema_property'] = ['#type' => 'select', '#title' => t('Znaczenie atrybutu w danych produktu'), '#options' => ['' => t('Ogólny wariant (bez zgadywania cechy)'), 'color' => t('Kolor'), 'size' => t('Rozmiar'), 'material' => t('Materiał'), 'pattern' => t('Wzór')], '#default_value' => $attribute->getThirdPartySetting('tv_catalog', 'schema_property', ''), '#weight' => -5];
+  $form['#entity_builders'][] = 'tv_catalog_product_attribute_build';
+}
+function tv_catalog_product_attribute_build($entity_type, $attribute, array &$form, FormStateInterface $form_state): void {
+  $attribute->setThirdPartySetting('tv_catalog', 'schema_property', $form_state->getValue('tv_schema_property') ?? '');
+}
+
+
+/** Implements hook_entity_bundle_field_info_alter(). */
+function tv_catalog_entity_bundle_field_info_alter(array &$fields, \Drupal\Core\Entity\EntityTypeInterface $entity_type, $bundle): void {
+  if ($entity_type->id() === 'commerce_product_variation' && isset($fields['field_ean'])) {
+    $fields['field_ean']->addConstraint('TvGtin');
+  }
+}
+
+/** Give catalog filters useful labels, without changing Views' validation. */
+function tv_catalog_form_views_exposed_form_alter(array &$form, FormStateInterface $form_state): void {
+  $view = $form_state->get('view');
+  if ($view && $view->id() === 'tavariva_catalog') {
+    if (isset($form['search'])) {
+      $form['search']['#attributes']['placeholder'] = t('Nazwa produktu, SKU lub EAN…');
+    }
+    $form['actions']['submit']['#value'] = t('Szukaj produktów');
+    $form['#attributes']['class'][] = 'tv-catalog-filters';
+  }
+}
+
+/** Localize and clarify the Commerce purchase controls. */
+function tv_catalog_form_commerce_order_item_add_to_cart_form_alter(array &$form, FormStateInterface $form_state): void {
+  if (isset($form['quantity']['widget'][0]['value'])) {
+    $form['quantity']['widget'][0]['value']['#title'] = t('Ilość');
+    $form['quantity']['widget'][0]['value']['#min'] = 1;
+    $form['quantity']['widget'][0]['value']['#step'] = 1;
+  }
+  if (isset($form['actions']['submit'])) {
+    $form['actions']['submit']['#value'] = t('Dodaj do koszyka');
+  }
+  $selectedId = $form_state->get('selected_variation');
+  $variation = $selectedId ? \Drupal\commerce_product\Entity\ProductVariation::load($selectedId) : NULL;
+  if ($variation && \Drupal::moduleHandler()->moduleExists('hs_units') && isset($form['quantity']['widget'][0]['value'])) {
+    hs_units_input($form['quantity']['widget'][0]['value'], \Drupal\hs_units\Rule::forVariation($variation));
+  }
+  if ($variation && $variation->hasField('field_stock_quantity') && !$variation->get('field_stock_quantity')->isEmpty()) {
+    $stock = (int) $variation->get('field_stock_quantity')->value;
+    if ($stock > 0 && isset($form['quantity']['widget'][0]['value'])) {
+      $form['quantity']['widget'][0]['value']['#max'] = min($stock, $form['quantity']['widget'][0]['value']['#max'] ?? $stock);
+    }
+    if ($stock === 0 && isset($form['actions']['submit'])) {
+      $form['actions']['submit']['#disabled'] = TRUE;
+      $form['actions']['submit']['#value'] = t('Brak w magazynie');
+    }
+  }
+}

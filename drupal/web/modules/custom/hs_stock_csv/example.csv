@@ -1,0 +1,4 @@
+sku;quantity;price;currency_code
+ABC-001;14;129,99;PLN
+ABC-002;0;89,50;PLN
+ABC-003;5,50;;

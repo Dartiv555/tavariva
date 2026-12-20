@@ -1,0 +1,22 @@
+{#
+/**
+ * @file
+ * Renders the access-checked administration menu provided by Drupal.
+ */
+#}
+{% import _self as navigation %}
+{{ navigation.branch(items, attributes) }}
+
+{% macro branch(items, attributes) %}
+  {% import _self as navigation %}
+  {% if items %}
+    <ul{{ attributes.addClass('menu') }}>
+      {% for item in items %}
+        <li{{ item.attributes.addClass('menu-item', item.in_active_trail ? 'menu-item--active-trail') }}>
+          {{ link(item.title, item.url) }}
+          {{ navigation.branch(item.below, create_attribute()) }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endmacro %}

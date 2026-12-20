@@ -1,0 +1,6 @@
+tv_site.robots:
+  path: '/robots.txt'
+  defaults:
+    _controller: '\Drupal\tv_site\Controller\RobotsController::view'
+  requirements:
+    _access: 'TRUE'

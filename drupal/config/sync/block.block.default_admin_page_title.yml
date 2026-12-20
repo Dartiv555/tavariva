@@ -1,0 +1,20 @@
+uuid: 04063f77-e306-4791-b572-d0ca4f196591
+langcode: pl
+status: true
+dependencies:
+  theme:
+    - default_admin
+_core:
+  default_config_hash: CaTkocqIGci5JCxUVHC6mwT3he3MSfhVvucVivgebdI
+id: default_admin_page_title
+theme: default_admin
+region: header
+weight: -30
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Tytuł strony'
+  label_display: '0'
+  provider: core
+visibility: {  }

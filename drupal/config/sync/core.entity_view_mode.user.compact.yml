@@ -1,0 +1,13 @@
+uuid: ba9d9e6f-7fff-4945-b071-a0b9c96cb1b2
+langcode: pl
+status: true
+dependencies:
+  module:
+    - user
+_core:
+  default_config_hash: TtD7OuGskOsQfoGyxXkrdtllBpR37J19d5BMQDZWJgA
+id: user.compact
+label: Kompaktowy
+description: ''
+targetEntityType: user
+cache: true

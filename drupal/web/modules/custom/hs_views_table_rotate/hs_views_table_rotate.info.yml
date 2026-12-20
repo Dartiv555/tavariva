@@ -1,0 +1,8 @@
+name: HS Views Table Rotate
+type: module
+description: 'Transponowana tabela Views z ukrywaniem pustych pól produktów i wariantów.'
+core_version_requirement: ^10 || ^11
+package: HS
+version: '1.1.1'
+dependencies:
+  - drupal:views

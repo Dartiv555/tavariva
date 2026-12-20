@@ -1,0 +1,10 @@
+name: Tavariva Payments and Delivery
+type: module
+description: 'Przelewy24 REST gateway and configuration of InPost/DPD delivery services.'
+core_version_requirement: ^11.5 || ^12
+package: Tavariva
+version: 1.1.0
+dependencies:
+  - commerce:commerce_payment
+  - commerce_shipping:commerce_shipping
+  - tv_support:tv_support

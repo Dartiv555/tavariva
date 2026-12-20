@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - block
+  theme:
+    - tavariva_them
+id: tavariva_them_actions
+theme: tavariva_them
+region: content
+weight: -5
+provider: null
+plugin: 'local_actions_block'
+settings:
+  id: 'local_actions_block'
+  label: 'Primary actions'
+  label_display: '0'
+  provider: core
+
+visibility: {}

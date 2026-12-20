@@ -1,0 +1,13 @@
+hs_units.settings:
+  path: '/admin/commerce/config/sales-units'
+  defaults:
+    _form: '\Drupal\hs_units\Form\Settings'
+    _title: 'Jednostki sprzedaży'
+  requirements:
+    _permission: 'administer hs units'
+hs_units.export:
+  path: '/admin/commerce/config/sales-units/export'
+  defaults:
+    _controller: '\Drupal\hs_units\Form\Settings::download'
+  requirements:
+    _permission: 'administer hs units'

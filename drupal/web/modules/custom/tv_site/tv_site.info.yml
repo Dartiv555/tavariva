@@ -1,0 +1,15 @@
+name: Tavariva Site
+type: module
+description: 'Technical SEO, canonical URLs, structured product data and performance configuration.'
+package: Tavariva
+core_version_requirement: ^11.5 || ^12
+version: 1.2.0
+dependencies:
+  - tv_catalog:tv_catalog
+  - metatag:metatag
+  - metatag:metatag_open_graph
+  - metatag:metatag_twitter_cards
+  - pathauto:pathauto
+  - redirect:redirect
+  - simple_sitemap:simple_sitemap
+

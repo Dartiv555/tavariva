@@ -1,0 +1,8 @@
+uuid: e498e4d0-4494-4622-a679-628970c08b35
+langcode: pl
+status: true
+dependencies: {  }
+id: tv-footer-service
+label: 'Stopka — zakupy i obsługa'
+description: null
+locked: false

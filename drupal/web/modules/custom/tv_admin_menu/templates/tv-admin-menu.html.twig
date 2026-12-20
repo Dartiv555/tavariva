@@ -1,0 +1,32 @@
+{% macro links(items, level) %}
+  <ul class="tv-admin-menu__level tv-admin-menu__level--{{ level }}">{% for item in items %}<li>
+    {% if item.below %}
+      <details class="tv-admin-menu__branch" data-tv-admin-branch {{ item.in_active_trail ? 'open' }}>
+        <summary>{{ item.title }} <span aria-hidden="true">⌄</span></summary>
+        <div class="tv-admin-menu__children"><a class="tv-admin-menu__overview" href="{{ item.url }}">{{ 'Otwórz sekcję'|t }}: {{ item.title }} ↗</a>{{ _self.links(item.below, level + 1) }}</div>
+      </details>
+    {% else %}{{ link(item.title, item.url, item.in_active_trail ? {'class': ['is-active']} : {}) }}{% endif %}
+  </li>{% endfor %}</ul>
+{% endmacro %}
+<nav class="tv-admin-menu" data-tv-admin-menu aria-label="{{ 'Administracja Tavariva'|t }}">
+  <div class="tv-admin-menu__inner">
+    <a class="tv-admin-menu__brand" href="{{ path('tv_admin_menu.dashboard') }}"><span aria-hidden="true">T</span> Tavariva <strong>Admin</strong></a>
+    <div class="tv-admin-menu__sections">
+      {% for item in items %}
+        {% if item.below %}
+          <details class="tv-admin-menu__dropdown" data-tv-admin-dropdown>
+            <summary>{{ item.title }} <span aria-hidden="true">⌄</span></summary>
+            <div class="tv-admin-menu__panel">
+              <a class="tv-admin-menu__overview" href="{{ item.url }}">{{ item.title }} <span aria-hidden="true">↗</span></a>
+              {{ _self.links(item.below, 2) }}
+            </div>
+          </details>
+        {% else %}<a class="tv-admin-menu__link" href="{{ item.url }}">{{ item.title }}</a>{% endif %}
+      {% endfor %}
+    </div>
+    <div class="tv-admin-menu__account">
+      <a href="{{ path('<front>') }}">{{ 'Sklep'|t }} ↗</a>
+      <a href="{{ path('user.page') }}">{{ account_name }}</a>
+    </div>
+  </div>
+</nav>

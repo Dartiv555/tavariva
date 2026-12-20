@@ -1,0 +1,10 @@
+.tv-rich-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); margin: 2rem 0; }
+.tv-rich-section__image { min-width: 0; overflow: hidden; border-radius: 1rem; }
+.tv-rich-section__image img { display: block; width: 100%; height: auto; }
+.tv-rich-section__text { min-width: 0; line-height: 1.8; }
+.tv-rich-section__text h3 { font-size: clamp(1.25rem, 2vw, 1.8rem); margin: 0 0 1rem; }
+.tv-rich-section--right .tv-rich-section__image { order: 2; }
+.tv-rich-section--right .tv-rich-section__text { order: 1; }
+.node--type-tv-information { max-width: 70rem; margin-inline: auto; background: #fff; padding: clamp(1rem, 4vw, 3rem); border: 1px solid #dfe7ef; border-radius: 1rem; line-height: 1.8; }
+.node--type-tv-information .field--name-body h2 { margin-top: 2rem; }
+@media (max-width: 44rem) { .tv-rich-section { grid-template-columns: 1fr; } .tv-rich-section--right .tv-rich-section__image, .tv-rich-section--right .tv-rich-section__text { order: initial; } }

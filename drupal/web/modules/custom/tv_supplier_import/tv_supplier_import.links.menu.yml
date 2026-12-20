@@ -1,0 +1,5 @@
+tv_supplier_import.dashboard:
+  title: 'Dostawcy i importy CSV / XML / API'
+  route_name: tv_supplier_import.dashboard
+  parent: commerce.admin_commerce
+  weight: 15

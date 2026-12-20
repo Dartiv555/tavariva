@@ -1,0 +1,6 @@
+<?php
+
+/** Implements hook_install(). */
+function tv_site_install(): void {
+  if (!\Drupal::service('config.installer')->isSyncing()) { \Drupal\tv_site\SiteSetup::install(); }
+}

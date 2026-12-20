@@ -1,0 +1,21 @@
+uuid: c6abbce1-1e95-4077-9482-115244e4f628
+langcode: pl
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.default
+    - field.storage.commerce_product.field_product_facts
+  module:
+    - tv_catalog
+id: commerce_product.default.field_product_facts
+field_name: field_product_facts
+entity_type: commerce_product
+bundle: default
+label: 'Parametry — nazwa, wartość, jednostka'
+description: 'Jedno źródło parametrów dla tabeli i danych strukturalnych. Starsza tabela pozostaje zachowana jako fallback; po uzupełnieniu tego pola wyświetlane są jego wartości.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: tv_product_fact

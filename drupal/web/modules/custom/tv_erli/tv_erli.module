@@ -1,0 +1,2 @@
+<?php
+function tv_erli_tv_marketplace_adapters(): array {return ['erli'=>\Drupal\tv_erli\ErliAdapter::class];}

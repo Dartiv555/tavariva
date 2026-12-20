@@ -1,0 +1,9 @@
+{
+  "name": "custom/hs_slider",
+  "description": "Responsive hero slider with Drupal Media Library selection and upload.",
+  "type": "drupal-custom-module",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "drupal/core": "^11.2"
+  }
+}

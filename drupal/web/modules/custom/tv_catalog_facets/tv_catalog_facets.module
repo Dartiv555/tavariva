@@ -1,0 +1,64 @@
+<?php
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\search_api\Entity\Index;
+
+function tv_catalog_facets_commerce_product_view_alter(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display): void {
+  if (!isset($build['#tv_matching_variation'])) return;
+  $variation = \Drupal\commerce_product\Entity\ProductVariation::load($build['#tv_matching_variation']);
+  if (!$variation || !$variation->isPublished() || (string) $variation->getProductId() !== (string) $entity->id() || !$variation->access('view')) return;
+  foreach (\Drupal::service('commerce_product.variation_field_renderer')->renderFields($variation, $build['#view_mode']) as $field => $rendered) $build['variation_' . $field] = $rendered;
+  $build['#cache']['tags'] = array_merge($build['#cache']['tags'] ?? [], $variation->getCacheTags());
+}
+function tv_catalog_facets_form_views_exposed_form_alter(array &$form, FormStateInterface $state): void {
+  $view = $state->get('view');
+  if (!$view || $view->id() !== 'tavariva_catalog') return;
+  $form['#tv_faceted_catalog'] = TRUE;
+  $form['actions']['submit']['#value'] = t('Zastosuj filtry');
+  $form['#attached']['library'][] = 'tv_catalog_facets/catalog';
+}
+function tv_catalog_facets_preprocess_views_exposed_form(array &$variables): void {
+  if (empty($variables['form']['#tv_faceted_catalog'])) return;
+  $form = &$variables['form'];
+  $variables['tv_facet_controls'] = [];
+  $variables['tv_facet_selected_count'] = 0;
+  $query = \Drupal::request()->query->all();
+  if (isset($query['search']) && is_scalar($query['search']) && trim((string) $query['search']) !== '') $variables['tv_facet_selected_count']++;
+  if (isset($query['category']) && is_scalar($query['category']) && !in_array((string) $query['category'], ['', 'All'], TRUE)) $variables['tv_facet_selected_count']++;
+  foreach (\Drupal\tv_catalog_facets\VariantData::definitions() as $id => $definition) {
+    if (!isset($form[$id])) continue;
+    $active = !empty(\Drupal::request()->query->all()[$id]);
+    if ($active || !isset($form[$id]['#options']) || $form[$id]['#options']) {
+      $variables['tv_facet_controls'][] = ['id' => $id, 'label' => $definition['label'], 'control' => $form[$id], 'active' => $active];
+      $selected = \Drupal::request()->query->all()[$id] ?? [];
+      $variables['tv_facet_selected_count'] += count(array_filter((array) $selected, static fn($value) => is_scalar($value) && (string) $value !== ''));
+    }
+    unset($form[$id]);
+  }
+}
+function tv_catalog_facets_preprocess_views_view(array &$variables): void {
+  if ($variables['view']->id() !== 'tavariva_catalog') return;
+  $attributes = $variables['attributes'] instanceof \Drupal\Core\Template\Attribute ? $variables['attributes'] : new \Drupal\Core\Template\Attribute($variables['attributes']);
+  $attributes->addClass('tv-faceted-catalog');
+  $variables['attributes'] = $attributes;
+  $variables['tv_ajax_catalog'] = TRUE;
+}
+function _tv_catalog_facets_track($entity, bool $variant): void {
+  if (!\Drupal::moduleHandler()->moduleExists('search_api')) return;
+  $product = $variant ? $entity->getProduct() : $entity;
+  if (!$product) return;
+  if ($index = Index::load('tv_faceted_products')) {
+    $ids = array_map(static fn($lang) => $product->id() . ':' . $lang, array_keys($product->getTranslationLanguages()));
+    $index->trackItemsUpdated('entity:commerce_product', $ids);
+  }
+  if (!$variant && ($index = Index::load('tv_variant_filters'))) {
+    $ids = [];
+    foreach ($product->getVariations() as $variation) foreach (array_keys($variation->getTranslationLanguages()) as $lang) $ids[] = $variation->id() . ':' . $lang;
+    if ($ids) $index->trackItemsUpdated('entity:commerce_product_variation', $ids);
+  }
+}
+function tv_catalog_facets_commerce_product_update($entity): void { _tv_catalog_facets_track($entity, FALSE); }
+function tv_catalog_facets_commerce_product_variation_update($entity): void { _tv_catalog_facets_track($entity, TRUE); }
+function tv_catalog_facets_commerce_product_variation_insert($entity): void { _tv_catalog_facets_track($entity, TRUE); }
+function tv_catalog_facets_commerce_product_variation_delete($entity): void { _tv_catalog_facets_track($entity, TRUE); }

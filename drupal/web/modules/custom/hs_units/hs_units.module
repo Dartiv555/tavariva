@@ -1,0 +1,316 @@
+<?php
+
+use Drupal\Core\Field\BaseFieldDefinition;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\commerce_order\Entity\OrderItemInterface;
+use Drupal\commerce_product\Entity\ProductVariationInterface;
+use Drupal\hs_units\Rule;
+
+function hs_units_entity_base_field_info($entity_type) {
+  if ($entity_type->id() !== 'commerce_product_variation') {
+    return [];
+  }
+  $fields = [];
+  foreach (hs_units_labels() as $key => $label) {
+    $unit = $key === 'hs_unit';
+    $field = BaseFieldDefinition::create($unit ? 'list_string' : 'integer')
+      ->setLabel($label)
+      ->setDisplayOptions('form', ['type' => $unit ? 'options_select' : 'number', 'weight' => 80 + count($fields)])
+      ->setDisplayConfigurable('form', TRUE);
+    if ($unit) {
+      $field->setSetting('allowed_values_function', 'hs_units_options')->setDefaultValue('pcs');
+    }
+    else {
+      $field->setSetting('min', 1)->setSetting('max', 2147483647);
+      if ($key !== 'hs_max') {
+        $field->setDefaultValue(1);
+      }
+    }
+    $fields[$key] = $field;
+  }
+  return $fields;
+}
+
+function hs_units_labels() {
+  return [
+    'hs_unit' => 'Jednostka sprzedaży',
+    'hs_min' => 'Minimalna ilość zakupu',
+    'hs_step' => 'Krok od minimum',
+    'hs_max' => 'Maksymalna ilość (puste = bez limitu)',
+    'hs_pack_size' => 'Jednostki w opakowaniu wysyłkowym',
+  ];
+}
+
+function hs_units_options() {
+  return \Drupal::config('hs_units.settings')->get('units') ?: ['pcs' => 'szt.'];
+}
+
+function hs_units_group(&$form) {
+  if (!isset($form['hs_unit'])) {
+    return;
+  }
+  $form['hs_sales'] = ['#type' => 'details', '#title' => 'Ustawienia sprzedaży', '#open' => TRUE, '#weight' => 5];
+  foreach (hs_units_labels() as $name => $label) {
+    if (isset($form[$name])) {
+      $form[$name]['#group'] = implode('][', array_merge($form['#parents'] ?? [], ['hs_sales']));
+    }
+  }
+  foreach (['hs_min', 'hs_step', 'hs_pack_size'] as $name) {
+    if (isset($form[$name]['widget'][0]['value'])) {
+      $form[$name]['widget'][0]['value']['#default_value'] ??= 1;
+    }
+  }
+  if (isset($form['hs_unit']['widget']['#options']['pcs']) && empty($form['hs_unit']['widget']['#default_value'])) {
+    $form['hs_unit']['widget']['#default_value'] = 'pcs';
+  }
+  $form['hs_sales']['#description'] = 'Przykład dla worków 25 l — wybierz l, minimum 25 i krok 25. Dla sprzedaży od 25 l co 1 litr wybierz krok 1.';
+  $form['#element_validate'][] = 'hs_units_validate_fields';
+}
+
+function hs_units_validate_fields(&$element, $state) {
+  $values = \Drupal\Component\Utility\NestedArray::getValue($state->getValues(), $element['#parents'] ?? []);
+  $max = $values['hs_max'][0]['value'] ?? NULL;
+  if ($max && $max < ($values['hs_min'][0]['value'] ?? 1)) {
+    $state->setError($element['hs_max'], 'Maksimum musi być co najmniej równe minimum.');
+  }
+}
+
+function hs_units_inline_entity_form_entity_form_alter(&$form, $state) {
+  if (($form['#entity'] ?? NULL) instanceof ProductVariationInterface) {
+    hs_units_group($form);
+  }
+}
+
+function hs_units_form_alter(&$form, FormStateInterface $state, $id) {
+  $object = $state->getFormObject();
+  $entity = $object instanceof \Drupal\Core\Entity\EntityFormInterface ? $object->getEntity() : NULL;
+  if ($entity instanceof ProductVariationInterface) {
+    hs_units_group($form);
+  }
+  if ($entity instanceof OrderItemInterface && $object->getOperation() === 'add_to_cart') {
+    if (isset($form['#access']) && $form['#access'] === FALSE) {
+      return;
+    }
+    $v = $entity->getPurchasedEntity();
+    if ($selected = $state->get('selected_variation')) {
+      $v = \Drupal\commerce_product\Entity\ProductVariation::load($selected);
+    }
+    if ($state->isRebuilding() && isset($form['purchased_entity'])) {
+      $input = $state->getUserInput();
+      unset($input['quantity']);
+      $state->setUserInput($input);
+    }
+    if (!$v instanceof ProductVariationInterface) {
+      return;
+    }
+    if (!isset($form['quantity']['widget'][0]['value'])) {
+      $form['quantity'] = ['#tree' => TRUE, '#weight' => 10, 'widget' => [
+        '#parents' => ['quantity'], 0 => ['value' => [
+          '#type' => 'number', '#parents' => ['quantity', 0, 'value'], '#title' => 'Ilość',
+        ]],
+      ]];
+    }
+    $field = &$form['quantity']['widget'][0]['value'];
+    $r = Rule::forVariation($v);
+    hs_units_input($field, $r);
+    $field['#default_value'] = $r->min;
+    $field['#required'] = TRUE;
+    $form['#validate'][] = 'hs_units_add_validate';
+  }
+  if (str_starts_with($id, 'views_form_commerce_cart_form_')) {
+    $view = $form['#view'] ?? ($state->getBuildInfo()['args'][0] ?? NULL);
+    foreach ($view->result ?? [] as $i => $row) {
+      $item = $row->_relationship_entities['order_items'] ?? $row->_entity;
+      if ($item instanceof OrderItemInterface && isset($form['edit_quantity'][$i])
+          && ($r = Rule::forVariation($item->getPurchasedEntity()))) {
+        hs_units_input($form['edit_quantity'][$i], $r);
+        $form['#hs_items'][$i] = $item;
+      }
+    }
+    $form['#validate'][] = 'hs_units_cart_validate';
+  }
+  if ($object instanceof \Drupal\commerce_checkout\Plugin\Commerce\CheckoutFlow\CheckoutFlowInterface) {
+    $form['#validate'][] = 'hs_units_checkout_validate';
+  }
+}
+
+function hs_units_input(&$field, Rule $r) {
+  $field['#type'] = 'number';
+  $field['#min'] = $r->min;
+  $field['#step'] = $r->step;
+  if ($r->max) {
+    $field['#max'] = $r->max;
+  }
+  $field['#field_suffix'] = ['#plain_text' => $r->unit];
+  $field['#description'] = ['#plain_text' => $r->hint()];
+}
+
+function hs_units_add_validate(&$form, $state) {
+  if ($state->hasAnyErrors() || is_array($state->getLimitValidationErrors())) {
+    return;
+  }
+  $item = $state->getFormObject()->buildEntity($form, $state);
+  $v = $item->getPurchasedEntity();
+  if (!($r = Rule::forVariation($v))) {
+    return;
+  }
+  $q = $state->getValue(['quantity', 0, 'value']);
+  if (!$r->valid($q)) {
+    $state->setErrorByName('quantity', $r->hint());
+    return;
+  }
+  $item->setQuantity($q);
+  $store = \Drupal::service('commerce_store.current_store')->getStore();
+  $type = \Drupal::service('commerce_order.chain_order_type_resolver')->resolve($item);
+  $cart = \Drupal::service('commerce_cart.cart_provider')->getCart($type, $store);
+  if ($cart) {
+    $items = $cart->getItems();
+    $match = \Drupal::service('commerce_cart.order_item_matcher')->match($item, $items);
+    $total = (int) $q;
+    foreach ($items as $line) {
+      if ($line->getPurchasedEntity()?->uuid() === $v->uuid()) {
+        $total += (int) $line->getQuantity();
+      }
+    }
+    if (($r->max && $total > $r->max) || ($match && !$r->valid((int) $match->getQuantity() + (int) $q))) {
+      $state->setErrorByName('quantity', 'Sprawdź łączną ilość w koszyku. ' . $r->hint());
+    }
+  }
+}
+
+function hs_units_cart_validate(&$form, $state) {
+  if ($state->hasAnyErrors() || is_array($state->getLimitValidationErrors())) {
+    return;
+  }
+  $items = [];
+  foreach ($form['#hs_items'] ?? [] as $i => $line) {
+    $item = clone $line;
+    $q = $state->getValue(['edit_quantity', $i]);
+    if ($q !== NULL) {
+      $item->setQuantity($q);
+    }
+    $items[] = $item;
+  }
+  if ($errors = Rule::check($items)) {
+    $state->setErrorByName('edit_quantity', implode(' ', $errors));
+  }
+}
+
+function hs_units_checkout_validate(&$form, $state) {
+  $order = $state->getFormObject()->getOrder();
+  if (is_object($order) && ($errors = Rule::check($order->getItems()))) {
+    $state->setErrorByName('', 'Popraw koszyk. ' . implode(' ', $errors));
+  }
+}
+
+function hs_units_commerce_order_presave($order) {
+  if (!$order->isNew() && $order->getState()->getId() !== 'draft'
+      && $order->getOriginal()?->getState()->getId() === 'draft'
+      && ($errors = Rule::check($order->getItems()))) {
+    throw new \DomainException(implode(' ', $errors));
+  }
+}
+
+function hs_units_commerce_order_item_presave($item) {
+  if ($item->getData('hs_unit') || !($r = Rule::forVariation($item->getPurchasedEntity()))) {
+    return;
+  }
+  if (!$item->isNew() && $item->getOrder()?->getPlacedTime()) {
+    return;
+  }
+  $item->setData('hs_unit', $r->unit);
+  $item->setTitle($item->getTitle() . ' [' . $r->unit . ']');
+}
+
+// Supply widgets even for form displays saved before the module was enabled.
+function hs_units_entity_form_display_alter($display, array $context) {
+  if ($context['entity_type'] !== 'commerce_product_variation') {
+    return;
+  }
+  foreach (array_keys(hs_units_labels()) as $weight => $name) {
+    $type = $name === 'hs_unit' ? 'options_select' : 'number';
+    if (($display->getComponent($name)['type'] ?? NULL) !== $type) {
+      $display->setComponent($name, ['type' => $type, 'weight' => 80 + $weight]);
+    }
+  }
+}
+
+function hs_units_theme() {
+  return [
+    'field__hs_units_stock' => [
+      'base hook' => 'field',
+      'template' => 'field--hs-units-stock',
+    ],
+  ];
+}
+
+function hs_units_theme_suggestions_field_alter(array &$suggestions, array $variables) {
+  $element = $variables['element'];
+  if (($element['#field_name'] ?? '') === 'field_stock'
+      && ($element['#object'] ?? NULL) instanceof ProductVariationInterface
+      && \Drupal::theme()->getActiveTheme()->getName() === 'hs') {
+    $suggestions[] = 'field__hs_units_stock';
+  }
+}
+
+function hs_units_preprocess_field(&$variables) {
+  $element = $variables['element'];
+  if (($element['#field_name'] ?? '') === 'price'
+      && isset($variables['items'])
+      && ($rule = Rule::forVariation($element['#object'] ?? NULL))) {
+    // Keep each suffix inside its own HS Last Price span, also on AJAX refresh.
+    foreach ($variables['items'] as &$item) {
+      foreach (['net', 'gross'] as $key) {
+        if (isset($item['content']['prices'][$key]['#value'])
+            && empty($item['content']['prices'][$key]['#hs_units_applied'])) {
+          $price = &$item['content']['prices'][$key];
+          $price['#value'] = new \Drupal\Component\Render\FormattableMarkup(
+            "@amount\u{00A0}/\u{00A0}@unit",
+            ['@amount' => $price['#value'], '@unit' => $rule->unit]
+          );
+          $price['#hs_units_applied'] = TRUE;
+          unset($price);
+        }
+      }
+    }
+    unset($item);
+  }
+  $variation = $element['#object'] ?? NULL;
+  if (($element['#field_name'] ?? '') === 'field_stock'
+      && ($element['#field_type'] ?? '') === 'commerce_stock_level'
+      && $variation instanceof ProductVariationInterface) {
+    $level = NULL;
+    try {
+      $level = \Drupal::service('commerce_stock.service_manager')->getStockLevel($variation);
+    }
+    catch (\Throwable $exception) {
+      \Drupal::logger('hs_units')->warning('Cannot read stock: @message', ['@message' => $exception->getMessage()]);
+    }
+    $variables['hs_units_stock_label'] = match (TRUE) {
+      !is_numeric($level) => t('Stan nieznany'),
+      $level <= 0 => t('Brak w magazynie'),
+      default => t('W magazynie'),
+    };
+    $variables['hs_units_stock_indicator'] = is_numeric($level)
+      ? ($level > 0 ? 'available' : 'empty')
+      : NULL;
+    $variables['hs_units_stock_metadata'] = ['#markup' => '', '#cache' => ['max-age' => 0]];
+    \Drupal::service('page_cache_kill_switch')->trigger();
+  }
+}
+
+function hs_units_commerce_product_variation_view_alter(&$build, $variation, $display) {
+  \Drupal\Core\Cache\CacheableMetadata::createFromRenderArray($build)
+    ->addCacheTags(['config:hs_units.settings'])->applyTo($build);
+}
+
+// Keep the original HS markup and bind exactly one handler per button.
+function hs_units_library_info_alter(&$libraries, $extension) {
+  if ($extension === 'hs' && isset($libraries['quantity-widget']['js']['dist/quantity-widget.js'])) {
+    unset($libraries['quantity-widget']['js']['dist/quantity-widget.js']);
+    $libraries['quantity-widget']['dependencies'][] = 'hs_units/quantity';
+  }
+}
+
+
+

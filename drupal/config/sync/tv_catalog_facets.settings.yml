@@ -1,0 +1,12 @@
+attributes:
+  - tv_variant
+parameters:
+  - 'Czas pracy'
+  - Kolor
+  - Moc
+  - 'Pojemność zbiornika'
+  - 'Redukcja hałasu'
+  - Regulacja
+  - Zastosowanie
+  - Łączność
+  - 'Źródło światła'

@@ -1,0 +1,4 @@
+hs_units.settings:
+  title: 'Jednostki sprzedaży'
+  parent: commerce.configuration
+  route_name: hs_units.settings

@@ -1,0 +1,19 @@
+name: Tavariva Admin
+type: theme
+description: 'Default Admin-based administrative theme and dashboard for Tavariva.'
+package: Tavariva
+core_version_requirement: ^11.5 || ^12
+version: 1.3.0
+base theme: default_admin
+libraries:
+  - tavariva_admin/admin
+regions:
+  content: Content
+  header: Header
+  pre_content: Pre-content
+  breadcrumb: Breadcrumb
+  highlighted: Highlighted
+  help: Help
+  sidebar_first: Administration sidebar
+
+

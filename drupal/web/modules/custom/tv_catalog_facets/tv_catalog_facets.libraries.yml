@@ -1,0 +1,9 @@
+catalog:
+  js:
+    js/catalog-facets.js: {}
+  css:
+    theme:
+      css/catalog-facets.css: {}
+  dependencies:
+    - core/drupal
+    - core/once

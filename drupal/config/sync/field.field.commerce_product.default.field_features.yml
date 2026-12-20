@@ -1,0 +1,19 @@
+uuid: 662e9976-3909-4657-97f2-a7723f5e771a
+langcode: pl
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.default
+    - field.storage.commerce_product.field_features
+id: commerce_product.default.field_features
+field_name: field_features
+entity_type: commerce_product
+bundle: default
+label: 'Najważniejsze cechy'
+description: 'Jedna krótka cecha w każdym wierszu.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

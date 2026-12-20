@@ -1,0 +1,9 @@
+menu:
+  css:
+    component:
+      css/toolbar.css: {}
+  js:
+    js/toolbar.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

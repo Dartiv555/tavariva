@@ -1,0 +1,69 @@
+uuid: 2aaa6272-4e6a-4790-a121-3b98974ba1dd
+langcode: pl
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.default
+    - core.entity_view_mode.commerce_product_variation.summary
+    - field.field.commerce_product_variation.default.attribute_tv_variant
+    - field.field.commerce_product_variation.default.field_delivery_days
+    - field.field.commerce_product_variation.default.field_ean
+    - field.field.commerce_product_variation.default.field_lowest_30_days
+    - field.field.commerce_product_variation.default.field_mpn
+    - field.field.commerce_product_variation.default.field_stock
+    - field.field.commerce_product_variation.default.field_stock_quantity
+    - field.field.commerce_product_variation.default.field_supplier_sku
+    - field.field.commerce_product_variation.default.field_variant_facts
+    - field.field.commerce_product_variation.default.field_variant_image
+  module:
+    - commerce_price
+  enforced:
+    module:
+      - commerce_checkout
+_core:
+  default_config_hash: mrBzJc3279kLju-vGVafAekLbgeQOK81IRv8XGlVC7g
+id: commerce_product_variation.default.summary
+targetEntityType: commerce_product_variation
+bundle: default
+mode: summary
+content:
+  list_price:
+    type: commerce_price_default
+    label: above
+    settings:
+      strip_trailing_zeroes: false
+      currency_display: symbol
+    third_party_settings: {  }
+    weight: -1
+    region: content
+  product_id:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: -5
+    region: content
+hidden:
+  attribute_tv_variant: true
+  field_delivery_days: true
+  field_ean: true
+  field_lowest_30_days: true
+  field_mpn: true
+  field_stock: true
+  field_stock_quantity: true
+  field_supplier_sku: true
+  field_variant_facts: true
+  field_variant_image: true
+  langcode: true
+  price: true
+  search_api_excerpt: true
+  sku: true

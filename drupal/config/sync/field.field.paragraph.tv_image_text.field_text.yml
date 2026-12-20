@@ -1,0 +1,22 @@
+uuid: 859376a9-0d27-44a2-bc8e-9678249123a0
+langcode: pl
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text
+    - paragraphs.paragraphs_type.tv_image_text
+  module:
+    - text
+id: paragraph.tv_image_text.field_text
+field_name: field_text
+entity_type: paragraph
+bundle: tv_image_text
+label: Opis
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

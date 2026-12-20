@@ -1,0 +1,21 @@
+uuid: 844384bb-6ad8-4dd2-ac53-d52e585d284e
+langcode: pl
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product_variation.field_supplier_sku
+field_name: field_supplier_sku
+entity_type: commerce_product_variation
+type: string
+settings:
+  max_length: 128
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

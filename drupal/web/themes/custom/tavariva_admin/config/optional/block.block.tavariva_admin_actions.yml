@@ -1,0 +1,19 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - block
+  theme:
+    - tavariva_admin
+id: tavariva_admin_actions
+theme: tavariva_admin
+region: pre_content
+weight: -10
+provider: null
+plugin: 'local_actions_block'
+settings:
+  id: 'local_actions_block'
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: { }

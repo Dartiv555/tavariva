@@ -1,0 +1,13 @@
+uuid: 79872ece-8562-426f-8eef-0787ae1dcbef
+langcode: pl
+status: true
+dependencies: {  }
+id: tv_image
+label: 'Zdjęcie produktu'
+description: null
+source: image
+queue_thumbnail_downloads: false
+new_revision: true
+source_configuration:
+  source_field: field_media_image_1
+field_map: {  }

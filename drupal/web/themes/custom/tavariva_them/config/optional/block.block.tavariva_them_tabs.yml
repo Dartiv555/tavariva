@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - block
+  theme:
+    - tavariva_them
+id: tavariva_them_tabs
+theme: tavariva_them
+region: content
+weight: -10
+provider: null
+plugin: 'local_tasks_block'
+settings:
+  id: 'local_tasks_block'
+  label: 'Tabs'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {}

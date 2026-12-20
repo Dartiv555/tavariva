@@ -1,0 +1,31 @@
+<?php
+use Drupal\Core\Menu\MenuTreeParameters;
+
+function tv_content_preprocess_paragraph(array &$variables): void {
+  if ($variables['paragraph']->bundle() !== 'tv_image_text') return;
+  $variables['tv_image_side'] = $variables['paragraph']->get('field_image_side')->value ?: 'left';
+  $variables['#attached']['library'][] = 'tv_content/sections';
+}
+function tv_content_preprocess_page(array &$variables): void {
+  $tree = \Drupal::menuTree();
+  foreach (['tv-footer-service' => 'tv_footer_service_menu', 'tv-footer-information' => 'tv_footer_information_menu'] as $id => $variable) {
+    $items = $tree->load($id, (new MenuTreeParameters())->setMaxDepth(1));
+    $items = $tree->transform($items, [['callable' => 'menu.default_tree_manipulators:checkAccess'], ['callable' => 'menu.default_tree_manipulators:generateIndexAndSort']]);
+    $variables[$variable] = $tree->build($items);
+  }
+}
+function tv_content_node_view_alter(array &$build, $node, $display): void {
+  if ($node->bundle() !== 'tv_information' || ($build['#view_mode'] ?? '') === 'teaser') return;
+  $settings = \Drupal::config('tv_support.settings');
+  \Drupal\Core\Cache\CacheableMetadata::createFromRenderArray($build)->addCacheableDependency($settings)->applyTo($build);
+  $build['#attached']['library'][] = 'tv_content/sections';
+  if (!$settings->get('documents_approved')) $build['tv_draft'] = ['#type' => 'html_tag', '#tag' => 'p', '#attributes' => ['class' => ['tv-draft-notice']], '#value' => t('Wersja robocza do testów. Dokument wymaga uzupełnienia i zatwierdzenia przed rozpoczęciem sprzedaży.'), '#weight' => -30];
+  $details = array_filter([$settings->get('seller_name'), 'NIP: ' . $settings->get('nip'), $settings->get('address') ?: 'Adres sprzedawcy: do uzupełnienia', $settings->get('email') ? 'Kontakt: ' . $settings->get('email') : 'E-mail kontaktowy: do uzupełnienia', $settings->get('returns_address') ? 'Adres zwrotów: ' . $settings->get('returns_address') : 'Adres zwrotów: do uzupełnienia']);
+  $build['tv_seller'] = ['#type' => 'html_tag', '#tag' => 'p', '#attributes' => ['class' => ['tv-seller-details']], '#value' => nl2br(\Drupal\Component\Utility\Html::escape(implode("\n", $details))), '#weight' => -20];
+  foreach (\Drupal::state()->get('tv_content.pages', []) as $key => $id) {
+    if ((int) $id !== (int) $node->id()) continue;
+    if ($key === 'cookies') $build['tv_preferences'] = ['#type' => 'html_tag', '#tag' => 'button', '#value' => t('Zmień ustawienia cookies'), '#attributes' => ['type' => 'button', 'data-tv-consent-settings' => '', 'class' => ['tv-service-link']], '#weight' => 20];
+    if (in_array($key, ['regulamin', 'zwroty-i-reklamacje'])) $build['tv_withdrawal'] = ['#type' => 'link', '#title' => t('Otwórz formularz odstąpienia od umowy'), '#url' => \Drupal\Core\Url::fromRoute('tv_support.withdrawal'), '#weight' => 21];
+  }
+  $build['tv_contact'] = ['#type' => 'link', '#title' => t('Kontakt z obsługą klienta'), '#url' => \Drupal\Core\Url::fromRoute('tv_support.contact'), '#weight' => 22];
+}

@@ -1,0 +1,20 @@
+uuid: 95809f68-a457-45fb-9b2f-4a848c2f1391
+langcode: pl
+status: true
+dependencies:
+  theme:
+    - tavariva_admin
+_core:
+  default_config_hash: XI9iRSAKScrcYgNmTEkDukWfG4isp0zWW2jj-zeX55I
+id: tavariva_admin_title
+theme: tavariva_admin
+region: header
+weight: -30
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Tytuł strony'
+  label_display: '0'
+  provider: core
+visibility: {  }

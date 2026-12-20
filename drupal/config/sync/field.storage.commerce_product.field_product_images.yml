@@ -1,0 +1,20 @@
+uuid: 8b9d0d4a-e0d0-44ff-be7a-4334e78b1db5
+langcode: pl
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - media
+id: commerce_product.field_product_images
+field_name: field_product_images
+entity_type: commerce_product
+type: entity_reference
+settings:
+  target_type: media
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

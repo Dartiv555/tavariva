@@ -1,0 +1,41 @@
+<?php
+namespace Drupal\tv_profitability\Form;
+use Drupal\Core\Form\FormBase;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Link;
+use Drupal\Core\Url;
+use Drupal\tv_profitability\BulkAnalysis;
+use Drupal\tv_profitability\ProfitCalculator;
+
+final class BulkForm extends FormBase {
+  public function getFormId(){return 'tv_profit_bulk';}
+  public function buildForm(array $form,FormStateInterface $form_state){
+    $query=\Drupal::request()->query;$id=(int)$query->get('run',\Drupal::state()->get('tv_profitability.latest_run',0));$run=$id?BulkAnalysis::get($id):NULL;$form_state->set('run_id',$run?(int)$run['id']:0);
+    $confirmed=$run?($run['options']['commission_confirmed']??FALSE):FALSE;$labels=BulkAnalysis::labels($confirmed);
+    $form['#attached']['library'][]='tv_profitability/calculator';$form['#cache']['max-age']=0;
+    $form['intro']=['#markup'=>'<p>Porównanie jednej sztuki każdego wariantu: aktualna cena sprzedaży z katalogu i potwierdzona cena zakupu z importu. Wszystkie kwoty brutto w PLN. Kolory uwzględniają wynik i jego udział w cenie sprzedaży.</p>'];
+    $form['global']=['#type'=>'container','#attributes'=>['class'=>['tv-profit-global']]];
+    $form['global']['commission_rate']=['#type'=>'number','#title'=>'Globalna prowizja Allegro (%)','#min'=>0,'#max'=>'99.99','#step'=>'0.01','#default_value'=>$confirmed?$run['options']['commission_rate']:'','#description'=>'Jedna efektywna stawka brutto dla całego katalogu, liczona od ceny sprzedaży brutto. Puste pole pokazuje potencjał przed prowizją.'];
+    $form['global']['calculate']=['#type'=>'submit','#name'=>'calculate','#value'=>'Przelicz wszystkie produkty'];
+    $form['single']=Link::createFromRoute('Kalkulator szczegółowych kosztów pojedynczego wariantu','tv_profitability.calculator')->toRenderable();
+    $note=$confirmed?'Wynik po prowizji '.$run['options']['commission_rate'].'%, przed wysyłką i pozostałymi opłatami.':'Prowizja nie została uzupełniona. Wyniki i kolory pokazują potencjał przed prowizją i wysyłką.';
+    $form['notice']=['#type'=>'container','#attributes'=>['class'=>['tv-profit-notice']],'text'=>['#plain_text'=>$note.' Porównanie nie obejmuje kosztu dostawy, opakowania, reklam, dodatkowych opłat, PIT/CIT ani rozliczenia VAT. Nie jest potwierdzeniem taryfy Allegro.']];
+    if(!$run){$form['empty']=['#markup'=>'<p>Utwórz pierwszą analizę przyciskiem powyżej. Cena zakupu nie jest szacowana dla produktów bez danych.</p>'];return $form;}
+    $form['snapshot']=['#type'=>'item','#title'=>'Przeliczenie #'.$run['id'],'#plain_text'=>gmdate('Y-m-d H:i',(int)$run['created']).' UTC · '.$run['processed'].' / '.$run['total'].' wariantów · '.(['queued'=>'Oczekuje','running'=>'W trakcie','completed'=>'Zakończono'][$run['status']]??$run['status'])];
+    if($run['status']!=='completed')$form['resume']=['#type'=>'submit','#name'=>'resume','#value'=>'Wznów przeliczanie'];
+    $db=\Drupal::database();$counts=$db->select('tv_profit_row','r')->fields('r',['rating'])->condition('run_id',$id)->groupBy('rating');$counts->addExpression('COUNT(*)','n');$items=[];foreach($counts->execute()as$count)$items[]=['#type'=>'html_tag','#tag'=>'span','#attributes'=>['class'=>['tv-profit-badge','tv-profit-badge--'.$count->rating]],'#value'=>($labels[$count->rating]??$count->rating).': '.$count->n];
+    $form['legend']=['#type'=>'container','#attributes'=>['class'=>['tv-profit-legend']]]+$items;
+    $form['thresholds']=['#markup'=>'<p class="tv-profit-hint">Zielony: dodatni wynik i marża od 20%. Jasnozielony: 10–20%. Żółty: poniżej 10% lub próg rentowności. Czerwony: wynik ujemny. Szary: brak potwierdzonych danych. Kolor opisuje założenia tego przeliczenia.</p>'];
+    $search=(string)$query->get('q','');$rating=(string)$query->get('rating','');$sort=(string)$query->get('sort','profit');$sorts=['profit'=>'Największy wynik (zł)','margin'=>'Największa marża (%)','stock'=>'Największy stan magazynowy','name'=>'Nazwa A–Z'];if(!isset($sorts[$sort]))$sort='profit';
+    $form['filters']=['#type'=>'details','#title'=>'Wyszukaj i uporządkuj tabelę','#open'=>TRUE,'#attributes'=>['class'=>['tv-profit-filters']]];
+    $form['filters']['table_search']=['#type'=>'textfield','#title'=>'Nazwa, SKU lub kategoria','#default_value'=>$search,'#maxlength'=>128];$form['filters']['rating']=['#type'=>'select','#title'=>'Ocena','#options'=>[''=>'Wszystkie']+$labels,'#default_value'=>isset($labels[$rating])?$rating:''];$form['filters']['sort']=['#type'=>'select','#title'=>'Kolejność','#options'=>$sorts,'#default_value'=>$sort];$form['filters']['filter']=['#type'=>'submit','#name'=>'filter','#value'=>'Pokaż'];
+    $select=$db->select('tv_profit_row','r')->fields('r')->condition('run_id',$id);if($search!==''){$like='%'.$db->escapeLike($search).'%';$select->condition($select->orConditionGroup()->condition('title',$like,'LIKE')->condition('sku',$like,'LIKE')->condition('category',$like,'LIKE'));}if(isset($labels[$rating]))$select->condition('rating',$rating);
+    $select->orderBy(match($sort){'margin'=>'margin','stock'=>'stock','name'=>'title',default=>'profit'},$sort==='name'?'ASC':'DESC')->orderBy('variation_id');$select=$select->extend('Drupal\Core\Database\Query\PagerSelectExtender')->limit(50);
+    $format=static fn($value,$currency)=>$value===NULL?'—':\Drupal::service('commerce_price.currency_formatter')->format((string)$value,$currency);
+    $rows=[];foreach($select->execute()as$r){$name=['#type'=>'container','link'=>Link::createFromRoute($r->title,'entity.commerce_product.canonical',['commerce_product'=>$r->product_id],['query'=>['v'=>$r->variation_id]])->toRenderable(),'sku'=>['#type'=>'html_tag','#tag'=>'small','#value'=>\Drupal\Component\Utility\Html::escape($r->sku)],'category'=>['#type'=>'html_tag','#tag'=>'small','#value'=>\Drupal\Component\Utility\Html::escape($r->category)]];$rows[]=['class'=>['tv-profit-row','tv-profit-row--'.$r->rating],'data'=>[['data'=>$name],$format($r->purchase_price,$r->currency),$format($r->sale_price,$r->currency),$confirmed?$format($r->commission,$r->currency):'Do uzupełnienia',$format($r->profit,$r->currency),$r->margin===NULL?'—':number_format((float)$r->margin,2,',',' ').'%',$format($r->break_even,$r->currency),(int)$r->stock,['data'=>['#type'=>'container','label'=>['#plain_text'=>$labels[$r->rating]??$r->rating],'message'=>['#type'=>'html_tag','#tag'=>'small','#value'=>\Drupal\Component\Utility\Html::escape($r->message)]]]]];}
+    $form['results']=['#type'=>'container','#attributes'=>['class'=>['tv-profit-table-wrap']],'table'=>['#type'=>'table','#header'=>['Produkt / wariant','Zakup brutto','Sprzedaż brutto','Prowizja',$confirmed?'Wynik po prowizji':'Potencjał przed opłatami',$confirmed?'Marża po prowizji':'Marża przed opłatami','Cena na próg','Stan','Ocena'],'#rows'=>$rows,'#empty'=>'Brak pozycji spełniających filtry.','#attributes'=>['class'=>['tv-profit-table']]]];$form['pager']=['#type'=>'pager'];return $form;
+  }
+  public function validateForm(array &$form,FormStateInterface $form_state){if(($form_state->getTriggeringElement()['#name']??'')!=='calculate')return;$rate=trim((string)$form_state->getValue('commission_rate'));if($rate!==''){try{$n=ProfitCalculator::number($rate);if(\Drupal\commerce_price\Calculator::compare($n,'100')>=0)throw new \InvalidArgumentException('Prowizja musi być mniejsza niż 100%.');}catch(\InvalidArgumentException $e){$form_state->setErrorByName('commission_rate',$e->getMessage());}}}
+  public function submitForm(array &$form,FormStateInterface $form_state){$op=$form_state->getTriggeringElement()['#name']??'calculate';$id=(int)$form_state->get('run_id');if($op==='filter'){$form_state->setRedirectUrl(Url::fromRoute('tv_profitability.allegro',[],['query'=>['run'=>$id,'q'=>$form_state->getValue('table_search'),'rating'=>$form_state->getValue('rating'),'sort'=>$form_state->getValue('sort')]]));return;}if($op!=='resume'){$rate=trim((string)$form_state->getValue('commission_rate'));$id=BulkAnalysis::start($rate===''?NULL:$rate);\Drupal::state()->set('tv_profitability.latest_run',$id);}batch_set(['title'=>'Przeliczanie opłacalności całego katalogu','operations'=>[[[BulkAnalysis::class,'batch'],[$id]]],'finished'=>[BulkAnalysis::class,'finished'],'progress_message'=>'Przetwarzanie produktów…']);$form_state->setRedirectUrl(Url::fromRoute('tv_profitability.allegro',[],['query'=>['run'=>$id]]));}
+}
+

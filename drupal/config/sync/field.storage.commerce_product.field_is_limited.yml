@@ -1,0 +1,18 @@
+uuid: 304be390-a477-4f58-b343-e891c3858400
+langcode: pl
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product.field_is_limited
+field_name: field_is_limited
+entity_type: commerce_product
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

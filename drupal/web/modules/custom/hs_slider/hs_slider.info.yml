@@ -1,0 +1,12 @@
+name: Hydro Strefa Slider
+type: module
+description: 'Lekki, responsywny slider hero z konfiguracją dla każdego bloku.'
+package: Custom
+version: '1.9.1+tv1'
+core_version_requirement: ^11.2
+dependencies:
+  - drupal:block
+  - drupal:file
+  - drupal:image
+  - drupal:media
+  - drupal:media_library

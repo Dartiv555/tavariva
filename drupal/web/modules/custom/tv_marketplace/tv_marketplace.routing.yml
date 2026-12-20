@@ -1,0 +1,72 @@
+tv_marketplace.dashboard:
+  path: '/admin/commerce/marketplaces'
+  defaults:
+    _controller: '\Drupal\tv_marketplace\Controller\MarketplaceController::dashboard'
+    _title: 'Kanały sprzedaży'
+  requirements: {_permission: 'administer tavariva marketplaces'}
+  options: {_admin_route: true}
+tv_marketplace.channel:
+  path: '/admin/commerce/marketplaces/{channel}'
+  defaults:
+    _controller: '\Drupal\tv_marketplace\Controller\MarketplaceController::channel'
+    _title: 'Oferty marketplace'
+  requirements:
+    _permission: 'administer tavariva marketplaces'
+    channel: 'allegro|erli|amazon'
+  options: {_admin_route: true}
+tv_marketplace.settings:
+  path: '/admin/commerce/marketplaces/{channel}/settings'
+  defaults:
+    _form: '\Drupal\tv_marketplace\Form\SettingsForm'
+    _title: 'Połączenie z marketplace'
+  requirements:
+    _permission: 'administer tavariva marketplaces'
+    channel: 'allegro|erli|amazon'
+  options: {_admin_route: true}
+tv_marketplace.offer_add:
+  path: '/admin/commerce/marketplaces/{channel}/offers/add'
+  defaults:
+    _form: '\Drupal\tv_marketplace\Form\OfferForm'
+    _title: 'Nowa oferta marketplace'
+  requirements:
+    _permission: 'administer tavariva marketplaces'
+    channel: 'allegro|erli|amazon'
+  options: {_admin_route: true}
+tv_marketplace.offer:
+  path: '/admin/commerce/marketplaces/{channel}/offers/{offer}'
+  defaults:
+    _form: '\Drupal\tv_marketplace\Form\OfferForm'
+    _title: 'Przygotowanie oferty'
+  requirements:
+    _permission: 'administer tavariva marketplaces'
+    channel: 'allegro|erli|amazon'
+    offer: '\d+'
+  options: {_admin_route: true}
+tv_marketplace.orders:
+  path: '/admin/commerce/marketplaces/{channel}/orders'
+  defaults:
+    _form: '\Drupal\tv_marketplace\Form\OrdersForm'
+    _title: 'Zamówienia marketplace'
+  requirements:
+    _permission: 'administer tavariva marketplaces'
+    channel: 'allegro|erli|amazon'
+  options: {_admin_route: true}
+tv_marketplace.order:
+  path: '/admin/commerce/marketplaces/{channel}/orders/{inbox}'
+  defaults:
+    _form: '\Drupal\tv_marketplace\Form\OrderForm'
+    _title: 'Zamówienie z marketplace'
+  requirements:
+    _permission: 'administer tavariva marketplaces'
+    channel: 'allegro|erli|amazon'
+    inbox: '\d+'
+  options: {_admin_route: true}
+tv_marketplace.job:
+  path: '/admin/commerce/marketplace-jobs/{job}'
+  defaults:
+    _form: '\Drupal\tv_marketplace\Form\JobForm'
+    _title: 'Zadanie integracji marketplace'
+  requirements:
+    _permission: 'administer tavariva marketplaces'
+    job: '\d+'
+  options: {_admin_route: true}

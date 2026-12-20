@@ -1,0 +1,9 @@
+uuid: 07d19905-7cac-4c93-994e-a750c51d437f
+langcode: pl
+status: true
+dependencies: {  }
+name: Marki
+vid: tv_brands
+description: null
+weight: 0
+new_revision: false

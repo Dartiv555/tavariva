@@ -1,0 +1,111 @@
+:root {
+  --tv-brand: #114b7a;
+  --tv-brand-hover: #0c395e;
+  --tv-promo: #b83a09;
+  --tv-ink: #0f172a;
+  --tv-muted: #475569;
+  --tv-border: #e2e8f0;
+  --tv-canvas: #f6f7f9;
+  --tv-surface: #fff;
+  --tv-body-font: "Nunito Sans", system-ui, sans-serif;
+  --tv-heading-font: "Nunito", var(--tv-body-font);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--tv-ink); background: var(--tv-canvas); font: 1rem/1.55 var(--tv-body-font); }
+h1, h2, h3, h4 { font-family: var(--tv-heading-font); line-height: 1.2; }
+img { max-width: 100%; height: auto; }
+a { color: var(--tv-brand); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+
+.tv-wrap { width: min(100%, 1360px); margin-inline: auto; padding-inline: clamp(1rem, 3vw, 1.5rem); }
+.tv-header { background: var(--tv-surface); border-bottom: 1px solid var(--tv-border); }
+.tv-header__row, .tv-header__actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.5rem; }
+.tv-header__row { min-height: 4rem; padding-block: .6rem; }
+.tv-header__actions { margin-inline-start: auto; gap: .75rem; }
+.tv-header__actions a { text-decoration: none; font-weight: 700; }
+.tv-logo { display: inline-flex; align-items: center; gap: .55rem; color: var(--tv-ink); font: 800 1.3rem var(--tv-heading-font); text-decoration: none; }
+.tv-logo__mark { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .55rem; background: var(--tv-brand); color: white; }
+.tv-search { flex: 1 1 18rem; }
+.tv-search form, .tv-search .form-wrapper { display: flex; align-items: end; flex-wrap: wrap; gap: .4rem; }
+.tv-search .form-item { flex: 1; margin: 0; }
+.tv-search input[type="search"], .tv-search input[type="text"] { width: 100%; }
+.tv-header__navigation { border-top: 1px solid var(--tv-border); }
+.tv-header__navigation nav > ul { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; list-style: none; padding: .65rem 0; margin: 0; }
+.tv-header__navigation a { color: var(--tv-ink); font-weight: 700; text-decoration: none; }
+.tv-header__navigation a:hover, .tv-header__navigation .is-active { color: var(--tv-brand); text-decoration: underline; }
+
+.tv-main { min-height: 55vh; padding-block: clamp(1rem, 3vw, 2rem); }
+.tv-layout { display: grid; gap: 1.5rem; }
+.tv-layout > * { min-width: 0; }
+.tv-sidebar, .tv-content form.commerce-order-item-add-to-cart-form { padding: 1rem; border: 1px solid var(--tv-border); border-radius: .75rem; background: var(--tv-surface); }
+.tv-shortcuts, .tv-showcase { margin-block: 1.75rem; }
+.tv-campaigns, .tv-campaigns__tiles { display: grid; gap: 1rem; }
+.tv-campaigns { margin-block-end: 1.75rem; }
+.tv-campaigns__main { position: relative; }
+.tv-campaign {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  min-height: 12rem;
+  padding: 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--tv-border);
+  border-radius: 1rem;
+  color: white;
+  background: linear-gradient(0deg, #020617 0%, #020617b3 52%, #02061730 100%), var(--tv-campaign-image) center / cover no-repeat, #0f172a;
+}
+.tv-campaign--office { --tv-campaign-image: url("../images/domowe-biuro.jpg"); }
+.tv-campaign--garden { --tv-campaign-image: url("../images/ogrod.jpg"); }
+.tv-campaign--electronics { --tv-campaign-image: url("../images/elektronika.jpg"); }
+.tv-campaigns__main .tv-campaign { min-height: clamp(19rem, 35vw, 27rem); padding: clamp(1.25rem, 4vw, 2.5rem); padding-block-end: 4.5rem; }
+.tv-campaign h2, .tv-campaign p { margin: .25rem 0; }
+.tv-campaigns__main h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); }
+.tv-campaigns__tiles h2 { font-size: 1.25rem; }
+.tv-campaigns__controls { position: absolute; right: 1.25rem; bottom: 1rem; display: flex; gap: .5rem; }
+.tv-campaigns__controls button { width: 2.5rem; height: 2.5rem; border: 1px solid #ffffff80; border-radius: .5rem; background: #020617d9; color: white; font-size: 1.4rem; cursor: pointer; }
+
+.tv-product-grid .view-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+.tv-product-grid .views-row { min-width: 0; padding: 1rem; border: 1px solid var(--tv-border); border-radius: .75rem; background: var(--tv-surface); }
+.tv-product-grid img { border-radius: .5rem; }
+.tv-content input:not([type]), .tv-content input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="number"]), .tv-content select, .tv-content textarea, .tv-search input {
+  max-width: 100%;
+  padding: .5rem .7rem;
+  border: 1px solid #94a3b8;
+  border-radius: .5rem;
+  background: white;
+  color: var(--tv-ink);
+}
+.tv-main .form-submit, .tv-search .form-submit {
+  padding: .55rem 1rem;
+  border: 1px solid transparent;
+  border-radius: .5rem;
+  color: white;
+  background: var(--tv-brand);
+  font-weight: 700;
+  cursor: pointer;
+}
+.tv-main .form-submit:hover, .tv-search .form-submit:hover { background: var(--tv-brand-hover); }
+.tv-main .commerce-order-item-add-to-cart-form .form-submit { background: var(--tv-promo); }
+.tv-main .form-submit:focus-visible, .tv-search .form-submit:focus-visible { outline-color: var(--tv-brand); }
+.tv-main .form-submit:disabled { opacity: .6; cursor: default; }
+.tv-content .view { overflow-wrap: anywhere; }
+.tv-content .view-content:has(> table) { overflow-x: auto; }
+.tv-content table { width: 100%; border-collapse: collapse; background: white; }
+.tv-content th, .tv-content td { padding: .65rem; border-bottom: 1px solid var(--tv-border); text-align: start; }
+
+.tv-footer { border-top: 1px solid var(--tv-border); background: var(--tv-surface); }
+.tv-footer__inner { display: flex; align-items: start; flex-wrap: wrap; gap: 1.5rem 3rem; padding-block: 2rem; }
+
+@media (min-width: 52rem) {
+  .tv-campaigns { grid-template-columns: 2fr 1fr; }
+  .tv-campaigns__tiles { grid-template-rows: 1fr 1fr; }
+  .tv-layout--sidebar { grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr); align-items: start; }
+}
+
+@media (max-width: 40rem) {
+  .tv-search { order: 1; flex-basis: 100%; }
+  .tv-header__row { gap: .55rem; }
+}

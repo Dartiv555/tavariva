@@ -1,0 +1,21 @@
+name: Tavariva Catalog
+type: module
+description: 'Struktura produktu Tavariva, media, dane wariantów i wyszukiwanie Commerce.'
+package: Tavariva
+core_version_requirement: ^11.5 || ^12
+version: 1.9.0
+dependencies:
+  - commerce:commerce_product
+  - commerce:commerce_cart
+  - drupal:media_library
+  - drupal:ckeditor5
+  - drupal:image
+  - drupal:views
+  - drupal:taxonomy
+  - drupal:options
+  - drupal:text
+  - drupal:comment
+  - search_api:search_api_db
+
+
+

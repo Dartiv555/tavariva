@@ -1,0 +1,24 @@
+uuid: ff3bf452-cfd9-4287-a141-99d3af717306
+langcode: pl
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.default
+    - field.storage.commerce_product.field_product_documents
+    - media.type.tv_document
+id: commerce_product.default.field_product_documents
+field_name: field_product_documents
+entity_type: commerce_product
+bundle: default
+label: 'Pliki do pobrania'
+description: 'Instrukcje, karty produktu, deklaracje i inne dokumenty udostępniane klientom.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      tv_document: tv_document
+field_type: entity_reference

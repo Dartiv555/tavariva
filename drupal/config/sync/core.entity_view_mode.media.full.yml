@@ -1,0 +1,13 @@
+uuid: 32ec1226-e99b-4a96-b9b0-e9b0926e5939
+langcode: pl
+status: false
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: dTfAUHooYV0uOVPO3saGpgv-c5PppJXDwxvwRTJOycM
+id: media.full
+label: 'Pełna wersja wpisu'
+description: ''
+targetEntityType: media
+cache: true

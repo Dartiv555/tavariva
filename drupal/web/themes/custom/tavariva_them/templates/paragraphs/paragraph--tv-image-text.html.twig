@@ -1,0 +1,4 @@
+<section{{ attributes.addClass('tv-rich-section', 'tv-rich-section--' ~ tv_image_side) }}>
+  <div class="tv-rich-section__image">{{ content.field_image }}</div>
+  <div class="tv-rich-section__text">{% if not paragraph.field_heading.isEmpty %}<h3>{{ content.field_heading }}</h3>{% endif %}{{ content.field_text }}</div>
+</section>

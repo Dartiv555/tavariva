@@ -1,0 +1,21 @@
+uuid: ed777677-cd06-46f0-9195-d40f6c30e032
+langcode: pl
+status: true
+dependencies: {  }
+name: tv_product_card
+label: 'Tavariva — karta'
+effects:
+  f282caec-64fe-40f4-8c8f-ac5ace5bbfdf:
+    uuid: f282caec-64fe-40f4-8c8f-ac5ace5bbfdf
+    id: image_scale
+    weight: 0
+    data:
+      width: 640
+      height: null
+      upscale: false
+  7fabac8a-858b-4088-8ee3-b71a99d30b21:
+    uuid: 7fabac8a-858b-4088-8ee3-b71a99d30b21
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp

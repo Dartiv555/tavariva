@@ -1,0 +1,19 @@
+uuid: ebdd3c86-28e7-4ced-a90d-bc3491e704b3
+langcode: pl
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - tv_catalog
+id: commerce_product.field_product_facts
+field_name: field_product_facts
+entity_type: commerce_product
+type: tv_product_fact
+settings: {  }
+module: tv_catalog
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

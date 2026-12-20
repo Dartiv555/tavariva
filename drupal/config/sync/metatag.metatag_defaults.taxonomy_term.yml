@@ -1,0 +1,12 @@
+uuid: 54f3544b-a33e-4098-a4d5-c54cf3fe087b
+langcode: pl
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 92bXZdyYJ5xqukdfmGRr_CYcwm1vfuS8b8aJ7X_G7E0
+id: taxonomy_term
+label: 'Termin taksonomii'
+tags:
+  canonical_url: '[term:url]'
+  description: '[term:description]'
+  title: '[term:name] | [site:name]'

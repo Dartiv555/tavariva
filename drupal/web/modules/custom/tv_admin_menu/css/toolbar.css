@@ -1,0 +1,32 @@
+.tv-admin-menu { position: relative; z-index: 500; width: 100%; margin: 0; border-bottom: 1px solid #354258; background: #141d2b; color: #e2e8f0; font: 500 .8rem/1.45 system-ui, sans-serif; text-align: start; }
+.tv-admin-menu *, .tv-admin-menu *::before, .tv-admin-menu *::after { box-sizing: border-box; }
+.tv-admin-menu__inner { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; min-height: 3.25rem; max-width: 100rem; margin-inline: auto; padding: .35rem 1.25rem; }
+.tv-admin-menu a { color: #e2e8f0; text-decoration: none; }
+.tv-admin-menu__brand { display: flex; align-items: center; flex-shrink: 0; gap: .4rem; padding: .4rem 0; font-weight: 800; }
+.tv-admin-menu__brand > span { display: grid; place-items: center; height: 1.65rem; width: 1.65rem; border-radius: .35rem; background: #286291; color: white; font-size: .95rem; }
+.tv-admin-menu__brand strong { color: #a9cdff; font-weight: 500; }
+.tv-admin-menu__sections, .tv-admin-menu__account { display: flex; align-items: center; flex-wrap: wrap; gap: .15rem; }
+.tv-admin-menu__account { margin-inline-start: auto; gap: .5rem; font-size: .75rem; }
+.tv-admin-menu__account a { padding: .4rem .5rem; }
+.tv-admin-menu__dropdown { position: relative; }
+.tv-admin-menu__dropdown > summary, .tv-admin-menu__link { display: flex; align-items: center; gap: .5rem; min-height: 2.35rem; padding: .45rem .65rem; border-radius: .35rem; cursor: pointer; list-style: none; color: #e2e8f0; }
+.tv-admin-menu__dropdown > summary::-webkit-details-marker { display: none; }
+.tv-admin-menu__dropdown[open] > summary, .tv-admin-menu__dropdown > summary:hover, .tv-admin-menu__link:hover, .tv-admin-menu__account a:hover { background: #28374d; color: white; }
+.tv-admin-menu__panel { position: absolute; inset-block-start: calc(100% + .35rem); inset-inline-start: 0; width: 21rem; max-width: calc(100vw - 2rem); max-height: min(75vh, 36rem); overflow: auto; overscroll-behavior: contain; padding: .6rem; border: 1px solid #41536b; border-radius: .55rem; background: #172335; box-shadow: 0 .75rem 2rem #0f172a30; }
+.tv-admin-menu__dropdown:nth-last-child(-n+2) .tv-admin-menu__panel { inset-inline-start: auto; inset-inline-end: 0; }
+.tv-admin-menu__panel ul { margin: 0; padding: 0; list-style: none; }
+.tv-admin-menu__panel li { margin: 0; padding: 0; list-style: none; }
+.tv-admin-menu__panel li > ul { margin-inline-start: .7rem; border-inline-start: 1px solid #41536b; }
+.tv-admin-menu__panel a { display: block; padding: .5rem .65rem; border-radius: .3rem; overflow-wrap: anywhere; }
+.tv-admin-menu__panel a:hover, .tv-admin-menu__panel a.is-active { background: #2a405a; color: white; }
+.tv-admin-menu__overview { margin-bottom: .35rem; background: #243248; font-weight: 800; }
+.tv-admin-menu :focus-visible { outline: 2px solid #a9cdff; outline-offset: -2px; }
+.tv-admin-menu__branch { margin: .15rem 0; border: 0; background: transparent; }
+.tv-admin-menu__branch > summary { display: flex; justify-content: space-between; align-items: center; gap: .75rem; min-height: 2.5rem; padding: .5rem .65rem; border-radius: .4rem; cursor: pointer; list-style: none; font-weight: 650; color: #e2e8f0; }
+.tv-admin-menu__branch > summary::-webkit-details-marker { display: none; }
+.tv-admin-menu__branch > summary:hover, .tv-admin-menu__branch[open] > summary { background: #2a405a; color: #fff; }
+.tv-admin-menu__branch[open] > summary > span { transform: rotate(180deg); }
+.tv-admin-menu__children { margin: .3rem 0 .4rem .8rem; padding-inline-start: .5rem; border-inline-start: 2px solid #42678e; }
+.tv-admin-menu__children .tv-admin-menu__overview { font-size: .72rem; color: #b9d5f1; font-weight: 500; background: transparent; }
+.tv-admin-menu__panel { width: 25rem; max-height: min(78vh, 42rem); scrollbar-width: thin; }
+@media (max-width: 55rem) { .tv-admin-menu__inner { padding-inline: .75rem; gap: .25rem .5rem; } .tv-admin-menu__brand { font-size: .75rem; } .tv-admin-menu__sections { order: 2; flex-basis: 100%; } .tv-admin-menu__dropdown { position: static; } .tv-admin-menu__panel, .tv-admin-menu__dropdown:nth-last-child(-n+2) .tv-admin-menu__panel { top: 100%; left: .75rem; right: .75rem; width: auto; max-width: none; } .tv-admin-menu__dropdown > summary, .tv-admin-menu__link { padding-inline: .5rem; font-size: .75rem; } }

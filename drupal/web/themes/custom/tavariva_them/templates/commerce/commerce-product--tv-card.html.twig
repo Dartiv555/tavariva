@@ -1,0 +1,21 @@
+{{ attach_library('tavariva_them/products') }}
+<article{{ attributes.addClass('tv-product-card') }}>
+  {{ title_prefix }}{{ title_suffix }}
+  <a class="tv-product-card__image" href="{{ product_url }}" aria-label="{{ tv_name }}">
+    {% if tv_badges %}<div class="tv-badges">{% for badge in tv_badges %}<span class="tv-badge tv-badge--{{ badge.key }}">{{ badge.label }}</span>{% endfor %}</div>{% endif %}
+    {% if tv_matching_image %}{{ tv_matching_image }}{% elseif product_entity.field_product_images.isEmpty %}<span class="tv-product-placeholder"><span aria-hidden="true">▧</span>{{ 'Zdjęcie w przygotowaniu'|t }}</span>{% else %}{{ product.field_product_images }}{% endif %}
+  </a>
+  <div class="tv-product-card__body">
+    <div class="tv-product-card__meta">{{ product.field_brand }}{% if tv_categories %}<span aria-hidden="true">·</span><a href="{{ tv_categories.0.url }}">{{ tv_categories.0.name }}</a>{% endif %}</div>
+    <h2><a href="{{ product_url }}">{{ tv_name }}</a></h2>
+    {% if tv_matching_label %}<p class="tv-product-card__variant">{{ tv_matching_label }}</p>{% endif %}
+    <div class="tv-product-card__summary">{{ product.field_short_description }}</div>
+    {% if tv_key_facts %}<dl class="tv-product-card__facts">{% for fact in tv_key_facts|slice(0, 2) %}<div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}{% if fact.unit %} {{ fact.unit }}{% endif %}</dd></div>{% endfor %}</dl>{% endif %}
+    <div class="tv-product-card__bottom">
+      <div class="tv-product-card__stock">{{ product.variation_field_stock_quantity }}</div>
+      <div class="tv-product-card__price">{{ product.variation_price }}</div>
+      <a class="tv-button" href="{{ product_url }}">{{ tv_variation_count > 1 ? 'Wybierz wariant'|t : 'Zobacz produkt'|t }} <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  {{ tv_cache }}
+</article>

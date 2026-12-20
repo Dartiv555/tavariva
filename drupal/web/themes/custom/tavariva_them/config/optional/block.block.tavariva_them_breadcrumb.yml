@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - block
+    - system
+  theme:
+    - tavariva_them
+id: tavariva_them_breadcrumb
+theme: tavariva_them
+region: breadcrumb
+weight: 0
+provider: null
+plugin: 'system_breadcrumb_block'
+settings:
+  id: 'system_breadcrumb_block'
+  label: 'Breadcrumbs'
+  label_display: '0'
+  provider: system
+
+visibility: {}

@@ -1,0 +1,39 @@
+storefront:
+  version: 1.0.0
+  css:
+    theme:
+      css/storefront.css: {}
+      css/customer-service.css: {}
+      css/header.css: {}
+      css/navigation.css: {}
+  js:
+    js/campaigns.js: {}
+    js/consent.js: {}
+    js/header.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+products:
+  version: 1.8.0
+  css:
+    theme:
+      css/products.css: {}
+      css/product-structure.css: {}
+  dependencies:
+    - tavariva_them/storefront
+checkout:
+  css:
+    theme:
+      css/checkout.css: {}
+  js:
+    js/checkout.js: {}
+  dependencies:
+    - tavariva_them/storefront
+    - core/drupal
+    - core/once
+cart_recommendations:
+  css:
+    theme:
+      css/cart-recommendations.css: {}
+  dependencies:
+    - tavariva_them/products

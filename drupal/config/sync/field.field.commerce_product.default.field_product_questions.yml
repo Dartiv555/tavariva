@@ -1,0 +1,21 @@
+uuid: 2eb2da27-66f2-424e-8fac-77ec697fca34
+langcode: pl
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.default
+    - field.storage.commerce_product.field_product_questions
+  module:
+    - tv_catalog
+id: commerce_product.default.field_product_questions
+field_name: field_product_questions
+entity_type: commerce_product
+bundle: default
+label: 'Pytania klientów i odpowiedzi'
+description: 'Pytania dotyczące tego konkretnego produktu, z wyszukiwarki sklepu, korespondencji lub Search Console. Odpowiedzi są widoczne od razu, także bez JavaScript.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: tv_product_answer

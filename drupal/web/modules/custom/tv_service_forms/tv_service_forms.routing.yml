@@ -1,0 +1,58 @@
+tv_service_forms.return:
+  path: '/user/{user}/orders/{commerce_order}/return'
+  defaults:
+    _controller: '\Drupal\tv_service_forms\Controller\ServiceController::orderForm'
+    _title: 'Zgłoś zwrot towaru'
+    kind: return
+  requirements: {_custom_access: '\Drupal\tv_service_forms\Controller\ServiceController::orderAccess'}
+  options:
+    parameters:
+      user: {type: 'entity:user'}
+      commerce_order: {type: 'entity:commerce_order'}
+tv_service_forms.complaint:
+  path: '/user/{user}/orders/{commerce_order}/complaint'
+  defaults:
+    _controller: '\Drupal\tv_service_forms\Controller\ServiceController::orderForm'
+    _title: 'Zgłoś reklamację'
+    kind: complaint
+  requirements: {_custom_access: '\Drupal\tv_service_forms\Controller\ServiceController::orderAccess'}
+  options:
+    parameters:
+      user: {type: 'entity:user'}
+      commerce_order: {type: 'entity:commerce_order'}
+tv_service_forms.own:
+  path: '/user/{user}/service-cases'
+  defaults:
+    _controller: '\Drupal\tv_service_forms\Controller\ServiceController::own'
+    _title: 'Zwroty i reklamacje'
+  requirements: {_custom_access: '\Drupal\tv_service_forms\Controller\ServiceController::userAccess'}
+  options:
+    parameters:
+      user: {type: 'entity:user'}
+tv_service_forms.case:
+  path: '/user/{user}/service-cases/{case}'
+  defaults:
+    _controller: '\Drupal\tv_service_forms\Controller\ServiceController::viewCase'
+    _title: 'Szczegóły zgłoszenia'
+  requirements:
+    _custom_access: '\Drupal\tv_service_forms\Controller\ServiceController::caseAccess'
+    case: '\d+'
+  options:
+    parameters:
+      user: {type: 'entity:user'}
+tv_service_forms.admin:
+  path: '/admin/commerce/customer-cases'
+  defaults:
+    _controller: '\Drupal\tv_service_forms\Controller\ServiceController::admin'
+    _title: 'Zwroty, reklamacje i wiadomości'
+  requirements: {_permission: 'administer tavariva customer service'}
+  options: {_admin_route: true}
+tv_service_forms.manage:
+  path: '/admin/commerce/customer-cases/{case}'
+  defaults:
+    _form: '\Drupal\tv_service_forms\Form\CaseStatusForm'
+    _title: 'Obsługa zgłoszenia'
+  requirements:
+    _permission: 'administer tavariva customer service'
+    case: '\d+'
+  options: {_admin_route: true}

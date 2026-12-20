@@ -1,0 +1,5 @@
+tv_merchandising.settings:
+  title: 'Banery i produkty w menu'
+  description: 'Slider, wybór produktu i automatyczne polecenia w działach.'
+  route_name: tv_merchandising.settings
+  parent: system.admin_structure

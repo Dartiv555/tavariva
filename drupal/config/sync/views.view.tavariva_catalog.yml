@@ -1,0 +1,574 @@
+uuid: 496b2f5f-43e6-4de8-a52c-7e9bd2f928e8
+langcode: pl
+status: true
+dependencies:
+  config:
+    - search_api.index.tv_faceted_products
+    - taxonomy.vocabulary.tv_categories
+  module:
+    - better_exposed_filters
+    - facets_exposed_filters
+    - search_api
+    - tv_catalog_facets
+    - user
+id: tavariva_catalog
+label: 'Katalog Tavariva'
+module: views
+description: ''
+tag: ''
+base_table: search_api_index_tv_faceted_products
+base_field: search_api_id
+display:
+  default:
+    id: default
+    display_title: Domyślny
+    display_plugin: default
+    position: 0
+    display_options:
+      title: 'Wszystkie produkty'
+      pager:
+        type: full
+        options:
+          items_per_page: 12
+          quantity: 5
+      exposed_form:
+        type: bef
+        options:
+          submit_button: 'Zastosuj filtry'
+          reset_button: true
+          reset_button_label: Wyczyść
+          bef:
+            general:
+              autosubmit: false
+            filter:
+              facets_facet_brand:
+                plugin_id: bef
+                advanced:
+                  sort_options: false
+                  rewrite:
+                    filter_rewrite_values: ''
+                  collapsible: false
+                  is_secondary: false
+              facets_facet_stock:
+                plugin_id: bef
+                advanced:
+                  sort_options: false
+                  rewrite:
+                    filter_rewrite_values: ''
+                  collapsible: false
+                  is_secondary: false
+              facets_facet_delivery:
+                plugin_id: bef
+                advanced:
+                  sort_options: false
+                  rewrite:
+                    filter_rewrite_values: ''
+                  collapsible: false
+                  is_secondary: false
+              facets_attr_tv_variant:
+                plugin_id: bef
+                advanced:
+                  sort_options: false
+                  rewrite:
+                    filter_rewrite_values: ''
+                  collapsible: false
+                  is_secondary: false
+              facets_spec_e6876a897830117b:
+                plugin_id: bef
+                advanced:
+                  sort_options: false
+                  rewrite:
+                    filter_rewrite_values: ''
+                  collapsible: false
+                  is_secondary: false
+              facets_spec_fcdd841f16600b56:
+                plugin_id: bef
+                advanced:
+                  sort_options: false
+                  rewrite:
+                    filter_rewrite_values: ''
+                  collapsible: false
+                  is_secondary: false
+              facets_spec_2956fb6732cc0e54:
+                plugin_id: bef
+                advanced:
+                  sort_options: false
+                  rewrite:
+                    filter_rewrite_values: ''
+                  collapsible: false
+                  is_secondary: false
+              facets_spec_f05461a3b202d5c0:
+                plugin_id: bef
+                advanced:
+                  sort_options: false
+                  rewrite:
+                    filter_rewrite_values: ''
+                  collapsible: false
+                  is_secondary: false
+              facets_spec_29e5199eb727b719:
+                plugin_id: bef
+                advanced:
+                  sort_options: false
+                  rewrite:
+                    filter_rewrite_values: ''
+                  collapsible: false
+                  is_secondary: false
+              facets_spec_2c79072c7d787908:
+                plugin_id: bef
+                advanced:
+                  sort_options: false
+                  rewrite:
+                    filter_rewrite_values: ''
+                  collapsible: false
+                  is_secondary: false
+              facets_spec_5b8ea8283b0d3494:
+                plugin_id: bef
+                advanced:
+                  sort_options: false
+                  rewrite:
+                    filter_rewrite_values: ''
+                  collapsible: false
+                  is_secondary: false
+              facets_spec_c5719a9cb72562ce:
+                plugin_id: bef
+                advanced:
+                  sort_options: false
+                  rewrite:
+                    filter_rewrite_values: ''
+                  collapsible: false
+                  is_secondary: false
+      access:
+        type: perm
+        options:
+          perm: 'view commerce_product'
+      cache:
+        type: search_api_tag
+      empty:
+        area_text_custom:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          plugin_id: text_custom
+          empty: true
+          content: '<div class="tv-catalog-empty"><h2>Brak pasujących produktów</h2><p>Zmień zapytanie lub wybierz inną kategorię.</p></div>'
+      filters:
+        search_api_fulltext:
+          id: search_api_fulltext
+          table: search_api_index_tv_faceted_products
+          field: search_api_fulltext
+          plugin_id: search_api_fulltext
+          operator: and
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: search_op
+            label: 'Szukaj w katalogu'
+            identifier: search
+            required: false
+          parse_mode: terms
+          min_length: 2
+          fields: {  }
+        status:
+          id: status
+          table: search_api_index_tv_faceted_products
+          field: status
+          plugin_id: search_api_boolean
+          value: '1'
+          group: 1
+        category:
+          id: category
+          table: search_api_index_tv_faceted_products
+          field: category
+          plugin_id: search_api_term
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            label: Kategoria
+            identifier: category
+            required: false
+          vid: tv_categories
+          type: select
+          hierarchy: true
+          limit: true
+        facets_facet_brand:
+          id: facets_facet_brand
+          table: search_api_index_tv_faceted_products
+          field: facets_facet_brand
+          plugin_id: facets_filter
+          operator: '='
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            label: Marka
+            identifier: facet_brand
+            required: false
+            multiple: true
+          hierarchy: false
+          label_display: visible
+          facet:
+            query_operator: or
+            hard_limit: 100
+            min_count: 1
+            missing: false
+            show_numbers: true
+            show_only_one_result: false
+            processor_configs: {  }
+        facets_facet_stock:
+          id: facets_facet_stock
+          table: search_api_index_tv_faceted_products
+          field: facets_facet_stock
+          plugin_id: facets_filter
+          operator: '='
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            label: Dostępność
+            identifier: facet_stock
+            required: false
+            multiple: true
+          hierarchy: false
+          label_display: visible
+          facet:
+            query_operator: or
+            hard_limit: 100
+            min_count: 1
+            missing: false
+            show_numbers: true
+            show_only_one_result: false
+            processor_configs: {  }
+        facets_facet_delivery:
+          id: facets_facet_delivery
+          table: search_api_index_tv_faceted_products
+          field: facets_facet_delivery
+          plugin_id: facets_filter
+          operator: '='
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            label: 'Czas wysyłki'
+            identifier: facet_delivery
+            required: false
+            multiple: true
+          hierarchy: false
+          label_display: visible
+          facet:
+            query_operator: or
+            hard_limit: 100
+            min_count: 1
+            missing: false
+            show_numbers: true
+            show_only_one_result: false
+            processor_configs: {  }
+        facets_attr_tv_variant:
+          id: facets_attr_tv_variant
+          table: search_api_index_tv_faceted_products
+          field: facets_attr_tv_variant
+          plugin_id: facets_filter
+          operator: '='
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            label: Kolor
+            identifier: attr_tv_variant
+            required: false
+            multiple: true
+          hierarchy: false
+          label_display: visible
+          facet:
+            query_operator: or
+            hard_limit: 100
+            min_count: 1
+            missing: false
+            show_numbers: true
+            show_only_one_result: false
+            processor_configs: {  }
+        facets_spec_e6876a897830117b:
+          id: facets_spec_e6876a897830117b
+          table: search_api_index_tv_faceted_products
+          field: facets_spec_e6876a897830117b
+          plugin_id: facets_filter
+          operator: '='
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            label: 'Czas pracy'
+            identifier: spec_e6876a897830117b
+            required: false
+            multiple: true
+          hierarchy: false
+          label_display: visible
+          facet:
+            query_operator: or
+            hard_limit: 100
+            min_count: 1
+            missing: false
+            show_numbers: true
+            show_only_one_result: false
+            processor_configs: {  }
+        facets_spec_fcdd841f16600b56:
+          id: facets_spec_fcdd841f16600b56
+          table: search_api_index_tv_faceted_products
+          field: facets_spec_fcdd841f16600b56
+          plugin_id: facets_filter
+          operator: '='
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            label: Moc
+            identifier: spec_fcdd841f16600b56
+            required: false
+            multiple: true
+          hierarchy: false
+          label_display: visible
+          facet:
+            query_operator: or
+            hard_limit: 100
+            min_count: 1
+            missing: false
+            show_numbers: true
+            show_only_one_result: false
+            processor_configs: {  }
+        facets_spec_2956fb6732cc0e54:
+          id: facets_spec_2956fb6732cc0e54
+          table: search_api_index_tv_faceted_products
+          field: facets_spec_2956fb6732cc0e54
+          plugin_id: facets_filter
+          operator: '='
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            label: 'Pojemność zbiornika'
+            identifier: spec_2956fb6732cc0e54
+            required: false
+            multiple: true
+          hierarchy: false
+          label_display: visible
+          facet:
+            query_operator: or
+            hard_limit: 100
+            min_count: 1
+            missing: false
+            show_numbers: true
+            show_only_one_result: false
+            processor_configs: {  }
+        facets_spec_f05461a3b202d5c0:
+          id: facets_spec_f05461a3b202d5c0
+          table: search_api_index_tv_faceted_products
+          field: facets_spec_f05461a3b202d5c0
+          plugin_id: facets_filter
+          operator: '='
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            label: 'Redukcja hałasu'
+            identifier: spec_f05461a3b202d5c0
+            required: false
+            multiple: true
+          hierarchy: false
+          label_display: visible
+          facet:
+            query_operator: or
+            hard_limit: 100
+            min_count: 1
+            missing: false
+            show_numbers: true
+            show_only_one_result: false
+            processor_configs: {  }
+        facets_spec_29e5199eb727b719:
+          id: facets_spec_29e5199eb727b719
+          table: search_api_index_tv_faceted_products
+          field: facets_spec_29e5199eb727b719
+          plugin_id: facets_filter
+          operator: '='
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            label: Regulacja
+            identifier: spec_29e5199eb727b719
+            required: false
+            multiple: true
+          hierarchy: false
+          label_display: visible
+          facet:
+            query_operator: or
+            hard_limit: 100
+            min_count: 1
+            missing: false
+            show_numbers: true
+            show_only_one_result: false
+            processor_configs: {  }
+        facets_spec_2c79072c7d787908:
+          id: facets_spec_2c79072c7d787908
+          table: search_api_index_tv_faceted_products
+          field: facets_spec_2c79072c7d787908
+          plugin_id: facets_filter
+          operator: '='
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            label: Zastosowanie
+            identifier: spec_2c79072c7d787908
+            required: false
+            multiple: true
+          hierarchy: false
+          label_display: visible
+          facet:
+            query_operator: or
+            hard_limit: 100
+            min_count: 1
+            missing: false
+            show_numbers: true
+            show_only_one_result: false
+            processor_configs: {  }
+        facets_spec_5b8ea8283b0d3494:
+          id: facets_spec_5b8ea8283b0d3494
+          table: search_api_index_tv_faceted_products
+          field: facets_spec_5b8ea8283b0d3494
+          plugin_id: facets_filter
+          operator: '='
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            label: Łączność
+            identifier: spec_5b8ea8283b0d3494
+            required: false
+            multiple: true
+          hierarchy: false
+          label_display: visible
+          facet:
+            query_operator: or
+            hard_limit: 100
+            min_count: 1
+            missing: false
+            show_numbers: true
+            show_only_one_result: false
+            processor_configs: {  }
+        facets_spec_c5719a9cb72562ce:
+          id: facets_spec_c5719a9cb72562ce
+          table: search_api_index_tv_faceted_products
+          field: facets_spec_c5719a9cb72562ce
+          plugin_id: facets_filter
+          operator: '='
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            label: 'Źródło światła'
+            identifier: spec_c5719a9cb72562ce
+            required: false
+            multiple: true
+          hierarchy: false
+          label_display: visible
+          facet:
+            query_operator: or
+            hard_limit: 100
+            min_count: 1
+            missing: false
+            show_numbers: true
+            show_only_one_result: false
+            processor_configs: {  }
+      style:
+        type: default
+        options:
+          row_class: tv-product-grid__item
+      row:
+        type: tv_faceted_product
+        options:
+          view_modes:
+            'entity:commerce_product':
+              ':default': tv_card
+      query:
+        type: search_api_query
+        options:
+          bypass_access: false
+          skip_access: false
+      css_class: tv-product-grid
+      header:
+        result:
+          id: result
+          table: views
+          field: result
+          plugin_id: result
+          empty: false
+          content: 'Produkty @start–@end z @total'
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - url
+        - url.query_args
+        - user.permissions
+      tags:
+        - 'config:search_api.index.tv_faceted_products'
+        - 'search_api_list:tv_faceted_products'
+  category:
+    id: category
+    display_title: Kategoria
+    display_plugin: page
+    position: 2
+    display_options:
+      arguments:
+        category:
+          id: category
+          table: search_api_index_tv_faceted_products
+          field: category
+          plugin_id: search_api_term
+          default_action: 'not found'
+          title_enable: true
+          title: '{{ arguments.category }}'
+          validate:
+            type: 'entity:taxonomy_term'
+            fail: 'not found'
+          validate_options:
+            bundles:
+              tv_categories: tv_categories
+            access: true
+            operation: view
+            multiple: 0
+      defaults:
+        arguments: false
+      display_extenders: {  }
+      path: kategoria/%
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - url
+        - url.query_args
+        - user.permissions
+      tags:
+        - 'config:search_api.index.tv_faceted_products'
+        - 'search_api_list:tv_faceted_products'
+  page_1:
+    id: page_1
+    display_title: Katalog
+    display_plugin: page
+    position: 1
+    display_options:
+      display_extenders: {  }
+      path: katalog
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - url
+        - url.query_args
+        - user.permissions
+      tags:
+        - 'config:search_api.index.tv_faceted_products'
+        - 'search_api_list:tv_faceted_products'

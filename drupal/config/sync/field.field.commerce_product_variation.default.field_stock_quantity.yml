@@ -1,0 +1,23 @@
+uuid: 398b5bd8-25d5-4110-8bf5-cf5b031bc66d
+langcode: pl
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.default
+    - field.storage.commerce_product_variation.field_stock_quantity
+id: commerce_product_variation.default.field_stock_quantity
+field_name: field_stock_quantity
+entity_type: commerce_product_variation
+bundle: default
+label: 'Stan magazynowy'
+description: 'Odczyt stanu Commerce Stock. Nie edytuj tego pola bezpośrednio; jest projekcją do list i indeksów.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

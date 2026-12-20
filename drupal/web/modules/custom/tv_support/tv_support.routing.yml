@@ -1,0 +1,48 @@
+tv_support.page:
+  path: '/informacje/{page}'
+  defaults:
+    _controller: '\Drupal\tv_support\Controller\InformationController::page'
+    _title_callback: '\Drupal\tv_support\Controller\InformationController::title'
+  requirements:
+    _access: 'TRUE'
+    page: 'regulamin|polityka-prywatnosci|cookies|dostawa-i-platnosci|zwroty-i-reklamacje|pomoc'
+tv_support.contact:
+  path: '/kontakt'
+  defaults:
+    _form: '\Drupal\tv_support\Form\ContactForm'
+    _title: 'Kontakt z obsługą klienta'
+  requirements: {_access: 'TRUE'}
+tv_support.withdrawal:
+  path: '/odstapienie-od-umowy'
+  defaults:
+    _form: '\Drupal\tv_support\Form\WithdrawalForm'
+    _title: 'Odstąpienie od umowy'
+  requirements: {_access: 'TRUE'}
+tv_support.settings:
+  path: '/admin/commerce/config/tavariva/customer-service'
+  defaults:
+    _form: '\Drupal\tv_support\Form\SettingsForm'
+    _title: 'Tavariva — sprzedawca i dokumenty'
+  requirements: {_permission: 'administer tavariva customer service'}
+  options: {_admin_route: true}
+tv_support.withdrawal_template:
+  path: '/odstapienie-od-umowy/wzor'
+  defaults:
+    _controller: '\Drupal\tv_support\Controller\InformationController::withdrawalTemplate'
+  requirements: {_access: 'TRUE'}
+tv_support.submissions:
+  path: '/admin/commerce/customer-service'
+  defaults:
+    _controller: '\Drupal\tv_support\Controller\SubmissionController::listing'
+    _title: 'Wiadomości i odstąpienia'
+  requirements: {_permission: 'administer tavariva customer service'}
+  options: {_admin_route: true}
+tv_support.submission:
+  path: '/admin/commerce/customer-service/{submission}'
+  defaults:
+    _form: '\Drupal\tv_support\Form\SubmissionForm'
+    _title: 'Zgłoszenie klienta'
+  requirements:
+    _permission: 'administer tavariva customer service'
+    submission: '\d+'
+  options: {_admin_route: true}

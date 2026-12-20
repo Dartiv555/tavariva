@@ -1,0 +1,7 @@
+<details{{ attributes.addClass('tv-header-menu', 'tv-header-menu--cart').setAttribute('data-tv-header-menu', '') }}>
+  <summary class="tv-header-menu__toggle" aria-label="{{ 'Koszyk — liczba produktów: @count. Rozwiń podgląd.'|t({'@count': count}) }}"><span class="tv-header-menu__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 3h3l2.5 12h11L21 6H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="tv-header-cart-count">{{ count }}</span></span><span>{{ 'Koszyk'|t }}</span><span class="tv-header-menu__chevron" aria-hidden="true">⌄</span></summary>
+  <div class="tv-header-panel tv-header-panel--cart"><h2>{{ 'Twój koszyk'|t }}</h2>
+    {% if count %}<div class="tv-mini-cart-items">{{ content }}</div><a class="tv-header-panel__button" href="{{ url }}">{{ 'Przejdź do koszyka'|t }} →</a><p class="tv-mini-cart-note">{{ 'W koszyku sprawdzisz pełne podsumowanie i przejdziesz do zamówienia.'|t }}</p>
+    {% else %}<p>{{ 'Twój koszyk jest jeszcze pusty.'|t }}</p><a class="tv-header-panel__button" href="{{ path('view.tavariva_catalog.page_1') }}">{{ 'Odkryj produkty'|t }} →</a><a href="{{ url }}">{{ 'Otwórz koszyk'|t }}</a>{% endif %}
+  </div>
+</details>

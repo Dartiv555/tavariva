@@ -1,0 +1,12 @@
+<?php
+function tv_profitability_schema(): array {
+  return ['tv_profit_scenario'=>['fields'=>['variation_id'=>['type'=>'int','not null'=>TRUE],'channel'=>['type'=>'varchar_ascii','length'=>32,'not null'=>TRUE],'currency'=>['type'=>'varchar_ascii','length'=>3,'not null'=>TRUE],'basis'=>['type'=>'varchar_ascii','length'=>8,'not null'=>TRUE],'data'=>['type'=>'text','size'=>'big','not null'=>TRUE],'changed'=>['type'=>'int','size'=>'big','not null'=>TRUE],'uid'=>['type'=>'int','not null'=>TRUE]],'primary key'=>['variation_id','channel']]] + tv_profitability_bulk_schema();
+}
+function tv_profitability_bulk_schema(): array {
+  $int=['type'=>'int','not null'=>TRUE,'default'=>0];$money=['type'=>'numeric','precision'=>20,'scale'=>6,'not null'=>FALSE];$text=['type'=>'text','size'=>'big','not null'=>TRUE];
+  return [
+    'tv_profit_run'=>['fields'=>['id'=>['type'=>'serial','not null'=>TRUE],'uid'=>$int,'created'=>$int,'changed'=>$int,'status'=>['type'=>'varchar_ascii','length'=>16,'not null'=>TRUE],'parameters'=>$text,'last_id'=>$int,'max_id'=>$int,'total'=>$int,'processed'=>$int],'primary key'=>['id']],
+    'tv_profit_row'=>['fields'=>['run_id'=>$int,'variation_id'=>$int,'product_id'=>$int,'sku'=>['type'=>'varchar','length'=>255,'not null'=>TRUE],'title'=>['type'=>'varchar','length'=>255,'not null'=>TRUE],'category'=>['type'=>'varchar','length'=>128,'not null'=>TRUE,'default'=>''],'currency'=>['type'=>'varchar_ascii','length'=>3,'not null'=>TRUE],'purchase_price'=>$money,'sale_price'=>$money,'profit'=>$money,'margin'=>$money,'commission'=>$money,'commission_rate'=>$money,'break_even'=>$money,'stock'=>$int,'rating'=>['type'=>'varchar_ascii','length'=>24,'not null'=>TRUE],'message'=>['type'=>'varchar','length'=>255,'not null'=>TRUE,'default'=>''],'details'=>$text], 'primary key'=>['run_id','variation_id'],'indexes'=>['ranking'=>['run_id','rating'],'profit'=>['run_id','profit'],'margin'=>['run_id','margin']]],
+  ];
+}
+function tv_profitability_update_10001(): void {foreach(tv_profitability_bulk_schema()as$name=>$definition)if(!\Drupal::database()->schema()->tableExists($name))\Drupal::database()->schema()->createTable($name,$definition);}

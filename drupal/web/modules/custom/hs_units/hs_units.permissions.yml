@@ -1,0 +1,3 @@
+administer hs units:
+  title: 'Zarządzaj jednostkami i importuj ustawienia sprzedaży'
+  restrict access: true

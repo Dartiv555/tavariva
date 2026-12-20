@@ -1,0 +1,26 @@
+name: Tavariva
+type: theme
+description: 'Motyw sklepu Tavariva.'
+base theme: false
+core_version_requirement: ^11.5 || ^12
+version: 1.8.0
+dependencies:
+  - tv_catalog:tv_catalog
+libraries:
+  - tavariva_them/storefront
+regions:
+  header_search: 'Header search'
+  header_actions: 'Header actions'
+  primary_menu: 'Primary navigation'
+  breadcrumb: 'Breadcrumb'
+  highlighted: 'Messages'
+  help: 'Help'
+  hero: 'Homepage campaigns'
+  shortcuts: 'Homepage category shortcuts'
+  sidebar_first: 'Catalog sidebar'
+  content: 'Content'
+  showcase: 'Homepage offers'
+  footer: 'Footer'
+
+
+

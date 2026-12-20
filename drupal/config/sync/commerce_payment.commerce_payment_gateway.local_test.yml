@@ -1,0 +1,19 @@
+uuid: 1e3e39df-eea4-4488-88f0-25a2de6317da
+langcode: pl
+status: true
+dependencies:
+  module:
+    - commerce_payment_example
+id: local_test
+label: 'Płatność testowa — bez obciążenia'
+weight: null
+plugin: example_onsite
+configuration:
+  display_label: 'Płatność testowa'
+  mode: test
+  payment_method_types:
+    - credit_card
+  collect_billing_information: true
+  api_key: local-test-only
+conditions: {  }
+conditionOperator: AND

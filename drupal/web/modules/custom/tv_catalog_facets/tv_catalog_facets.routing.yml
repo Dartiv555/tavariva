@@ -1,0 +1,9 @@
+tv_catalog_facets.settings:
+  path: '/admin/commerce/config/tavariva-facets'
+  defaults:
+    _form: '\Drupal\tv_catalog_facets\Form\FacetSettingsForm'
+    _title: 'Filtry techniczne wariantów'
+  requirements:
+    _permission: 'administer search_api'
+  options:
+    _admin_route: true

@@ -1,0 +1,4 @@
+<details class="tv-header-menu tv-header-menu--account" data-tv-header-menu>
+  <summary class="tv-header-menu__toggle" aria-label="{{ 'Moje konto — rozwiń menu'|t }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></svg><span>{{ 'Moje konto'|t }}</span><span class="tv-header-menu__chevron" aria-hidden="true">⌄</span></summary>
+  <div class="tv-header-panel"><h2>{{ signed_in ? 'Twoje konto'|t : 'Witaj w Tavariva'|t }}</h2>{% if not signed_in %}<p>{{ 'Zaloguj się, aby mieć zakupy i adresy pod ręką.'|t }}</p>{% endif %}<nav aria-label="{{ 'Opcje mojego konta'|t }}">{% for item in links %}{{ item }}{% endfor %}</nav></div>
+</details>

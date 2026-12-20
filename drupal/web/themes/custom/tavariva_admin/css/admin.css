@@ -1,0 +1,172 @@
+/**
+ * Tavariva administration layout and brand colors.
+ */
+
+.ta-shell {
+  --ta-navy: #141d2b;
+  --ta-blue: #0066cc;
+  --ta-canvas: #f4f6f9;
+  --ta-line: #dce3ed;
+  --ta-rail: 16.5rem;
+  display: grid;
+  min-block-size: 100vh;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "workspace";
+  grid-template-rows: 1fr;
+  background: var(--ta-canvas);
+}
+
+.ta-topbar {
+  grid-area: topbar;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  min-block-size: 4rem;
+  padding: .5rem clamp(1rem, 3vw, 2rem);
+  border-block-end: 1px solid #293649;
+  background: var(--ta-navy);
+  color: #fff;
+}
+
+.ta-brand {
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.ta-brand span {
+  color: #a9cdff;
+  font-weight: 600;
+}
+
+.ta-brand:hover,
+.ta-brand:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.ta-store-link,
+.ta-menu-toggle {
+  padding: .45rem .75rem;
+  border: 1px solid #52647a;
+  border-radius: .45rem;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: .875rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.ta-store-link {
+  margin-inline-start: auto;
+}
+
+.ta-store-link:hover,
+.ta-store-link:focus-visible,
+.ta-menu-toggle:hover,
+.ta-menu-toggle:focus-visible {
+  background: #243248;
+  color: #fff;
+}
+
+.ta-sidebar {
+  grid-area: sidebar;
+  min-inline-size: 0;
+  padding: 1.125rem .875rem;
+  background: var(--ta-navy);
+  color: #e2e8f0;
+  overflow-wrap: anywhere;
+}
+
+.ta-sidebar .menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ta-sidebar .menu .menu {
+  margin-inline-start: .65rem;
+  padding-inline-start: .55rem;
+  border-inline-start: 1px solid #46546a;
+}
+
+/* The first level is Drupal's Administration link. Keep its sections visible. */
+.ta-sidebar .menu > .menu-item > .menu:not(.menu .menu .menu) {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+.ta-sidebar .menu .menu .menu-item:not(.menu-item--active-trail) > .menu {
+  display: none;
+}
+
+.ta-sidebar .menu-item {
+  margin: .2rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ta-sidebar a {
+  display: block;
+  padding: .55rem .65rem;
+  border-radius: .45rem;
+  color: #e2e8f0;
+  font-size: .9rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.ta-sidebar a:hover,
+.ta-sidebar a:focus-visible,
+.ta-sidebar .menu-item--active-trail > a {
+  background: #243248;
+  color: #fff;
+}
+
+.ta-sidebar a.is-active {
+  background: var(--ta-blue);
+  color: #fff;
+  font-weight: 700;
+}
+
+.ta-topbar :focus-visible,
+.ta-sidebar :focus-visible {
+  outline: 2px solid #a9cdff;
+  outline-offset: 2px;
+}
+
+.ta-workspace {
+  grid-area: workspace;
+  min-inline-size: 0;
+  padding: 1.25rem clamp(1rem, 3vw, 2rem) 2rem;
+}
+
+.ta-page-header {
+  margin-block-end: 1rem;
+}
+
+@media (max-width: 63.999rem) {
+  .ta-sidebar-enhanced:not(.ta-sidebar-open) .ta-sidebar {
+    display: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  .ta-shell:has(.ta-sidebar) {
+    grid-template-columns: var(--ta-rail) minmax(0, 1fr);
+    grid-template-areas: "topbar topbar" "sidebar workspace";
+    grid-template-rows: auto 1fr;
+  }
+
+  .ta-menu-toggle {
+    display: none;
+  }
+
+  .ta-workspace {
+    padding-block-start: 1.75rem;
+  }
+}

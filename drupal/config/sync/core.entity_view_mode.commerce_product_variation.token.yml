@@ -1,0 +1,11 @@
+uuid: f6b1364e-1e92-4abd-a282-40dcf165709d
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product_variation.token
+label: Token
+description: null
+targetEntityType: commerce_product_variation
+cache: true

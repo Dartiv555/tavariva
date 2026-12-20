@@ -1,0 +1,27 @@
+uuid: 01132525-e841-4971-bb16-2947ec315c7f
+langcode: pl
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_image_side
+field_name: field_image_side
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: left
+      label: 'Po lewej'
+    -
+      value: right
+      label: 'Po prawej'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,14 @@
+uuid: 03a094bb-4b90-46ac-9695-7494896e74cc
+langcode: pl
+status: true
+dependencies:
+  enforced:
+    module:
+      - webform
+_core:
+  default_config_hash: 8rVcRXLnTAEoWs7zl8du-7RIUnayqUcGYnvb3JT21-o
+id: time_zones
+label: 'Strefy czasowe'
+category: 'Data i czas'
+likert: false
+options: ''

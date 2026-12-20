@@ -1,0 +1,122 @@
+{% import _self as ui %}
+{% macro icon(name) %}
+  {% set icons = {
+    Shirt: 'M8 3l4 2 4-2 6 4-3 5-3-2v11H8V10l-3 2-3-5z',
+    ShoppingBag: 'M4 7h16l1 14H3zM8 7V5a4 4 0 0 1 8 0v2',
+    Book: 'M12 5C8 2 4 2 2 3v17c3-1 6-1 10 2 4-3 7-3 10-2V3c-3-1-7-1-10 2zm0 0v17',
+    Headphones: 'M3 14v-3a9 9 0 0 1 18 0v3M3 13h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm18 0h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z',
+    LampDesk: 'M3 22h12M9 22v-5l4-7M8 5l4-3 6 8-4 3zM16 12l2 3',
+    Coffee: 'M3 8h14v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM17 9h2a2 2 0 0 1 0 4h-2M6 3v2m4-2v2m4-2v2',
+    Wrench: 'M14 6l4-4a6 6 0 0 1-7 8l-7 10a2 2 0 0 1-3-3l9-8a6 6 0 0 1 4-7z',
+    Briefcase: 'M3 7h18v13H3zM8 7V4h8v3M3 12h18m-9 0v2',
+    Bike: 'M8 17a4 4 0 1 1-8 0 4 4 0 0 1 8 0m16 0a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 17l5-8 5 8H4m10 0 3-10h3M7 9h5',
+    Car: 'M3 13l2-6h14l2 6v6H3zm0 0h18M5 19v2m14-2v2M6 16h2m8 0h2',
+    Blocks: 'M3 12h8v9H3zm10 0h8v9h-8zM8 3h8v9H8z',
+    Sparkles: 'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5zM20 2v4m-2-2h4',
+    PawPrint: 'M7 16c2-2 2-4 5-4s3 2 5 4c3 3 0 6-3 4a4 4 0 0 0-4 0c-3 2-6-1-3-4zM5 12a2 3 0 1 1 0-6 2 3 0 0 1 0 6zm5-2a2 3 0 1 1 0-6 2 3 0 0 1 0 6zm5 0a2 3 0 1 1 0-6 2 3 0 0 1 0 6zm5 3a2 3 0 1 1 0-6 2 3 0 0 1 0 6z',
+    Tag: 'M3 3h8l10 10-8 8L3 11zM7 7h.01',
+    Arrow: 'M5 12h14m-7-7 7 7-7 7',
+    Back: 'M19 12H5m7-7-7 7 7 7',
+    Chevron: 'm9 18 6-6-6-6',
+    Menu: 'M4 6h16M4 12h16M4 18h16',
+    Close: 'm6 6 12 12M18 6 6 18'
+  } %}
+  <svg class="tv-menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ icons[name]|default(icons.Blocks) }}"/></svg>
+{% endmacro %}
+{% macro shortcuts(items) %}
+  {% import _self as ui %}
+  {% for item in items %}
+    <span class="tv-menu__shortcut tv-menu__shortcut--{{ item.appearance }}">
+      {% if item.appearance == 'promo' %}{{ ui.icon('Tag') }}{% endif %}
+      {{ link(item.title, item.url) }}
+    </span>
+  {% endfor %}
+{% endmacro %}
+<nav class="tv-menu" aria-label="{{ 'Nawigacja główna sklepu'|t }}" data-tv-menu>
+  <div class="tv-menu__bar">
+    <details class="tv-menu__catalog" data-tv-catalog>
+      <summary class="tv-menu__trigger">{{ ui.icon('Menu') }}<span>{{ 'Wszystkie kategorie'|t }}</span>{{ ui.icon('Chevron') }}</summary>
+      <div class="tv-menu__panel">
+        <div class="tv-menu__sidebar" hidden>
+          {% if shortcuts %}<div class="tv-menu__mobile-shortcuts">{{ ui.shortcuts(shortcuts) }}</div>{% endif %}
+          <p class="tv-menu__sidebar-label">{{ 'Działy główne'|t }}</p>
+          <ul class="tv-menu__departments">
+            {% for department in items %}
+              <li><button type="button">{{ ui.icon(department.design.iconName|default('Blocks')) }}<span>{{ department.title }}</span>{{ ui.icon('Chevron') }}</button></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="tv-menu__sections">
+          {% for department in items %}
+            {% set design = department.design %}
+            <details class="tv-menu__section" data-tv-section data-tv-key="{{ design.iconName|default('') }}"{% if department.in_active_trail %} data-tv-active{% endif %}>
+              <summary>{{ department.title }}</summary>
+              <div class="tv-menu__department{{ department.has_feature ? ' tv-menu__department--featured' }}">
+                <div class="tv-menu__content">
+                  <div class="tv-menu__heading">
+                    <div>
+                      <h2 tabindex="-1">{{ department.title }}</h2>
+                      {% set description = department.original_link.description|default(design.shortDesc|default('')) %}
+                      {% if description %}<p>{{ description }}</p>{% endif %}
+                    </div>
+                    {% if department.has_page %}
+                      {{ link('Zobacz wszystko w dziale'|t, department.url) }}{{ ui.icon('Arrow') }}
+                    {% endif %}
+                  </div>
+                  <div class="tv-menu__groups">
+                    {% for group in department.below %}
+                      <section class="tv-menu__group">
+                        <h3>{{ link(group.title, group.url) }}</h3>
+                        {% if group.below %}
+                          <ul>
+                            {% for item in group.below %}
+                              <li{{ item.attributes }}>{{ link(item.title, item.url) }}</li>
+                            {% endfor %}
+                          </ul>
+                        {% endif %}
+                      </section>
+                    {% endfor %}
+                  </div>
+                </div>
+                {% if department.has_promotion %}
+                  <aside class="tv-menu__feature tv-menu__feature--product">{{ department.promotion }}</aside>
+                {% elseif design.title %}
+                  <aside class="tv-menu__feature">
+                    <div class="tv-menu__card" style="--tv-menu-card: {{ design.accentBg }}">
+                      <div>
+                        <p class="tv-menu__kicker">{{ design.kicker }}</p>
+                        <h3>{{ design.title }}</h3>
+                        <p>{{ design.subtitle }}</p>
+                      </div>
+                      {% if design.imageUrl is defined %}
+                        <img src="{{ design.imageUrl }}" alt="" loading="lazy" decoding="async" width="400" height="300">
+                      {% endif %}
+                      {% if department.has_page %}
+                        <div class="tv-menu__card-cta">{{ link(design.ctaLabel, department.url) }}{{ ui.icon('Arrow') }}</div>
+                      {% endif %}
+                    </div>
+                  </aside>
+                {% endif %}
+              </div>
+            </details>
+          {% endfor %}
+        </div>
+      </div>
+    </details>
+    <div class="tv-menu__quick">
+      {{ ui.shortcuts(shortcuts) }}
+      {% if shortcuts and department_shortcuts %}<span class="tv-menu__separator" aria-hidden="true"></span>{% endif %}
+      {% for department in department_shortcuts %}
+        {{ link(department.title, department.url) }}
+      {% endfor %}
+    </div>
+  </div>
+  <dialog class="tv-menu__drawer" aria-label="{{ 'Menu kategorii Tavariva'|t }}">
+    <div class="tv-menu__drawer-header">
+      <strong>{{ 'Kategorie i skróty'|t }}</strong>
+      <button type="button" class="tv-menu__back" hidden>{{ ui.icon('Back') }}{{ 'Wstecz do działów'|t }}</button>
+      <button type="button" class="tv-menu__close" aria-label="{{ 'Zamknij menu'|t }}">{{ ui.icon('Close') }}</button>
+    </div>
+    <div class="tv-menu__drawer-body"></div>
+  </dialog>
+</nav>

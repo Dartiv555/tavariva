@@ -1,0 +1,9 @@
+uuid: 7d1133a8-a618-4c4a-bf9f-0d5d440fe5a3
+langcode: pl
+status: true
+dependencies: {  }
+currencyCode: PLN
+name: 'Polish Zloty'
+numericCode: '985'
+symbol: zł
+fractionDigits: 2

@@ -1,0 +1,23 @@
+<?php
+
+/** Implements hook_schema(). */
+function tv_support_schema(): array {
+  return ['tv_support_submission' => [
+    'description' => 'Private customer messages and withdrawal declarations.',
+    'fields' => [
+      'id' => ['type' => 'serial', 'not null' => TRUE],
+      'reference' => ['type' => 'varchar', 'length' => 36, 'not null' => TRUE],
+      'kind' => ['type' => 'varchar', 'length' => 16, 'not null' => TRUE],
+      'name' => ['type' => 'varchar', 'length' => 160, 'not null' => TRUE],
+      'email' => ['type' => 'varchar', 'length' => 254, 'not null' => TRUE],
+      'subject' => ['type' => 'varchar', 'length' => 200, 'not null' => TRUE],
+      'message' => ['type' => 'text', 'size' => 'big', 'not null' => TRUE],
+      'created' => ['type' => 'int', 'not null' => TRUE],
+      'status' => ['type' => 'varchar', 'length' => 16, 'not null' => TRUE, 'default' => 'new'],
+      'confirmed' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+    ],
+    'primary key' => ['id'],
+    'unique keys' => ['reference' => ['reference']],
+    'indexes' => ['created' => ['created']],
+  ]];
+}

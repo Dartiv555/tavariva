@@ -1,0 +1,29 @@
+<?php
+function tv_supplier_import_schema(): array {
+  $int = ['type' => 'int', 'not null' => TRUE, 'default' => 0];
+  $big = ['type' => 'int', 'size' => 'big', 'not null' => TRUE, 'default' => 0];
+  $text = ['type' => 'text', 'size' => 'big', 'not null' => TRUE];
+  return [
+    'tv_supplier_job' => ['fields' => [
+      'id' => ['type' => 'serial', 'not null' => TRUE], 'source_id' => ['type' => 'varchar_ascii', 'length' => 48, 'not null' => TRUE], 'settings' => $text,
+      'mode' => ['type' => 'varchar_ascii', 'length' => 16, 'not null' => TRUE], 'status' => ['type' => 'varchar_ascii', 'length' => 16, 'not null' => TRUE], 'phase' => ['type' => 'varchar_ascii', 'length' => 16, 'not null' => TRUE],
+      'page' => $int, 'offset' => $big, 'page_rows' => $int, 'processed' => $big, 'created_count' => $big, 'updated_count' => $big, 'unchanged_count' => $big, 'error_count' => $big, 'media_errors' => $int,
+      'created' => $big, 'changed' => $big, 'attempts' => $int, 'retry_after' => $big,
+      'message' => ['type' => 'varchar', 'length' => 500, 'not null' => TRUE, 'default' => ''],
+    ], 'primary key' => ['id'], 'indexes' => ['source_status' => ['source_id', 'status'], 'status_changed' => ['status', 'changed']]],
+    'tv_supplier_item' => ['fields' => [
+      'source_id' => ['type' => 'varchar_ascii', 'length' => 48, 'not null' => TRUE], 'external_key' => ['type' => 'varchar_ascii', 'length' => 64, 'not null' => TRUE], 'external_id' => ['type' => 'varchar', 'length' => 128, 'not null' => TRUE],
+      'product_key' => ['type' => 'varchar_ascii', 'length' => 64, 'not null' => TRUE], 'variation_id' => $int, 'product_id' => $int, 'checksum' => ['type' => 'varchar_ascii', 'length' => 64, 'not null' => TRUE],
+      'remote_stock' => ['type' => 'int', 'not null' => FALSE], 'purchase_price' => ['type' => 'varchar', 'length' => 64, 'not null' => TRUE, 'default' => ''], 'image_hash' => ['type' => 'varchar_ascii', 'length' => 64, 'not null' => TRUE, 'default' => ''], 'last_seen' => $big,
+      'purchase_currency' => ['type'=>'varchar_ascii','length'=>3,'not null'=>TRUE,'default'=>''],
+      'purchase_basis' => ['type'=>'varchar_ascii','length'=>8,'not null'=>TRUE,'default'=>''],
+    ], 'primary key' => ['source_id', 'external_key'], 'indexes' => ['product' => ['source_id', 'product_key'], 'variation' => ['variation_id']]],
+    'tv_supplier_error' => ['fields' => ['id' => ['type' => 'serial', 'not null' => TRUE], 'job_id' => $int, 'row_no' => $big, 'message' => ['type' => 'varchar', 'length' => 500, 'not null' => TRUE]], 'primary key' => ['id'], 'indexes' => ['job' => ['job_id']]],
+  ];
+}
+function tv_supplier_import_install(): void {
+  if (!\Drupal::service('config.installer')->isSyncing()) \Drupal\tv_supplier_import\ImportSetup::install();
+}
+function tv_supplier_import_update_10001(): void {
+  $fields=tv_supplier_import_schema()['tv_supplier_item']['fields'];$schema=\Drupal::database()->schema();foreach(['purchase_currency','purchase_basis']as$name)if(!$schema->fieldExists('tv_supplier_item',$name))$schema->addField('tv_supplier_item',$name,$fields[$name]);
+}

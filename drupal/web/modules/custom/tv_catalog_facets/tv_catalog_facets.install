@@ -1,0 +1,4 @@
+<?php
+function tv_catalog_facets_install(): void {
+  if (!\Drupal::service('config.installer')->isSyncing()) \Drupal\tv_catalog_facets\FacetSetup::install();
+}

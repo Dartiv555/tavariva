@@ -1,0 +1,184 @@
+uuid: 518b506a-2188-4e47-9b0c-16e5de580082
+langcode: pl
+status: true
+dependencies:
+  config:
+    - field.storage.commerce_product.field_brand
+    - field.storage.commerce_product.field_categories
+    - field.storage.commerce_product.field_model
+    - field.storage.commerce_product.field_short_description
+    - field.storage.commerce_product_variation.field_ean
+    - field.storage.commerce_product_variation.field_mpn
+    - search_api.server.tv_database
+  module:
+    - commerce_product
+    - taxonomy
+id: tv_products
+name: 'Produkty Tavariva'
+description: null
+read_only: false
+field_settings:
+  brand:
+    label: Marka
+    datasource_id: 'entity:commerce_product'
+    property_path: 'field_brand:entity:name'
+    type: text
+    dependencies:
+      config:
+        - field.storage.commerce_product.field_brand
+      module:
+        - taxonomy
+  category:
+    label: Kategorie
+    datasource_id: 'entity:commerce_product'
+    property_path: field_categories
+    type: integer
+    dependencies:
+      config:
+        - field.storage.commerce_product.field_categories
+  category_name:
+    label: Kategoria
+    datasource_id: 'entity:commerce_product'
+    property_path: 'field_categories:entity:name'
+    type: text
+    dependencies:
+      config:
+        - field.storage.commerce_product.field_categories
+      module:
+        - taxonomy
+  ean:
+    label: EAN
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:field_ean'
+    type: text
+    boost: 8.0
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.field_ean
+      module:
+        - commerce_product
+  model:
+    label: Model
+    datasource_id: 'entity:commerce_product'
+    property_path: field_model
+    type: text
+    dependencies:
+      config:
+        - field.storage.commerce_product.field_model
+  mpn:
+    label: 'Kod producenta'
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:field_mpn'
+    type: text
+    dependencies:
+      config:
+        - field.storage.commerce_product_variation.field_mpn
+      module:
+        - commerce_product
+  sku:
+    label: SKU
+    datasource_id: 'entity:commerce_product'
+    property_path: 'variations:entity:sku'
+    type: text
+    boost: 8.0
+    dependencies:
+      module:
+        - commerce_product
+  status:
+    label: Opublikowany
+    datasource_id: 'entity:commerce_product'
+    property_path: status
+    type: boolean
+    dependencies:
+      module:
+        - commerce_product
+  summary:
+    label: 'Krótki opis'
+    datasource_id: 'entity:commerce_product'
+    property_path: field_short_description
+    type: text
+    dependencies:
+      config:
+        - field.storage.commerce_product.field_short_description
+  title:
+    label: 'Nazwa produktu'
+    datasource_id: 'entity:commerce_product'
+    property_path: title
+    type: text
+    dependencies:
+      module:
+        - commerce_product
+datasource_settings:
+  'entity:commerce_product':
+    bundles:
+      default: false
+      selected:
+        - default
+    languages:
+      default: true
+      selected: {  }
+processor_settings:
+  add_url: {  }
+  aggregated_field: {  }
+  custom_value: {  }
+  entity_status:
+    weights:
+      preprocess_index: -10
+  entity_type: {  }
+  ignorecase:
+    weights:
+      preprocess_index: -5
+      preprocess_query: -8
+    all_fields: false
+    fields:
+      - brand
+      - category_name
+      - ean
+      - model
+      - mpn
+      - sku
+      - summary
+      - title
+  language_with_fallback: {  }
+  rendered_item: {  }
+  tokenizer:
+    weights:
+      preprocess_index: -2
+      preprocess_query: -5
+    all_fields: false
+    fields:
+      - brand
+      - category_name
+      - ean
+      - model
+      - mpn
+      - sku
+      - summary
+      - title
+    spaces: ''
+    ignored: ._-
+    overlap_cjk: 1
+    minimum_word_size: '2'
+  transliteration:
+    weights:
+      preprocess_index: -4
+      preprocess_query: -7
+    all_fields: false
+    fields:
+      - brand
+      - category_name
+      - ean
+      - model
+      - mpn
+      - sku
+      - summary
+      - title
+tracker_settings:
+  default:
+    indexing_order: fifo
+options:
+  cron_limit: 50
+  delete_on_fail: true
+  index_directly: true
+  track_changes_in_references: true
+server: tv_database

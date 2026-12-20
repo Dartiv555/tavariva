@@ -1,0 +1,20 @@
+uuid: d98538fc-c8e2-49db-850b-4d4117c04356
+langcode: pl
+status: true
+dependencies:
+  theme:
+    - tavariva_them
+_core:
+  default_config_hash: VBqCe2xBKDJaMDF0ftIIDxr-IKroZFjS7oyryX3TwAM
+id: tavariva_them_actions
+theme: tavariva_them
+region: content
+weight: -5
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary actions'
+  label_display: '0'
+  provider: core
+visibility: {  }

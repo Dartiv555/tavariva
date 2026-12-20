@@ -1,0 +1,151 @@
+block.settings.hs_slider:
+  type: block_settings
+  label: 'Hydro Strefa slider'
+  mapping:
+    gradient:
+      type: mapping
+      label: 'Gradient tła'
+      mapping:
+        enabled:
+          type: boolean
+          label: 'Włączony'
+        start_color:
+          type: string
+          label: 'Kolor początku'
+        end_color:
+          type: string
+          label: 'Kolor końca'
+        start_opacity:
+          type: integer
+          label: 'Krycie początku'
+        end_opacity:
+          type: integer
+          label: 'Krycie końca'
+        mobile_end_opacity:
+          type: integer
+          label: 'Krycie końca na telefonie'
+        angle:
+          type: integer
+          label: 'Kierunek'
+    effect:
+      type: string
+      label: 'Efekt przejścia'
+    duration:
+      type: integer
+      label: 'Czas przejścia'
+    autoplay:
+      type: boolean
+      label: 'Automatyczne przewijanie'
+    interval:
+      type: integer
+      label: 'Czas slajdu'
+    heading_tag:
+      type: string
+      label: 'Poziom nagłówka'
+    slides:
+      type: sequence
+      label: 'Slajdy'
+      sequence:
+        type: mapping
+        mapping:
+          product_uuid:
+            type: string
+            label: 'UUID produktu'
+          product_link:
+            type: boolean
+            label: 'Przycisk do produktu'
+          styles:
+            type: sequence
+            label: 'Style elementów slajdu'
+            sequence:
+              type: mapping
+              label: 'Wygląd elementu'
+              mapping:
+                font:
+                  type: string
+                  label: 'Czcionka'
+                size:
+                  type: integer
+                  label: 'Rozmiar w pikselach'
+                color:
+                  type: string
+                  label: 'Kolor tekstu'
+                background:
+                  type: string
+                  label: 'Kolor tła'
+                border:
+                  type: string
+                  label: 'Kolor obramowania'
+                hover:
+                  type: string
+                  label: 'Tło po najechaniu'
+          gradient:
+            type: mapping
+            label: 'Gradient slajdu'
+            mapping:
+              override:
+                type: boolean
+                label: 'Własny gradient'
+              enabled:
+                type: boolean
+                label: 'Włączony'
+              start_color:
+                type: string
+                label: 'Kolor początku'
+              end_color:
+                type: string
+                label: 'Kolor końca'
+              start_opacity:
+                type: integer
+                label: 'Krycie początku'
+              end_opacity:
+                type: integer
+                label: 'Krycie końca'
+              mobile_end_opacity:
+                type: integer
+                label: 'Krycie końca na telefonie'
+              angle:
+                type: integer
+                label: 'Kierunek'
+          enabled:
+            type: boolean
+            label: 'Aktywny'
+          image:
+            type: integer
+            label: 'Plik tła'
+          mobile_image:
+            type: integer
+            label: 'Plik tła na telefon'
+          image_media:
+            type: integer
+            label: 'Media tła'
+          mobile_image_media:
+            type: integer
+            label: 'Media tła na telefon'
+          badge:
+            type: label
+            label: 'Etykieta'
+          title:
+            type: label
+            label: 'Tytuł'
+          highlight:
+            type: label
+            label: 'Wyróżniony tytuł'
+          description:
+            type: text
+            label: 'Opis'
+          primary_label:
+            type: label
+            label: 'Pierwszy przycisk'
+          primary_url:
+            type: string
+            label: 'Pierwszy adres'
+          secondary_label:
+            type: label
+            label: 'Drugi przycisk'
+          secondary_url:
+            type: string
+            label: 'Drugi adres'
+          position:
+            type: string
+            label: 'Pozycja tła'

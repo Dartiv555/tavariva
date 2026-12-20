@@ -1,0 +1,22 @@
+uuid: 1363b7e9-0aa2-40a1-a861-fa0843e68ab2
+langcode: pl
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - tavariva_admin
+_core:
+  default_config_hash: N-RDCzVeSs_MWfULzio-avXJiBzjCJbzy1SDuCFom4w
+id: tavariva_admin_help
+theme: tavariva_admin
+region: help
+weight: 0
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Pomoc
+  label_display: '0'
+  provider: help
+visibility: {  }

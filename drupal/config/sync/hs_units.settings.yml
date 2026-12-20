@@ -1,0 +1,15 @@
+_core:
+  default_config_hash: q7UBcB7tO1QbWyC8WfSUnt7MVLAsIcdHNr55t2cuF7M
+units:
+  pcs: szt.
+  kg: kg
+  g: g
+  l: l
+  ml: ml
+  m: m
+  m2: m²
+  m3: m³
+  pack: opak.
+  bag: worek
+  set: kpl.
+  pallet: pal.

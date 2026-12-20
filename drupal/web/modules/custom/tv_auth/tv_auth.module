@@ -1,0 +1,363 @@
+<?php
+
+/**
+ * @file
+ * Integrates Drupal account forms with the Tavariva storefront.
+ */
+
+use Drupal\Component\Utility\UrlHelper;
+use Drupal\Core\Ajax\AjaxResponse;
+use Drupal\Core\Ajax\RedirectCommand;
+use Drupal\Core\Ajax\ReplaceCommand;
+use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Core\Form\FormBuilderInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Url;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+
+/** Account dashboard theme. */
+function tv_auth_theme(): array {
+  return ['tv_account_dashboard' => ['variables' => ['summary' => NULL]], 'tv_header_account' => ['variables' => ['links' => [], 'signed_in' => FALSE]]];
+}
+
+/** Present the customer's own account with a consistent navigation. */
+function tv_auth_preprocess_page(array &$variables): void {
+  \Drupal\tv_auth\AccountExperience::preprocess($variables);
+}
+
+/** Improve wording while preserving core account validation and submission. */
+function tv_auth_form_user_form_alter(array &$form, FormStateInterface $form_state): void {
+  if (!\Drupal\tv_auth\AccountExperience::account()) { return; }
+  $form['#attributes']['class'][] = 'tv-account-form';
+  $form['account']['tv_contact_heading'] = ['#markup' => '<h2>' . t('Dane logowania') . '</h2>', '#weight' => -20];
+  $form['account']['mail']['#title'] = t('Adres e-mail');
+  $form['account']['mail']['#weight'] = 0;
+  $form['account']['mail']['#attributes']['autocomplete'] = 'email';
+  $form['account']['name']['#weight'] = 1;
+  $form['account']['name']['#description'] = t('Nazwa używana do logowania. Nie musisz jej zmieniać, aby zaktualizować adres e-mail.');
+  $form['account']['name']['#attributes']['autocomplete'] = 'username';
+  $form['account']['tv_security_heading'] = ['#markup' => '<h2>' . t('Hasło i bezpieczeństwo') . '</h2><p>' . t('Jeśli nie chcesz zmieniać hasła, pozostaw pola nowego hasła puste.') . '</p>', '#weight' => 8];
+  if (isset($form['account']['current_pass'])) {
+    $form['account']['current_pass']['#weight'] = 9;
+    $form['account']['current_pass']['#description'] = t('Potwierdź obecne hasło, jeśli zmieniasz e-mail lub ustawiasz nowe hasło.');
+    $form['account']['current_pass']['#attributes']['autocomplete'] = 'current-password';
+  }
+  $form['account']['pass']['#weight'] = 10;
+  $form['account']['pass']['#title'] = t('Nowe hasło');
+  $form['account']['pass']['#description'] = t('Wpisz nowe hasło dwa razy.');
+  $form['account']['pass']['#attributes']['autocomplete'] = 'new-password';
+  $form['account']['tv_password_reset'] = ['#type' => 'link', '#title' => t('Nie pamiętasz hasła? Wyślij link do jego zmiany'), '#url' => Url::fromRoute('user.pass'), '#weight' => 11];
+  foreach (['language' => t('Język komunikacji'), 'timezone' => t('Strefa czasowa')] as $key => $label) {
+    if (isset($form[$key])) { $form[$key]['#type'] = 'details'; $form[$key]['#title'] = $label; $form[$key]['#open'] = FALSE; }
+  }
+  $form['actions']['submit']['#value'] = t('Zapisz zmiany');
+}
+
+/** Keep address and payment forms native, with consistent action labels. */
+function tv_auth_form_alter(array &$form, FormStateInterface $form_state, string $form_id): void {
+  if (!\Drupal\tv_auth\AccountExperience::account()) { return; }
+  $form['#attributes']['class'][] = 'tv-account-form';
+  $route = \Drupal::routeMatch()->getRouteName();
+  if (in_array($route, ['commerce_order.address_book.add_form', 'commerce_order.address_book.edit_form'], TRUE) && isset($form['actions']['submit'])) {
+    $form['actions']['submit']['#value'] = t('Zapisz adres');
+  }
+  if ($route === 'entity.commerce_payment_method.add_form') {
+    if (isset($form['actions']['submit_payment_method'])) { $form['actions']['submit_payment_method']['#value'] = t('Zapisz metodę płatności'); }
+    else { $form['tv_no_methods'] = ['#markup' => '<p>' . t('Obecnie nie ma metod, które można zapisać na koncie. Dostępne sposoby zapłaty zobaczysz podczas składania zamówienia.') . '</p>']; }
+  }
+}
+
+/** Friendly order columns, without changing filters, access or pagination. */
+function tv_auth_views_pre_view($view, $display_id, array &$args): void {
+  if ($view->id() !== 'commerce_user_orders' || !\Drupal\tv_auth\AccountExperience::account()) { return; }
+  $fields = $view->display_handler->getOption('fields');
+  foreach (['order_number' => t('Numer zamówienia'), 'placed' => t('Data złożenia'), 'total_price__number' => t('Wartość'), 'state' => t('Status')] as $key => $label) {
+    if (isset($fields[$key])) { $fields[$key]['label'] = (string) $label; }
+  }
+  $view->display_handler->setOption('fields', $fields);
+}
+
+function tv_auth_preprocess_views_view_field(array &$variables): void {
+  if ($variables['view']->id() === 'commerce_user_orders' && $variables['field']->field === 'state' && \Drupal\tv_auth\AccountExperience::account()) {
+    $variables['output'] = \Drupal\tv_auth\AccountExperience::state($variables['row']->_entity);
+  }
+}
+
+function tv_auth_preprocess_views_view_table(array &$variables): void {
+  if ($variables['view']->id() !== 'commerce_user_orders' || !\Drupal\tv_auth\AccountExperience::account()) { return; }
+  if (!$variables['attributes'] instanceof \Drupal\Core\Template\Attribute) { $variables['attributes'] = new \Drupal\Core\Template\Attribute($variables['attributes']); }
+  $variables['attributes']->addClass('tv-account-orders');
+  foreach ($variables['rows'] as &$row) {
+    foreach ($row['columns'] as $key => &$column) {
+      if (!$column['attributes'] instanceof \Drupal\Core\Template\Attribute) { $column['attributes'] = new \Drupal\Core\Template\Attribute($column['attributes']); }
+      $column['attributes']->setAttribute('data-label', strip_tags((string) ($variables['header'][$key]['content'] ?? '')));
+    }
+  }
+}
+
+function tv_auth_preprocess_table(array &$variables): void {
+  if (\Drupal\tv_auth\AccountExperience::account() && \Drupal::routeMatch()->getRouteName() === 'entity.commerce_payment_method.collection') {
+    $variables['empty'] = t('Nie masz jeszcze zapisanych metod płatności. Metodę zapłaty możesz wybrać podczas składania zamówienia.');
+    foreach ($variables['header'] as &$cell) {
+      if (isset($cell['content'])) { $cell['content'] = match ((string) $cell['content']) { 'Payment method' => t('Metoda płatności'), 'Expires' => t('Ważność'), default => $cell['content'] }; }
+    }
+  }
+}
+
+/** Localize account actions without replacing their URLs or access checks. */
+function tv_auth_link_alter(array &$variables): void {
+  if (!\Drupal\tv_auth\AccountExperience::account() || !$variables['url']->isRouted()) { return; }
+  $label = match ($variables['url']->getRouteName()) {
+    'commerce_order.address_book.add_form' => t('Dodaj nowy adres'),
+    'commerce_order.address_book.edit_form' => t('Edytuj adres'),
+    'commerce_order.address_book.delete_form' => t('Usuń adres'),
+    'commerce_order.address_book.set_default' => t('Ustaw jako domyślny'),
+    'entity.commerce_payment_method.add_form' => t('Dodaj metodę płatności'),
+    default => NULL,
+  };
+  if ($label) { $variables['text'] = $label; }
+}
+
+function tv_auth_preprocess_container(array &$variables): void {
+  if (!\Drupal\tv_auth\AccountExperience::account()) { return; }
+  $attributes = $variables['attributes'] instanceof \Drupal\Core\Template\Attribute ? $variables['attributes'] : new \Drupal\Core\Template\Attribute($variables['attributes']);
+  if ($attributes->hasClass('address-book__empty-text')) {
+    $variables['children'] = t('Nie masz jeszcze zapisanych adresów. Dodaj pierwszy adres, aby wygodniej składać zamówienia.');
+  }
+}
+
+/** Use actual order data in the customer's order details. */
+function tv_auth_preprocess_commerce_order(array &$variables): void {
+  if (!\Drupal\tv_auth\AccountExperience::account() || \Drupal::routeMatch()->getRouteName() !== 'entity.commerce_order.user_view') { return; }
+  $order = $variables['order_entity'];
+  $variables['tv_account_order'] = ['number' => $order->getOrderNumber() ?: $order->id(), 'status' => \Drupal\tv_auth\AccountExperience::state($order), 'user_id' => \Drupal::currentUser()->id()];
+}
+
+/**
+ * Implements hook_page_attachments().
+ */
+function tv_auth_page_attachments(array &$attachments): void {
+  if (\Drupal::theme()->getActiveTheme()->getName() !== 'tavariva_them') {
+    return;
+  }
+  $attachments['#cache']['contexts'][] = 'user.roles:anonymous';
+  $attachments['#cache']['contexts'][] = 'route';
+  if (!\Drupal::currentUser()->isAnonymous() || isset(_tv_auth_routes()[\Drupal::routeMatch()->getRouteName()])) {
+    return;
+  }
+
+  $account_url = Url::fromRoute('user.page')->toString(TRUE);
+  $login_url = Url::fromRoute('user.login')->toString(TRUE);
+  CacheableMetadata::createFromRenderArray($attachments)
+    ->merge($account_url)
+    ->merge($login_url)
+    ->applyTo($attachments);
+  $attachments['#attached']['library'][] = 'tv_auth/dialog';
+  $attachments['#attached']['drupalSettings']['tvAuth'] = [
+    'accountUrl' => $account_url->getGeneratedUrl(),
+    'loginUrl' => $login_url->getGeneratedUrl(),
+  ];
+}
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function tv_auth_preprocess_html(array &$variables): void {
+  if (isset(_tv_auth_routes()[\Drupal::routeMatch()->getRouteName()])) {
+    $variables['attributes']['class'][] = 'tv-auth-page';
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for the login form.
+ */
+function tv_auth_form_user_login_form_alter(array &$form): void {
+  _tv_auth_alter_form($form, 'user.login');
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for the registration form.
+ */
+function tv_auth_form_user_register_form_alter(array &$form): void {
+  _tv_auth_alter_form($form, 'user.register');
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for the password request form.
+ */
+function tv_auth_form_user_pass_alter(array &$form): void {
+  _tv_auth_alter_form($form, 'user.pass');
+}
+
+/**
+ * Styles core account forms on their canonical routes.
+ */
+function _tv_auth_alter_form(array &$form, string $route): void {
+  if (\Drupal::routeMatch()->getRouteName() !== $route) {
+    return;
+  }
+
+  $request = \Drupal::request();
+  $query = $request->query->all();
+  $modal = ($query['_wrapper_format'] ?? NULL) === 'drupal_modal'
+    || (isset($query[FormBuilderInterface::AJAX_FORM_REQUEST]) && ($query['tv_auth'] ?? NULL) === '1');
+  $form['#cache']['contexts'][] = 'url.query_args:_wrapper_format';
+  $form['#cache']['contexts'][] = 'url.query_args:tv_auth';
+  $form['#attributes']['class'][] = 'tv-auth-form';
+  $form['#attributes']['class'][] = $modal ? 'tv-auth-form--dialog' : 'tv-auth-form--page';
+  $form['#attached']['library'][] = 'tv_auth/form';
+
+  if ($route === 'user.login') {
+    $form['name']['#attributes']['autocomplete'] = 'username';
+    $form['pass']['#attributes']['autocomplete'] = 'current-password';
+  }
+
+  $form['tv_auth_navigation'] = _tv_auth_navigation($route, $modal);
+
+  if (!$modal || !isset($form['actions']['submit']) || isset($form['actions']['submit']['#ajax'])) {
+    return;
+  }
+
+  $form['#attributes']['data-tv-auth-form'] = '';
+  $form['tv_auth_messages'] = [
+    '#type' => 'status_messages',
+    '#weight' => -1000,
+  ];
+
+  unset($query['_wrapper_format'], $query['dialogOptions'], $query['ajax_page_state'], $query[FormBuilderInterface::AJAX_FORM_REQUEST]);
+  $form['#action'] = Url::fromRoute($route, [], ['query' => $query])->toString();
+  $query[FormBuilderInterface::AJAX_FORM_REQUEST] = TRUE;
+  $query['tv_auth'] = '1';
+  $form['actions']['submit']['#ajax'] = [
+    'callback' => 'tv_auth_ajax_submit',
+    'event' => 'click',
+    'url' => Url::fromRoute($route, [], ['query' => $query]),
+    'progress' => ['type' => 'throbber'],
+  ];
+}
+
+/**
+ * Builds links for the other account actions.
+ */
+function _tv_auth_navigation(string $active_route, bool $modal): array {
+  $labels = [
+    'user.login' => t('Sign in'),
+    'user.register' => t('Create an account'),
+    'user.pass' => t('Forgot your password?'),
+  ];
+  $navigation = [
+    '#type' => 'container',
+    '#attributes' => [
+      'class' => ['tv-auth-nav'],
+      'role' => 'navigation',
+      'aria-label' => t('Account options'),
+    ],
+    '#weight' => 1000,
+  ];
+
+  $cacheability = new CacheableMetadata();
+  foreach ($labels as $route => $label) {
+    if ($route === $active_route) {
+      continue;
+    }
+    $options = [];
+    // Preserve the destination across login and registration. The reset email
+    // request itself must stay on the standard password recovery flow.
+    if ($route !== 'user.pass' && ($destination = _tv_auth_destination()) !== NULL) {
+      $options['query']['destination'] = $destination;
+    }
+    $url = Url::fromRoute($route, [], $options);
+    $access = $url->access(NULL, TRUE);
+    $cacheability = $cacheability->merge(CacheableMetadata::createFromObject($access));
+    if ($access->isAllowed()) {
+      $navigation[$route] = [
+        '#type' => 'link',
+        '#title' => $label,
+        '#url' => $url,
+        '#attributes' => $modal ? ['data-tv-auth-open' => '', 'aria-haspopup' => 'dialog'] : [],
+      ];
+    }
+  }
+
+  $cacheability->applyTo($navigation);
+  $navigation['#cache']['contexts'][] = 'url.query_args:destination';
+  if ($modal) {
+    $destination = _tv_auth_destination();
+    $navigation['full_page'] = [
+      '#type' => 'link',
+      '#title' => t('Open on a separate page'),
+      '#url' => Url::fromRoute($active_route, [], $destination === NULL ? [] : ['query' => ['destination' => $destination]]),
+      '#attributes' => ['class' => ['tv-auth-nav__full-page']],
+    ];
+  }
+  return $navigation;
+}
+
+/**
+ * Displays validation feedback or follows the native form redirect.
+ */
+function tv_auth_ajax_submit(array &$form, FormStateInterface $form_state): AjaxResponse {
+  $response = new AjaxResponse();
+  if ($form_state->hasAnyErrors() || $form_state->isRebuilding() || !$form_state->isExecuted()) {
+    $response->addCommand(new ReplaceCommand('#drupal-modal [data-tv-auth-form]', $form));
+    return $response;
+  }
+
+  if (\Drupal::routeMatch()->getRouteName() === 'user.pass') {
+    $confirmation = [
+      '#type' => 'container',
+      '#attributes' => ['data-tv-auth-form' => '', 'class' => ['tv-auth-confirmation']],
+      'messages' => ['#type' => 'status_messages'],
+      'links' => _tv_auth_navigation('user.pass', TRUE),
+    ];
+    $response->addCommand(new ReplaceCommand('#drupal-modal [data-tv-auth-form]', $confirmation));
+    return $response;
+  }
+
+  // Form API disables HTTP redirects during AJAX requests. Convert the core
+  // form's redirect into an AJAX command after validation and submission.
+  $form_state->disableRedirect(FALSE);
+  $redirect = $form_state->getRedirect();
+  $form_state->disableRedirect();
+  $target = match (TRUE) {
+    $redirect instanceof Url => $redirect->toString(),
+    $redirect instanceof RedirectResponse => $redirect->getTargetUrl(),
+    default => NULL,
+  };
+
+  $target = _tv_auth_destination() ?? _tv_auth_local_path($target)
+    ?? Url::fromRoute(\Drupal::currentUser()->isAuthenticated() ? 'user.page' : 'user.login')->toString();
+  $response->addCommand(new RedirectCommand($target));
+  return $response;
+}
+
+/**
+ * Returns a local destination using Drupal's destination normalization.
+ */
+function _tv_auth_destination(): ?string {
+  if (!is_string(\Drupal::request()->query->all()['destination'] ?? NULL)) {
+    return NULL;
+  }
+  return _tv_auth_local_path(\Drupal::destination()->get());
+}
+
+/**
+ * Restricts client-side redirects to local absolute paths.
+ */
+function _tv_auth_local_path(?string $path): ?string {
+  if ($path === NULL || !str_starts_with($path, '/') || preg_match('/[\x00-\x1f\x7f]/', $path) || UrlHelper::isExternal($path)) {
+    return NULL;
+  }
+  return $path;
+}
+
+/**
+ * Maps core account routes to their form IDs.
+ */
+function _tv_auth_routes(): array {
+  return [
+    'user.login' => 'user_login_form',
+    'user.register' => 'user_register_form',
+    'user.pass' => 'user_pass',
+  ];
+}

@@ -1,0 +1,167 @@
+:where(.tv-auth-page, .ui-dialog:has(.tv-auth-form, .tv-auth-confirmation)) {
+  --auth-brand: var(--tv-brand, #114b7a);
+  --auth-brand-hover: var(--tv-brand-hover, #0c395e);
+  --auth-ink: var(--tv-ink, #0f172a);
+  --auth-muted: var(--tv-muted, #475569);
+  --auth-border: var(--tv-border, #e2e8f0);
+  --auth-surface: var(--tv-surface, #fff);
+}
+
+.tv-auth-page .tv-content:has(.tv-auth-form) {
+  width: min(100%, 30rem);
+  margin: clamp(.5rem, 3vw, 2rem) auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--auth-border);
+  border-radius: 1rem;
+  background: var(--auth-surface);
+  color: var(--auth-ink);
+  box-shadow: 0 8px 26px #0f172a0a;
+}
+
+.tv-auth-page .tv-content:has(.tv-auth-form) h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.45rem, 4vw, 1.9rem);
+  font-weight: 800;
+}
+
+.tv-auth-page .tv-content:has(.tv-auth-form) #block-tavariva-them-tabs {
+  display: none;
+}
+
+.ui-dialog:has(.tv-auth-form, .tv-auth-confirmation) {
+  box-sizing: border-box;
+  max-width: calc(100vw - 1.5rem);
+  padding: 0;
+  border: 1px solid var(--auth-border);
+  border-radius: 1rem;
+  background: var(--auth-surface);
+  color: var(--auth-ink);
+  box-shadow: 0 20px 55px #0f172a38;
+}
+
+.ui-dialog:has(.tv-auth-form, .tv-auth-confirmation) .ui-dialog-titlebar {
+  position: relative;
+  padding: 1.25rem 3.5rem .75rem 1.5rem;
+  border: 0;
+  border-radius: 1rem 1rem 0 0;
+  background: var(--auth-surface);
+  color: var(--auth-ink);
+  font: 800 1.5rem/1.2 var(--tv-heading-font, system-ui, sans-serif);
+}
+
+.ui-dialog:has(.tv-auth-form, .tv-auth-confirmation) .ui-dialog-title {
+  width: 100%;
+  white-space: normal;
+}
+
+.ui-dialog:has(.tv-auth-form, .tv-auth-confirmation) .ui-dialog-titlebar-close {
+  top: .7rem;
+  right: .7rem;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  border-radius: .5rem;
+}
+
+.ui-dialog #drupal-modal:has(.tv-auth-form, .tv-auth-confirmation) {
+  padding: .5rem 1.5rem 1.5rem;
+}
+
+.tv-auth-form {
+  min-width: 0;
+  font: 1rem/1.5 var(--tv-body-font, system-ui, sans-serif);
+}
+
+.tv-auth-form .form-item {
+  margin: 0 0 1rem;
+}
+
+.tv-auth-form label:not(.option) {
+  display: block;
+  margin-bottom: .35rem;
+  font-weight: 700;
+}
+
+.tv-auth-form input:is([type="text"], [type="email"], [type="password"]) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .55rem .75rem;
+  border: 1px solid #94a3b8;
+  border-radius: .55rem;
+  background: var(--auth-surface);
+  color: var(--auth-ink);
+  font: inherit;
+}
+
+.tv-auth-form :is(input, button, a):focus-visible,
+.tv-auth-confirmation a:focus-visible {
+  outline: 2px solid var(--auth-brand);
+  outline-offset: 3px;
+}
+
+.tv-auth-form input[aria-invalid="true"],
+.tv-auth-form input.error {
+  border-color: #b91c1c;
+}
+
+.tv-auth-form .description {
+  margin-top: .35rem;
+  color: var(--auth-muted);
+  font-size: .85rem;
+  overflow-wrap: anywhere;
+}
+
+.tv-auth-form .form-actions {
+  margin: 1.25rem 0 0;
+}
+
+.tv-auth-form .form-submit {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .55rem 1rem;
+  border: 1px solid transparent;
+  border-radius: .55rem;
+  background: var(--auth-brand);
+  color: white;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tv-auth-form .form-submit:hover {
+  background: var(--auth-brand-hover);
+}
+
+.tv-auth-form .form-submit:disabled {
+  opacity: .7;
+  cursor: wait;
+}
+
+.tv-auth-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--auth-border);
+  font-size: .9rem;
+}
+
+.tv-auth-nav a {
+  color: var(--auth-brand);
+  font-weight: 700;
+}
+
+.tv-auth-nav .tv-auth-nav__full-page {
+  flex-basis: 100%;
+  color: var(--auth-muted);
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.tv-auth-form--page .tv-auth-nav {
+  margin-top: 1.4rem;
+}

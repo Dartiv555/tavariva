@@ -1,0 +1,28 @@
+uuid: a181b76c-a9d6-47d8-81ee-36757d029907
+langcode: pl
+status: true
+dependencies:
+  config:
+    - filter.format.restricted_html
+  module:
+    - commerce_checkout
+    - commerce_product
+    - commerce_shipping
+    - filter
+    - klaro
+    - media
+    - system
+_core:
+  default_config_hash: Tus1ZTNXKIOnrennR1hnTbc7wUPBXHTUm5UdCpEhJSk
+id: anonymous
+label: 'Użytkownik anonimowy'
+weight: 0
+is_admin: false
+permissions:
+  - 'access checkout'
+  - 'access content'
+  - 'use klaro'
+  - 'use text format restricted_html'
+  - 'view commerce_product'
+  - 'view commerce_shipping_method'
+  - 'view media'

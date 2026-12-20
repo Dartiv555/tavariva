@@ -1,0 +1,11 @@
+<?php
+
+/**
+ * Implements hook_theme().
+ */
+function hs_stock_csv_theme($existing, $type, $theme, $path): array {
+  return ['hs_stock_csv_customer_submit' => [
+    'render element' => 'element', 'base hook' => 'input',
+    'template' => 'hs-stock-csv-customer-submit', 'path' => $path . '/templates',
+  ]];
+}

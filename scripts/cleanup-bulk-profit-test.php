@@ -1,0 +1,4 @@
+<?php
+$path=dirname(__DIR__).'/.local/bulk-profit-ui-test.json';if(!is_file($path))return;$fixture=json_decode(file_get_contents($path),TRUE,16,JSON_THROW_ON_ERROR);$id=(int)$fixture['created'];$run=\Drupal\tv_profitability\BulkAnalysis::get($id);if(!$run||$run['options']['commission_rate']!=='10'||!$run['options']['commission_confirmed'])throw new RuntimeException('Unexpected test snapshot. Nothing removed.');
+if((int)\Drupal::state()->get('tv_profitability.latest_run')===$id)\Drupal::state()->set('tv_profitability.latest_run',(int)$fixture['previous']);
+\Drupal::database()->delete('tv_profit_row')->condition('run_id',$id)->execute();\Drupal::database()->delete('tv_profit_run')->condition('id',$id)->execute();unlink($path);echo "UI test report removed; previous blank-rate report preserved.\n";

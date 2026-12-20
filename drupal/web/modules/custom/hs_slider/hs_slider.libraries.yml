@@ -1,0 +1,36 @@
+appearance:
+  version: 1.9.1-tv1
+  css:
+    theme:
+      css/hs-slider.css: {}
+slider:
+  version: 1.9.0
+  js:
+    js/hs-slider.js: {}
+  dependencies:
+    - hs_slider/appearance
+    - core/drupal
+    - core/once
+media_picker:
+  version: 1.9.0
+  css:
+    theme:
+      css/hs-media-picker.css: {}
+  js:
+    js/hs-media-picker.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/drupal.dialog.ajax
+    - core/drupalSettings
+    - media_library/ui
+slide_order:
+  version: 1.9.1
+  css:
+    theme:
+      css/hs-slide-order.css: {}
+  js:
+    js/hs-slide-order.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

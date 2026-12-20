@@ -1,0 +1,11 @@
+uuid: d7477128-74aa-4fc3-9a66-95d2d4697dca
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_log
+id: commerce_log.token
+label: Token
+description: null
+targetEntityType: commerce_log
+cache: true

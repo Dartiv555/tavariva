@@ -1,0 +1,19 @@
+uuid: eb922513-8323-417b-9d14-655f78a0e01c
+langcode: pl
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.tv_image_text
+id: paragraph.tv_image_text.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: tv_image_text
+label: Nagłówek
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,20 @@
+uuid: 716576c1-c9db-42d3-9024-c05d76fd5c5a
+langcode: pl
+status: false
+dependencies:
+  module:
+    - tv_checkout
+id: tavariva_przelewy24
+label: 'Przelewy24 — do konfiguracji'
+weight: 0
+plugin: tv_przelewy24
+configuration:
+  display_label: Przelewy24
+  mode: test
+  payment_method_types:
+    - credit_card
+  collect_billing_information: true
+  merchant_id: ''
+  pos_id: ''
+conditions: {  }
+conditionOperator: AND

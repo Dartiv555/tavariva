@@ -1,0 +1,13 @@
+name: Tavariva Content
+type: module
+description: 'Native information pages, footer menus and image/text Paragraphs.'
+package: Tavariva
+core_version_requirement: ^11.5 || ^12
+version: 1.0.0
+dependencies:
+  - drupal:node
+  - drupal:menu_ui
+  - drupal:menu_link_content
+  - paragraphs:paragraphs
+  - tv_support:tv_support
+  - tv_catalog:tv_catalog

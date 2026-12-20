@@ -1,0 +1,28 @@
+uuid: 34508dec-e03a-4050-9572-4d5ae9d18a7a
+langcode: pl
+status: true
+dependencies:
+  module:
+    - system
+    - user
+  theme:
+    - default_admin
+_core:
+  default_config_hash: xFixX0wiR3VpkcoqJjQQUyPROllV9BdRJ8AEUHcpY7Q
+id: default_admin_login
+theme: default_admin
+region: content
+weight: 10
+provider: null
+plugin: user_login_block
+settings:
+  id: user_login_block
+  label: 'Nazwa użytkownika'
+  label_display: '0'
+  provider: user
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    context_mapping: {  }
+    pages: "/user\r\n/user/*"

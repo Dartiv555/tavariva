@@ -1,0 +1,22 @@
+uuid: 629589ac-b14f-4223-859d-b6a057c965c9
+langcode: pl
+status: true
+dependencies:
+  theme:
+    - tavariva_admin
+_core:
+  default_config_hash: MDFnGMsJxVMLlqo5_NkqqtFawYo8g_Rk7MowjfWnpbQ
+id: tavariva_admin_tabs
+theme: tavariva_admin
+region: pre_content
+weight: -20
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Zakładki
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

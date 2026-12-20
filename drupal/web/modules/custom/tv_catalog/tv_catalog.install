@@ -1,0 +1,22 @@
+<?php
+
+/** Implements hook_install(). */
+function tv_catalog_install(): void {
+  if (!\Drupal::service('config.installer')->isSyncing()) {
+    \Drupal\tv_catalog\CatalogSetup::install();
+  }
+}
+
+/** Add fields for factual product content and moderated customer reviews. */
+function tv_catalog_update_11002(): void {
+  \Drupal::service('module_installer')->install(['comment']);
+  \Drupal::service('plugin.manager.field.field_type')->clearCachedDefinitions();
+  \Drupal::service('plugin.manager.field.widget')->clearCachedDefinitions();
+  \Drupal::service('plugin.manager.field.formatter')->clearCachedDefinitions();
+  \Drupal\tv_catalog\ProductStructureSetup::install();
+}
+/** Configure the header cart and owner-specific cart recommendations. */
+function tv_catalog_update_13001(): void { \Drupal\tv_catalog\StorefrontSetup::install(); }
+
+/** Add editorial labels and native author/date widgets. */
+function tv_catalog_update_19001(): void { \Drupal\tv_catalog\EditorialSetup::install(); }

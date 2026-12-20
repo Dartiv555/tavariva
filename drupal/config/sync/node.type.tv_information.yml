@@ -1,0 +1,11 @@
+uuid: 529890c3-8fa3-4efe-8545-e6789d25fe64
+langcode: pl
+status: true
+dependencies: {  }
+name: 'Strona informacyjna'
+type: tv_information
+description: 'Regulamin, dostawa i pozostałe informacje w stopce.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

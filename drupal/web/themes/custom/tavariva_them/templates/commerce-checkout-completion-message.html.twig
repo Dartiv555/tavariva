@@ -1,0 +1,8 @@
+<div class="tv-checkout-complete">
+  <span class="tv-checkout-complete__check" aria-hidden="true">✓</span>
+  <h2>{{ 'Zamówienie zostało przyjęte'|t }}</h2>
+  {{ message }}
+  <dl><div><dt>{{ 'Numer zamówienia'|t }}</dt><dd>{{ order_entity.getOrderNumber ?: order_entity.id }}</dd></div><div><dt>{{ 'Status płatności'|t }}</dt><dd>{{ order_entity.isPaid ? 'Opłacone'|t : 'Oczekuje na płatność'|t }}</dd></div></dl>
+  {% if payment_instructions %}<div class="checkout-complete__payment-instructions"><h3>{{ 'Jak opłacić zamówienie'|t }}</h3>{{ payment_instructions }}</div>{% endif %}
+  <a class="tv-checkout-complete__continue" href="{{ path('view.tavariva_catalog.page_1') }}">{{ 'Wróć do zakupów'|t }} →</a>
+</div>

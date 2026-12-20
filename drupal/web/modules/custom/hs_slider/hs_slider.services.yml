@@ -1,0 +1,5 @@
+services:
+  hs_slider.media_library_opener:
+    class: Drupal\hs_slider\MediaLibrary\SliderMediaLibraryOpener
+    tags:
+      - { name: media_library.opener }

@@ -1,0 +1,18 @@
+{% extends '@tavariva_them/page.html.twig' %}
+
+{% block campaigns %}
+  {% if page.hero %}
+    {{ page.hero }}
+  {% else %}
+    {% include '@tavariva_them/components/campaigns.html.twig' %}
+  {% endif %}
+  {% if page.shortcuts %}
+    <div class="tv-shortcuts">{{ page.shortcuts }}</div>
+  {% endif %}
+{% endblock %}
+
+{% block showcase %}
+  {% if page.showcase %}
+    <div class="tv-showcase">{{ page.showcase }}</div>
+  {% endif %}
+{% endblock %}

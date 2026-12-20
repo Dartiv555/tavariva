@@ -1,0 +1,8 @@
+uuid: ba3a001b-74b1-468e-b57c-46580622a34e
+langcode: pl
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: U5VlGjd_SfV0Qm_EfnaynOfc549cNscFAx48JfYoMRI
+id: default
+label: Domyślny

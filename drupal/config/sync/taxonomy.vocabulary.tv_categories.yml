@@ -1,0 +1,9 @@
+uuid: ae6144a5-456d-4d5c-8d4f-2b9786bd6ade
+langcode: pl
+status: true
+dependencies: {  }
+name: 'Kategorie produktów'
+vid: tv_categories
+description: null
+weight: 0
+new_revision: false

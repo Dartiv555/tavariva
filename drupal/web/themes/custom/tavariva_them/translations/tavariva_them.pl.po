@@ -1,0 +1,41 @@
+msgid ""
+msgstr ""
+"Language: pl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgid "Account"
+msgstr "Konto"
+
+msgid "Campaigns"
+msgstr "Kampanie"
+
+msgid "Home office"
+msgstr "Domowe biuro"
+
+msgid "Home office without compromise"
+msgstr "Domowe biuro bez kompromisów"
+
+msgid "Lighting, monitors and headphones for focused work."
+msgstr "Oświetlenie, monitory i słuchawki do pracy w skupieniu."
+
+msgid "Everyday electronics"
+msgstr "Elektronika na co dzień"
+
+msgid "Wireless headphones, chargers and accessories."
+msgstr "Słuchawki bezprzewodowe, ładowarki i akcesoria."
+
+msgid "Previous campaign"
+msgstr "Poprzednia kampania"
+
+msgid "Next campaign"
+msgstr "Następna kampania"
+
+msgid "Weekend in the garden"
+msgstr "Weekend w ogrodzie"
+
+msgid "Patio furniture, planters and tools."
+msgstr "Meble tarasowe, donice i narzędzia."
+
+msgid "Headphones, USB-C hubs and power banks."
+msgstr "Słuchawki, huby USB-C i powerbanki."

@@ -1,0 +1,13 @@
+uuid: 5baedb32-b019-4e9e-8d5e-a507a7519490
+langcode: pl
+status: true
+dependencies:
+  enforced:
+    module:
+      - tv_menu
+_core:
+  default_config_hash: QBziLwXHMu1ETAHNa3bMbLCDuMK2nVHHXwf-Tv-0CFA
+id: tv-catalog
+label: 'Katalog Tavariva'
+description: 'Działy, grupy i podkategorie megamenu sklepu.'
+locked: false

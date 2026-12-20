@@ -1,0 +1,15 @@
+tv_allegro.overview:
+  title: Allegro
+  route_name: tv_marketplace.channel
+  route_parameters: {channel: allegro}
+  parent: tv_marketplace.dashboard
+tv_allegro.settings:
+  title: 'Połączenie i ustawienia Allegro'
+  route_name: tv_marketplace.settings
+  route_parameters: {channel: allegro}
+  parent: tv_allegro.overview
+tv_allegro.orders:
+  title: 'Zamówienia Allegro'
+  route_name: tv_marketplace.orders
+  route_parameters: {channel: allegro}
+  parent: tv_allegro.overview

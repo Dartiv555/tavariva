@@ -1,0 +1,12 @@
+tv_allegro.oauth_start:
+  path: '/admin/commerce/marketplaces/allegro/connect'
+  defaults:
+    _controller: '\Drupal\tv_allegro\Controller\OAuthController::start'
+  requirements: {_permission: 'administer tavariva marketplaces'}
+  options: {_admin_route: true}
+tv_allegro.oauth_callback:
+  path: '/admin/commerce/marketplaces/allegro/oauth/callback'
+  defaults:
+    _controller: '\Drupal\tv_allegro\Controller\OAuthController::callback'
+  requirements: {_permission: 'administer tavariva marketplaces'}
+  options: {_admin_route: true}

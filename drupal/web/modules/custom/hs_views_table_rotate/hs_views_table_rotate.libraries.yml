@@ -1,0 +1,4 @@
+table:
+  css:
+    theme:
+      css/hs-views-table-rotate.css: {}

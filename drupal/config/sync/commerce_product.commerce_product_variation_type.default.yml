@@ -1,0 +1,12 @@
+uuid: d7bce309-5c94-48d6-af14-e01cc9d68975
+langcode: pl
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 3vA4FKQ1Qu8B1R8UdGPnmMfJrYO6Y6uMqeNgDgXxods
+id: default
+label: Domyślny
+traits: {  }
+locked: false
+orderItemType: default
+generateTitle: true

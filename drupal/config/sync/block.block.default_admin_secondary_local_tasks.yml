@@ -1,0 +1,22 @@
+uuid: 63751825-754d-4ce9-9e2b-e8e95fe6fd7e
+langcode: pl
+status: true
+dependencies:
+  theme:
+    - default_admin
+_core:
+  default_config_hash: o2qka7Q_RI0cctlckjSI9br-3K_wZjjq59_0Vgq3c8g
+id: default_admin_secondary_local_tasks
+theme: default_admin
+region: pre_content
+weight: 0
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Zakładki dodatkowe'
+  label_display: '0'
+  provider: core
+  primary: false
+  secondary: true
+visibility: {  }

@@ -1,0 +1,10 @@
+name: Tavariva Profitability
+type: module
+description: 'Private decimal calculations of marketplace fees, costs and sale contribution.'
+package: Tavariva
+core_version_requirement: ^11.5 || ^12
+version: 1.1.0
+dependencies:
+  - commerce:commerce_price
+  - commerce:commerce_product
+

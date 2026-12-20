@@ -1,0 +1,10 @@
+uuid: 70a8cf18-7fe7-4e49-aa21-298be18e36d7
+langcode: pl
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 3j5wXqDkwDxjQzmBncu4QboNV0z9hzVwJug3j5IpigQ
+id: cms
+label: 'Niezbędne funkcje sklepu'
+description: ''
+weight: -1

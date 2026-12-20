@@ -1,0 +1,13 @@
+uuid: 17a36f4d-86f9-4065-be38-0cf92854b34b
+langcode: pl
+status: true
+dependencies:
+  enforced:
+    module:
+      - tv_menu
+_core:
+  default_config_hash: j1Xx17DTLZ1YHxVJrg33-h4h886dvVuu9qjjcjzj0Fg
+id: tv-shortcuts
+label: 'Skróty Tavariva'
+description: 'Skróty obok przycisku Wszystkie kategorie.'
+locked: false

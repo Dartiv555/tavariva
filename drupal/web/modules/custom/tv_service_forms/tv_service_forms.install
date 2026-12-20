@@ -1,0 +1,15 @@
+<?php
+function tv_service_forms_schema(): array {
+  $int=['type'=>'int','not null'=>TRUE,'default'=>0];
+  $big=['type'=>'int','size'=>'big','not null'=>TRUE,'default'=>0];
+  return [
+    'tv_service_case'=>['fields'=>[
+      'id'=>['type'=>'serial','not null'=>TRUE], 'sid'=>$int,'uid'=>$int,'order_id'=>$int,
+      'kind'=>['type'=>'varchar_ascii','length'=>16,'not null'=>TRUE], 'status'=>['type'=>'varchar_ascii','length'=>16,'not null'=>TRUE],
+      'reference'=>['type'=>'varchar_ascii','length'=>40,'not null'=>TRUE], 'items'=>['type'=>'text','size'=>'big','not null'=>TRUE],
+      'created'=>$big,'changed'=>$big,'confirmed'=>$big,'admin_notified'=>$big,
+    ],'primary key'=>['id'],'unique keys'=>['submission'=>['sid']],'indexes'=>['owner'=>['uid','created'],'order_kind'=>['order_id','kind'],'status'=>['status','created']]],
+    'tv_service_case_log'=>['fields'=>['id'=>['type'=>'serial','not null'=>TRUE],'case_id'=>$int,'uid'=>$int,'created'=>$big,'status'=>['type'=>'varchar_ascii','length'=>16,'not null'=>TRUE],'message'=>['type'=>'text','not null'=>TRUE],'mailed'=>$big], 'primary key'=>['id'],'indexes'=>['case'=>['case_id','created']]],
+  ];
+}
+function tv_service_forms_install(): void { if(!\Drupal::service('config.installer')->isSyncing())\Drupal\tv_service_forms\FormsSetup::install(); }

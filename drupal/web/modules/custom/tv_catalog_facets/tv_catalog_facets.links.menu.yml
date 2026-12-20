@@ -1,0 +1,6 @@
+tv_catalog_facets.settings:
+  title: 'Filtry techniczne wariantów'
+  description: 'Wybierz atrybuty i nazwy parametrów w fasetach katalogu.'
+  route_name: tv_catalog_facets.settings
+  parent: commerce.configuration
+  weight: 31

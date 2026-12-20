@@ -1,0 +1,108 @@
+hs_stock_csv.import:
+  path: '/admin/commerce/stock-csv'
+  defaults:
+    _form: '\Drupal\hs_stock_csv\Form\StockCsvForm'
+    _title: 'Import stanów i cen CSV'
+  requirements:
+    _permission: 'import stock csv'
+  options:
+    _admin_route: true
+hs_stock_csv.customer_prices:
+  path: '/wholesaler'
+  defaults:
+    _controller: '\Drupal\hs_stock_csv\Controller\CustomerPricesController::page'
+    _title: 'Wholesaler — ceny brutto'
+  requirements:
+    _permission: 'access own customer prices'
+    _user_is_logged_in: 'TRUE'
+  options:
+    no_cache: true
+hs_stock_csv.customer_csv:
+  path: '/wholesaler.csv'
+  defaults:
+    _controller: '\Drupal\hs_stock_csv\Controller\CustomerPricesController::csv'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+  options:
+    no_cache: true
+hs_stock_csv.customer_download:
+  path: '/wholesaler/pobierz-csv'
+  defaults:
+    _controller: '\Drupal\hs_stock_csv\Controller\CustomerPricesController::download'
+  requirements:
+    _permission: 'access own customer prices'
+    _user_is_logged_in: 'TRUE'
+  methods: [GET]
+  options:
+    no_cache: true
+hs_stock_csv.customer_api_key:
+  path: '/wholesaler/klucz-api'
+  defaults:
+    _form: '\Drupal\hs_stock_csv\Form\CustomerApiKeyForm'
+    _title: 'Klucz API — Wholesaler'
+  requirements:
+    _permission: 'access own customer prices'
+    _user_is_logged_in: 'TRUE'
+  options:
+    no_cache: true
+hs_stock_csv.customer_feed_settings:
+  path: '/admin/commerce/stock-csv/customer-feed'
+  defaults:
+    _form: '\Drupal\hs_stock_csv\Form\CustomerFeedSettingsForm'
+    _title: 'Udostępnianie cen klientom'
+  requirements:
+    _permission: 'administer customer price feeds'
+  options:
+    _admin_route: true
+hs_stock_csv.customer_prices_legacy:
+  path: '/moj-cennik'
+  defaults:
+    _controller: '\Drupal\hs_stock_csv\Controller\CustomerPricesController::page'
+    _title: 'Wholesaler — ceny brutto'
+  requirements:
+    _permission: 'access own customer prices'
+    _user_is_logged_in: 'TRUE'
+  options:
+    no_cache: true
+hs_stock_csv.customer_csv_legacy:
+  path: '/moj-cennik.csv'
+  defaults:
+    _controller: '\Drupal\hs_stock_csv\Controller\CustomerPricesController::csv'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+  options:
+    no_cache: true
+hs_stock_csv.customer_api_key_legacy:
+  path: '/moj-cennik/klucz-api'
+  defaults:
+    _form: '\Drupal\hs_stock_csv\Form\CustomerApiKeyForm'
+    _title: 'Mój klucz API — Wholesaler'
+  requirements:
+    _permission: 'access own customer prices'
+    _user_is_logged_in: 'TRUE'
+  options:
+    no_cache: true
+hs_stock_csv.variations:
+  path: '/admin/commerce/stock-csv/variations'
+  defaults:
+    _form: '\Drupal\hs_stock_csv\Form\VariationsForm'
+    _title: 'Warianty — ceny i stany'
+  requirements:
+    _permission: 'import stock csv'
+  options:
+    _admin_route: true
+hs_stock_csv.product:
+  path: '/product/{commerce_product}/stock-prices'
+  defaults:
+    _form: '\Drupal\hs_stock_csv\Form\VariationsForm'
+    _title: 'Warianty — ceny i stany'
+  requirements:
+    _permission: 'import stock csv'
+    _entity_access: 'commerce_product.update'
+  options:
+    _admin_route: true
+    parameters:
+      commerce_product:
+        type: entity:commerce_product

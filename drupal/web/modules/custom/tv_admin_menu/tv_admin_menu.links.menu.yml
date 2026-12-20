@@ -1,0 +1,5 @@
+tv_admin_menu.dashboard:
+  title: 'Panel Tavariva'
+  route_name: tv_admin_menu.dashboard
+  parent: system.admin
+  weight: -100

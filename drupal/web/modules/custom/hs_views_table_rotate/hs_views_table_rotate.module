@@ -1,0 +1,22 @@
+<?php
+
+/**
+ * @file
+ * Theme integration for HS Views Table Rotate.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function hs_views_table_rotate_theme($existing, $type, $theme, $path) {
+  return [
+    'hs_views_table_rotate_table' => [
+      'variables' => [
+        'rows' => [],
+        'attributes' => [],
+      ],
+      'template' => 'hs-views-table-rotate-table',
+      'path' => $path . '/templates',
+    ],
+  ];
+}

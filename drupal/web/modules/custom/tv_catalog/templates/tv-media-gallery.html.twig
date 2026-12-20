@@ -1,0 +1,15 @@
+<div class="tv-gallery" data-tv-gallery id="{{ gallery_id }}">
+  <a class="tv-gallery__main" data-tv-gallery-main data-tv-gallery-original="{{ photos.0.original }}" data-tv-gallery-alt="{{ photos.0.alt }}" href="{{ photos.0.original }}" aria-haspopup="dialog" aria-label="{{ 'Powiększ zdjęcie produktu'|t }}">
+    {{ photos.0.image }}
+    <span class="tv-gallery__hint">{{ 'Powiększ zdjęcie'|t }} ⤢</span>
+  </a>
+  {% if photos|length > 1 %}
+    <div class="tv-gallery__thumbnails" aria-label="{{ 'Zdjęcia produktu'|t }}">
+      {% for photo in photos %}
+        <a href="{{ photo.original }}" data-tv-gallery-thumbnail data-tv-image-src="{{ photo.url }}" data-tv-image-alt="{{ photo.alt }}" aria-label="{{ 'Zdjęcie @number'|t({'@number': loop.index}) }}" {{ loop.first ? 'aria-current="true"' }}>
+          <img src="{{ photo.thumbnail }}" alt="{{ photo.alt }}" loading="lazy" decoding="async" width="88" height="88">
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>

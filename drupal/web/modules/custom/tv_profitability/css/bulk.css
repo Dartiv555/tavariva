@@ -1,0 +1,27 @@
+.tv-profit-global { display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem; padding: 1rem 1.25rem; border: 1px solid #cfe0ee; border-radius: .8rem; background: #edf5fc; margin: 1rem 0; }
+.tv-profit-global .form-item { flex: 1 1 20rem; margin: 0; }
+.tv-profit-global input[type=number] { max-width: 16rem; }
+.tv-profit-notice { margin: 1rem 0; padding: .8rem 1rem; border-inline-start: 4px solid #b27811; background: #fff7e2; color: #60430f; border-radius: .4rem; }
+.tv-profit-legend { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tv-profit-badge { padding: .4rem .65rem; border-radius: 2rem; font-size: .8rem; font-weight: 700; }
+.tv-profit-badge--high { background: #d3f0de; color: #175c35; }
+.tv-profit-badge--good { background: #e7f6ec; color: #28603d; }
+.tv-profit-badge--thin, .tv-profit-badge--zero { background: #fff0c1; color: #75530d; }
+.tv-profit-badge--loss { background: #ffe0db; color: #9c2c24; }
+.tv-profit-badge--unknown { background: #e9edf2; color: #4a5565; }
+.tv-profit-filters .details-wrapper { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; }
+.tv-profit-filters .form-item { flex: 1 1 12rem; }
+.tv-profit-table-wrap { overflow-x: auto; margin: 1rem 0; }
+.tv-profit-table { min-width: 1100px; font-size: .8rem; }
+.tv-profit-table small { display: block; margin-top: .2rem; color: #536378; overflow-wrap: anywhere; }
+.tv-profit-table td:first-child { min-width: 15rem; }
+.tv-profit-table th:nth-child(8), .tv-profit-table td:nth-child(8) { min-width: 3.5rem; white-space: nowrap; }
+.tv-profit-table a { color: #174e78; text-decoration: none; font-weight: 700; }
+.tv-profit-table a:hover { text-decoration: underline; }
+.tv-profit-table tr.tv-profit-row--high > td { background: #e0f3e7; }
+.tv-profit-table tr.tv-profit-row--good > td { background: #f0faf3; }
+.tv-profit-table tr.tv-profit-row--thin > td, .tv-profit-table tr.tv-profit-row--zero > td { background: #fff7dc; }
+.tv-profit-table tr.tv-profit-row--loss > td { background: #fff0ed; }
+.tv-profit-table tr.tv-profit-row--unknown > td { background: #f0f2f5; color: #64748b; }
+.tv-profit-table tr > td:nth-child(5) { font-weight: 800; white-space: nowrap; }
+.tv-profit-hint { color: #536378; font-size: .8rem; }

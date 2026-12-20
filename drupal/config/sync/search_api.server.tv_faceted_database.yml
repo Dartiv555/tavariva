@@ -1,0 +1,15 @@
+uuid: eef1df6e-8ee4-455d-926b-12a99b3cbea2
+langcode: pl
+status: true
+dependencies:
+  module:
+    - tv_catalog_facets
+id: tv_faceted_database
+name: 'Tavariva — filtrowanie wariantów'
+description: ''
+backend: tv_variant_database
+backend_config:
+  database: 'default:default'
+  min_chars: 2
+  matching: partial
+  phrase: bigram

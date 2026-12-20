@@ -1,0 +1,8 @@
+name: Tavariva Amazon
+type: module
+description: 'Amazon SP-API adapter with LWA, Listings Items and Orders API 2026.'
+package: Tavariva Marketplaces
+core_version_requirement: ^11.5 || ^12
+version: 1.0.0
+dependencies:
+  - tv_marketplace:tv_marketplace

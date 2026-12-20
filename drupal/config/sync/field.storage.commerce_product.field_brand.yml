@@ -1,0 +1,20 @@
+uuid: 6e342d95-87eb-4142-bdc5-d8102fa91539
+langcode: pl
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - taxonomy
+id: commerce_product.field_brand
+field_name: field_brand
+entity_type: commerce_product
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

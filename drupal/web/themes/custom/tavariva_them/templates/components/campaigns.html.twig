@@ -1,0 +1,28 @@
+<section class="tv-campaigns" aria-label="{{ 'Campaigns'|t }}">
+  <div class="tv-campaigns__main" data-tv-campaigns>
+    <div class="tv-campaign tv-campaign--office" data-tv-slide>
+      <p>{{ 'Home office'|t }}</p>
+      <h2>{{ 'Home office without compromise'|t }}</h2>
+      <p>{{ 'Lighting, monitors and headphones for focused work.'|t }}</p>
+    </div>
+    <div class="tv-campaign tv-campaign--electronics" data-tv-slide hidden>
+      <h2>{{ 'Everyday electronics'|t }}</h2>
+      <p>{{ 'Wireless headphones, chargers and accessories.'|t }}</p>
+    </div>
+    <div class="tv-campaigns__controls" hidden>
+      <button type="button" data-tv-step="-1" aria-label="{{ 'Previous campaign'|t }}">‹</button>
+      <button type="button" data-tv-step="1" aria-label="{{ 'Next campaign'|t }}">›</button>
+    </div>
+    <span class="visually-hidden" data-tv-announcement aria-live="polite"></span>
+  </div>
+  <div class="tv-campaigns__tiles">
+    <div class="tv-campaign tv-campaign--garden">
+      <h2>{{ 'Weekend in the garden'|t }}</h2>
+      <p>{{ 'Patio furniture, planters and tools.'|t }}</p>
+    </div>
+    <div class="tv-campaign tv-campaign--electronics">
+      <h2>{{ 'Everyday electronics'|t }}</h2>
+      <p>{{ 'Headphones, USB-C hubs and power banks.'|t }}</p>
+    </div>
+  </div>
+</section>

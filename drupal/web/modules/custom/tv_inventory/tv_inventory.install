@@ -1,0 +1,4 @@
+<?php
+function tv_inventory_install(): void {
+  if (!\Drupal::service('config.installer')->isSyncing()) \Drupal\tv_inventory\InventorySetup::install();
+}

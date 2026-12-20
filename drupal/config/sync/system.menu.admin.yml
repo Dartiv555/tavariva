@@ -1,0 +1,10 @@
+uuid: 5f8be225-43f3-48c9-bc83-c5bf69ff2aa8
+langcode: pl
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: sapEi2YDGoI9yQIT_WgIV2vUdQ6DScH0V3fAyTadAL0
+id: admin
+label: Administracja
+description: 'Odnośniki administracyjne'
+locked: true

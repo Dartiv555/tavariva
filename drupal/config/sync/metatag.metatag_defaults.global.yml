@@ -1,0 +1,17 @@
+uuid: 6734c046-ecb2-4019-914f-9153bdbc6324
+langcode: pl
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: sL588ui1E_8-2c_UupwyYxcqX2OVyMFp3HTLbbFqvPc
+id: global
+label: Globalne
+tags:
+  title: '[current-page:title] | Tavariva'
+  description: 'Tavariva — sklep internetowy. Sprawdź produkty, dostępne warianty i aktualne ceny.'
+  canonical_url: '[current-page:url]'
+  og_site_name: Tavariva
+  og_type: website
+  og_title: '[current-page:title] | Tavariva'
+  og_description: 'Sprawdź produkty i aktualne ceny w Tavariva.'
+  twitter_cards_type: summary_large_image

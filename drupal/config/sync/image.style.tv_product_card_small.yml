@@ -1,0 +1,21 @@
+uuid: 4cacd850-2648-4c3a-9df1-2b0ba5fb9c3c
+langcode: pl
+status: true
+dependencies: {  }
+name: tv_product_card_small
+label: 'Tavariva 320 px WebP'
+effects:
+  8fa71b96-5b06-48e1-b40c-467419a73949:
+    uuid: 8fa71b96-5b06-48e1-b40c-467419a73949
+    id: image_scale
+    weight: 0
+    data:
+      width: 320
+      height: null
+      upscale: false
+  09d75e8f-401c-41cc-8b8f-2dfeb64ace83:
+    uuid: 09d75e8f-401c-41cc-8b8f-2dfeb64ace83
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp

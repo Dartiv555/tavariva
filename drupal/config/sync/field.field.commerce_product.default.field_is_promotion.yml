@@ -1,0 +1,23 @@
+uuid: c9f3c5da-c244-44f4-8e43-65f203fb7c78
+langcode: pl
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.default
+    - field.storage.commerce_product.field_is_promotion
+id: commerce_product.default.field_is_promotion
+field_name: field_is_promotion
+entity_type: commerce_product
+bundle: default
+label: Promocja
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: Włączony
+  off_label: Wyłączony
+field_type: boolean

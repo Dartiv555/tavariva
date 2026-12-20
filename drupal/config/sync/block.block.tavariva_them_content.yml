@@ -1,0 +1,22 @@
+uuid: 774ff35a-bd95-4527-ba06-8fee99ddda38
+langcode: pl
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - tavariva_them
+_core:
+  default_config_hash: QijBUqIUs7NJ5_5WJwhsiK3FCedgSzqgMbx9XtmAzkY
+id: tavariva_them_content
+theme: tavariva_them
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Zawartość główna'
+  label_display: '0'
+  provider: system
+visibility: {  }

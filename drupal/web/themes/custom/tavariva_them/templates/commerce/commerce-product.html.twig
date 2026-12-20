@@ -1,0 +1,73 @@
+{{ attach_library('tavariva_them/products') }}
+<article{{ attributes.addClass('tv-product') }}>
+  {{ title_prefix }}{{ title_suffix }}
+  <nav class="tv-product__breadcrumbs" aria-label="{{ 'Ścieżka produktu'|t }}">
+    <a href="{{ path('view.tavariva_catalog.page_1') }}">{{ 'Wszystkie produkty'|t }}</a>
+    {% for category in tv_categories %}<span aria-hidden="true">/</span><a href="{{ category.url }}">{{ category.name }}</a>{% endfor %}
+  </nav>
+  <div class="tv-product__overview">
+    <div class="tv-product__visual">
+      {% if tv_badges %}<div class="tv-badges">{% for badge in tv_badges %}<span class="tv-badge tv-badge--{{ badge.key }}">{{ badge.label }}</span>{% endfor %}</div>{% endif %}
+      {{ product.variation_field_variant_image }}
+      <div class="tv-product__shared-gallery">
+        {% if product_entity.field_product_images.isEmpty %}
+          <div class="tv-product-placeholder"><span aria-hidden="true">▧</span>{{ 'Zdjęcie w przygotowaniu'|t }}</div>
+        {% else %}{{ product.field_product_images }}{% endif %}
+      </div>
+    </div>
+    <div class="tv-product__purchase">
+      <div class="tv-product__eyebrow">{{ product.field_brand }}{% if product.field_model %}<span>{{ product.field_model }}</span>{% endif %}</div>
+      <h1>{{ tv_name }}</h1>
+      <div class="tv-product__summary">{{ product.field_short_description }}</div>
+      {% if tv_key_facts %}<dl class="tv-product__quick-facts">{% for fact in tv_key_facts %}<div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}{% if fact.unit %} {{ fact.unit }}{% endif %}</dd></div>{% endfor %}</dl>{% endif %}
+      <div class="tv-product__price-area">
+        <div class="tv-product__price">{{ product.variation_price }}</div>
+        {% if product.variation_list_price %}<div class="tv-product__list-price">{{ product.variation_list_price }}</div>{% endif %}
+        <div class="tv-product__lowest">{{ product.variation_field_lowest_30_days }}</div>
+      </div>
+      <div class="tv-product__availability" aria-live="polite">
+        {{ product.variation_field_stock_quantity }}
+        <div class="tv-product__dispatch">{{ product.variation_field_delivery_days }}</div>
+      </div>
+      <div class="tv-product__buy">{{ product.variations }}</div>
+      <p class="tv-product__shipping-note">{{ 'Koszt dostawy:'|t }} <a href="#tv-product-delivery">{{ 'sprawdź warunki dostawy i zwrotu'|t }}</a></p>
+      <dl class="tv-product__codes">
+        <div><dt>{{ 'Kod towaru (SKU)'|t }}</dt><dd>{{ product.variation_sku }}</dd></div>
+        <div><dt>{{ 'EAN / GTIN'|t }}</dt><dd>{{ product.variation_field_ean }}</dd></div>
+      </dl>
+      {% if tv_features %}<ul class="tv-product__features">{% for feature in tv_features %}<li>{{ feature }}</li>{% endfor %}</ul>{% endif %}
+      <a class="tv-product__details-link" href="#tv-product-description">{{ 'Poznaj szczegóły produktu'|t }} ↓</a>
+    </div>
+  </div>
+  <nav class="tv-product-tabs" aria-label="{{ 'Informacje o produkcie'|t }}">
+    <a href="#tv-product-description">{{ 'Opis produktu'|t }}</a>
+    <a href="#tv-product-specifications">{{ 'Dane techniczne'|t }}</a>
+    {% if tv_variant_rows|length > 1 %}<a href="#tv-product-variants">{{ 'Porównaj warianty'|t }}</a>{% endif %}
+    {% if not product_entity.field_product_questions.isEmpty %}<a href="#tv-product-questions">{{ 'Pytania i odpowiedzi'|t }}</a>{% endif %}
+    <a href="#tv-product-delivery">{{ 'Dostawa i zwroty'|t }}</a>
+    <a href="#tv-product-reviews">{{ 'Opinie'|t }}</a>
+    {% if not product_entity.field_product_documents.isEmpty %}<a href="#tv-product-downloads">{{ 'Pliki do pobrania'|t }}</a>{% endif %}
+  </nav>
+  <div class="tv-product__details">
+    <section class="tv-product-section" id="tv-product-description"><p class="tv-overline">{{ 'POZNAJ PRODUKT'|t }}</p><h2>{{ 'Co warto wiedzieć o tym produkcie?'|t }}</h2>{{ product.body }}{{ product.field_sections }}
+      {% if not product_entity.field_product_purpose.isEmpty %}<h3>{{ 'Dla kogo i do czego sprawdzi się ten model?'|t }}</h3>{{ product.field_product_purpose }}{% endif %}
+      {% if not product_entity.field_product_limits.isEmpty %}<h3>{{ 'Z czym jest zgodny i jakie ma ograniczenia?'|t }}</h3>{{ product.field_product_limits }}{% endif %}
+      {% if not product_entity.field_product_contents.isEmpty %}<h3>{{ 'Co otrzymasz w zestawie?'|t }}</h3>{{ product.field_product_contents }}{% endif %}
+    </section>
+    <section class="tv-product-section" id="tv-product-specifications"><p class="tv-overline">{{ 'SZCZEGÓŁY'|t }}</p><h2>{{ 'Dane techniczne'|t }}</h2>
+      {% if tv_spec_rows %}
+        <div class="tv-product-table-wrap"><table class="tv-product-facts"><caption>{{ 'Parametry tego modelu'|t }}</caption><thead><tr><th scope="col">{{ 'Parametr'|t }}</th><th scope="col">{{ 'Wartość i jednostka'|t }}</th></tr></thead><tbody>{% for fact in tv_spec_rows %}<tr><th scope="row">{{ fact.label }}</th><td>{{ fact.value }}{% if fact.unit %} {{ fact.unit }}{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+      {% else %}{{ product.field_specifications }}{% endif %}
+    </section>
+    {% if tv_variant_rows|length > 1 %}<section class="tv-product-section tv-product-section--wide" id="tv-product-variants"><p class="tv-overline">{{ 'WYBIERZ ŚWIADOMIE'|t }}</p><h2>{{ 'Czym różnią się dostępne warianty?'|t }}</h2>
+      <div class="tv-product-table-wrap"><table class="tv-variant-table"><caption>{{ 'Cena i dostępność dotyczą konkretnego wariantu'|t }}</caption><thead><tr><th scope="col">{{ 'Wariant'|t }}</th><th scope="col">SKU / EAN</th><th scope="col">{{ 'Cena'|t }}</th><th scope="col">{{ 'Dostępność'|t }}</th><th scope="col">{{ 'Wybór'|t }}</th></tr></thead><tbody>{% for row in tv_variant_rows %}<tr><th scope="row">{{ row.name }}</th><td>{{ row.sku }}{% if row.ean %}<br><span>{{ row.ean }}</span>{% endif %}</td><td>{{ row.price|commerce_price_format }}</td><td>{{ row.stock }}</td><td><a href="{{ row.url }}">{{ 'Zobacz wariant'|t }}</a></td></tr>{% endfor %}</tbody></table></div>
+    </section>{% endif %}
+    {% if not product_entity.field_product_questions.isEmpty %}<section class="tv-product-section tv-product-section--wide" id="tv-product-questions"><p class="tv-overline">{{ 'PRZED ZAKUPEM'|t }}</p><h2>{{ 'Pytania o ten produkt'|t }}</h2>{{ product.field_product_questions }}</section>{% endif %}
+    <section class="tv-product-section tv-product-section--wide" id="tv-product-delivery"><p class="tv-overline">{{ 'WARUNKI ZAKUPU'|t }}</p><h2>{{ 'Ile kosztuje dostawa i jak zwrócić produkt?'|t }}</h2><p>{{ 'Koszt dostawy wymaga potwierdzenia — nie jest wliczony w cenę produktu.'|t }}</p><div class="tv-product-service-links"><a href="{{ path('tv_support.page', {'page': 'dostawa-i-platnosci'}) }}">{{ 'Sprawdź dostawę i płatności'|t }} →</a><a href="{{ path('tv_support.page', {'page': 'zwroty-i-reklamacje'}) }}">{{ 'Zwroty i reklamacje'|t }} →</a><a href="{{ path('tv_support.contact') }}">{{ 'Zapytaj o ten produkt'|t }} →</a></div></section>
+    <section class="tv-product-section tv-product-section--wide" id="tv-product-reviews"><p class="tv-overline">{{ 'DOŚWIADCZENIA KLIENTÓW'|t }}</p><h2>{{ 'Opinie o produkcie'|t }}</h2>{% if not product_entity.field_product_reviews.comment_count %}<p>{{ 'Ten produkt nie ma jeszcze opublikowanych opinii.'|t }}</p>{% endif %}{{ product.field_product_reviews }}</section>
+    {% if not product_entity.field_product_documents.isEmpty %}<section class="tv-product-section tv-product-section--downloads" id="tv-product-downloads"><p class="tv-overline">{{ 'POD RĘKĄ'|t }}</p><h2>{{ 'Pliki do pobrania'|t }}</h2>{{ product.field_product_documents }}</section>{% endif %}
+  </div>
+  {% if not product_entity.field_related_products.isEmpty %}<section class="tv-related"><p class="tv-overline">{{ 'SPRAWDŹ RÓWNIEŻ'|t }}</p><h2>{{ 'Może Cię zainteresować'|t }}</h2>{{ product.field_related_products }}</section>{% endif %}
+  <p class="tv-product__updated">{{ 'Ostatnia aktualizacja karty:'|t }} <time datetime="{{ tv_product_updated_iso }}">{{ tv_product_updated }}</time></p>
+  {{ tv_cache }}
+</article>

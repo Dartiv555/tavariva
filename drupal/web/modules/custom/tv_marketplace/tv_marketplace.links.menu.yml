@@ -1,0 +1,5 @@
+tv_marketplace.dashboard:
+  title: 'Kanały sprzedaży — marketplace'
+  route_name: tv_marketplace.dashboard
+  parent: commerce.admin_commerce
+  weight: 10

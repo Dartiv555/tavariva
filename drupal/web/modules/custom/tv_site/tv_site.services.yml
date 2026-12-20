@@ -1,0 +1,5 @@
+services:
+  tv_site.response_policy:
+    class: Drupal\tv_site\EventSubscriber\ResponsePolicy
+    tags:
+      - { name: event_subscriber }

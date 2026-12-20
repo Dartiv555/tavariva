@@ -1,0 +1,11 @@
+uuid: 4bd87b85-8f22-448b-8d9d-96b3fc95bc07
+langcode: en
+status: true
+dependencies:
+  module:
+    - profile
+id: profile.token
+label: Token
+description: null
+targetEntityType: profile
+cache: true

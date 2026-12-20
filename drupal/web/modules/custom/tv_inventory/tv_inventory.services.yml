@@ -1,0 +1,5 @@
+services:
+  tv_inventory.transactions:
+    class: Drupal\tv_inventory\EventSubscriber\StockSubscriber
+    tags:
+      - { name: event_subscriber }

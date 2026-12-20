@@ -1,0 +1,15 @@
+uuid: e84bf083-cd15-48ec-b88f-46a04d914308
+langcode: pl
+status: true
+dependencies: {  }
+name: tv_promotion
+label: 'Tavariva — promocja (960 px)'
+effects:
+  f899ae91-f1da-478b-8faa-43f0db5b499f:
+    uuid: f899ae91-f1da-478b-8faa-43f0db5b499f
+    id: image_scale
+    weight: 0
+    data:
+      width: 960
+      height: 720
+      upscale: false

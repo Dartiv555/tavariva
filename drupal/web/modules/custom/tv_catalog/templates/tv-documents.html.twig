@@ -1,0 +1,9 @@
+<ul class="tv-documents">
+  {% for document in documents %}
+    <li><a href="{{ document.url }}" download>
+      <span class="tv-documents__icon" aria-hidden="true">↓</span>
+      <span><strong>{{ document.label }}</strong><small>{{ document.extension }} · {{ document.size }}</small></span>
+      <span class="tv-documents__action">{{ 'Pobierz'|t }} ↗</span>
+    </a></li>
+  {% endfor %}
+</ul>

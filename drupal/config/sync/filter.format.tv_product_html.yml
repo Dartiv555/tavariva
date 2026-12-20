@@ -1,0 +1,23 @@
+uuid: e34b05c2-40e2-46d2-9138-48bb990f9a44
+langcode: pl
+status: true
+dependencies: {  }
+name: 'Opis i specyfikacja produktu'
+format: tv_product_html
+weight: 0
+filters:
+  filter_html:
+    id: filter_html
+    provider: filter
+    status: true
+    weight: -10
+    settings:
+      allowed_html: '<a href title> <br> <caption> <em> <h2> <h3> <h4> <li> <ol start> <p> <strong> <table> <tbody> <td colspan rowspan> <tfoot> <th colspan rowspan scope> <thead> <tr> <ul>'
+      filter_html_help: true
+      filter_html_nofollow: false
+  filter_htmlcorrector:
+    id: filter_htmlcorrector
+    provider: filter
+    status: true
+    weight: 10
+    settings: {  }

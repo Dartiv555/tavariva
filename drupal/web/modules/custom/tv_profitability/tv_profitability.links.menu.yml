@@ -1,0 +1,10 @@
+tv_profitability.allegro:
+  title: 'Allegro — tabela opłacalności'
+  route_name: tv_profitability.allegro
+  parent: tv_profitability.calculator
+
+tv_profitability.calculator:
+  title: 'Opłacalność sprzedaży'
+  route_name: tv_profitability.calculator
+  parent: commerce.admin_commerce
+  weight: 12

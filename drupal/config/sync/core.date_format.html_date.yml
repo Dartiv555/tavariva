@@ -1,0 +1,10 @@
+uuid: a3c1edee-b8a7-411c-83cc-ae57c5139c88
+langcode: pl
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: EOQltUQPmgc6UQ2rcJ4Xi_leCEJj5ui0TR-12duS-Tk
+id: html_date
+label: 'Data HTML'
+locked: true
+pattern: Y-m-d

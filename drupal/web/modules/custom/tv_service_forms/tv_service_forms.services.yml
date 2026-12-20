@@ -1,0 +1,5 @@
+services:
+  tv_service_forms.routes:
+    class: Drupal\tv_service_forms\Routing\Routes
+    tags:
+      - {name: event_subscriber}

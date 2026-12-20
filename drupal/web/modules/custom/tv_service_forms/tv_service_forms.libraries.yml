@@ -1,0 +1,4 @@
+forms:
+  css:
+    theme:
+      css/forms.css: {}

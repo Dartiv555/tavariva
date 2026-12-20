@@ -1,0 +1,27 @@
+uuid: 56011c13-a67e-4bfc-ab93-69a28e9e8f7d
+langcode: pl
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_media_file
+    - media.type.tv_document
+  module:
+    - file
+id: media.tv_document.field_media_file
+field_name: field_media_file
+entity_type: media
+bundle: tv_document
+label: Plik
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: '[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'pdf doc docx xls xlsx odt ods txt csv zip'
+  max_filesize: '20 MB'
+  description_field: false
+field_type: file

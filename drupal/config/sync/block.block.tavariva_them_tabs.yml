@@ -1,0 +1,22 @@
+uuid: fc019a04-fda7-4b99-b4dc-7092b5b59c4c
+langcode: pl
+status: true
+dependencies:
+  theme:
+    - tavariva_them
+_core:
+  default_config_hash: GYWojRW2OqZfaU9O5GGNrV4NEkrb2CHDUs25RgkWwyg
+id: tavariva_them_tabs
+theme: tavariva_them
+region: content
+weight: -10
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Zakładki
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

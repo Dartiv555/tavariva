@@ -1,0 +1,13 @@
+hs_stock_csv.variations:
+  route_name: hs_stock_csv.variations
+  title: 'Warianty — ceny i stany'
+  base_route: hs_stock_csv.variations
+hs_stock_csv.import:
+  route_name: hs_stock_csv.import
+  title: 'Import CSV'
+  base_route: hs_stock_csv.variations
+hs_stock_csv.product:
+  route_name: hs_stock_csv.product
+  title: 'Ceny i stany wariantów'
+  base_route: entity.commerce_product.canonical
+  weight: 30

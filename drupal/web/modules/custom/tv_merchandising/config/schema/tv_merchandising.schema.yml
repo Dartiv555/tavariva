@@ -1,0 +1,15 @@
+tv_merchandising.menu:
+  type: config_object
+  label: 'Produkty promowane w menu'
+  mapping:
+    departments:
+      type: sequence
+      sequence:
+        type: mapping
+        mapping:
+          mode:
+            type: string
+          product_uuid:
+            type: string
+          heading:
+            type: label

@@ -1,0 +1,26 @@
+uuid: 46aa120b-841b-44c5-aaf5-bcabba56c8fa
+langcode: pl
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.default
+    - field.storage.commerce_product.field_sections
+    - paragraphs.paragraphs_type.tv_image_text
+  module:
+    - entity_reference_revisions
+id: commerce_product.default.field_sections
+field_name: field_sections
+entity_type: commerce_product
+bundle: default
+label: 'Opis ze zdjęciami'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      tv_image_text: tv_image_text
+field_type: entity_reference_revisions
