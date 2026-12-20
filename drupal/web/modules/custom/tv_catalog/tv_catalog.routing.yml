@@ -1,3 +1,13 @@
+tv_catalog.category_update:
+  path: '/admin/commerce/categories/update'
+  defaults:
+    _form: '\Drupal\tv_catalog\Form\CategoryUpdateForm'
+    _title: 'Aktualizacja danych kategorii'
+  requirements:
+    _permission: 'administer taxonomy+administer menu'
+  options:
+    _admin_route: true
+
 tv_catalog.recommendations:
   path: '/admin/commerce/config/tavariva-recommendations'
   defaults:

@@ -2,6 +2,14 @@
 
 use Drupal\Core\Form\FormStateInterface;
 
+/** Link from this vocabulary's native overview to the category updater. */
+function tv_catalog_form_taxonomy_overview_terms_alter(array &$form, FormStateInterface $form_state): void {
+  $vocabulary = $form_state->getBuildInfo()['args'][0] ?? NULL;
+  if (!$vocabulary instanceof \Drupal\taxonomy\VocabularyInterface || $vocabulary->id() !== 'tv_categories') return;
+  $url = \Drupal\Core\Url::fromRoute('tv_catalog.category_update');
+  if ($url->access()) $form['tv_update_categories'] = ['#type' => 'link', '#title' => t('Aktualizuj dane kategorii'), '#url' => $url, '#weight' => -100, '#attributes' => ['class' => ['button']], '#prefix' => '<p>', '#suffix' => '</p>'];
+}
+
 /** Localize the native Commerce product tab without changing its permissions. */
 function tv_catalog_local_tasks_alter(array &$tasks): void {
   if (isset($tasks['entity.commerce_product_variation.collection'])) $tasks['entity.commerce_product_variation.collection']['title'] = t('Warianty');

@@ -1,3 +1,9 @@
+tv_catalog.category_update:
+  title: 'Aktualizuj dane kategorii'
+  description: 'Podgląd i aktualizacja kategorii, opisów, menu i brakujących adresów.'
+  route_name: tv_catalog.category_update
+  parent: tv_catalog.categories
+
 tv_catalog.recommendations:
   title: 'Polecenia w koszyku'
   description: 'Ustaw widoczność i liczbę propozycji produktów w koszyku.'
