@@ -16,7 +16,8 @@ final class VariantData {
     $selected = \Drupal::config('tv_catalog_facets.settings')->get('attributes');
     foreach (\Drupal\commerce_product\Entity\ProductAttribute::loadMultiple() as $attribute) {
       if (is_array($selected) && !in_array($attribute->id(), $selected, TRUE)) continue;
-      $property = $attribute->getThirdPartySetting('tv_catalog', 'schema_property');
+      $property = $attribute->getThirdPartySetting('tv_catalog', 'schema_property', '');
+      $property = is_string($property) ? $property : '';
       $label = ['color' => 'Kolor', 'size' => 'Rozmiar', 'material' => 'Materiał', 'pattern' => 'Wzór'][$property] ?? $attribute->label();
       $fields['attr_' . $attribute->id()] = ['label' => $label, 'source' => 'attribute', 'name' => $attribute->id()];
       $attributeNames[self::normalize($label)] = TRUE;
