@@ -42,6 +42,10 @@ foreach (['tv-catalog' => 'Kategorie produktów', 'tv-shortcuts' => 'Skróty skl
 if (!\Drupal\taxonomy\Entity\Vocabulary::load('tv_categories') || !\Drupal\field\Entity\FieldConfig::loadByName('commerce_product', 'default', 'field_categories')) {
   \Drupal\tv_catalog\CatalogSetup::install();
 }
+if (!\Drupal\field\Entity\FieldConfig::loadByName('commerce_product', 'default', 'field_product_facts')) {
+  \Drupal\tv_catalog\ProductStructureSetup::install();
+}
+require __DIR__ . '/configure-image-styles.php';
 if (!View::load('tavariva_catalog')) {
   \Drupal\tv_catalog\SearchSetup::install();
   \Drupal\tv_catalog_facets\FacetSetup::install();
