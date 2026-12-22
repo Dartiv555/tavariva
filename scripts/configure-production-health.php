@@ -8,6 +8,16 @@ if (!\Drupal::moduleHandler()->moduleExists('honeypot')) {
   throw new RuntimeException('Enable the Honeypot module before running this script.');
 }
 require __DIR__ . '/configure-image-styles.php';
+// Commerce Product's optional configuration can be absent on a minimal install.
+if (!\Drupal\commerce_order\Entity\OrderItemType::load('default')) {
+  if (!\Drupal\commerce_order\Entity\OrderType::load('default')) {
+    throw new RuntimeException('Default Commerce order type is missing. Configure it before the order item type.');
+  }
+  $productModule = \Drupal::service('extension.list.module')->getPath('commerce_product');
+  $orderItemDefinition = \Drupal\Component\Serialization\Yaml::decode(file_get_contents($productModule . '/config/optional/commerce_order.commerce_order_item_type.default.yml'));
+  \Drupal\commerce_order\Entity\OrderItemType::create($orderItemDefinition)->save();
+  echo "Default Commerce order item type restored.\n";
+}
 if (\Drupal::moduleHandler()->moduleExists('tv_service_forms')) {
   foreach (['tv_contact', 'tv_withdrawal', 'tv_return', 'tv_complaint'] as $formId) {
     if (!\Drupal\webform\Entity\Webform::load($formId)) {
