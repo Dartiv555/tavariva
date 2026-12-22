@@ -21,6 +21,10 @@ function tv_catalog_facets_form_views_exposed_form_alter(array &$form, FormState
 function tv_catalog_facets_preprocess_views_exposed_form(array &$variables): void {
   if (empty($variables['form']['#tv_faceted_catalog'])) return;
   $form = &$variables['form'];
+  if (isset($form['items_per_page'])) {
+    $variables['tv_catalog_page_size'] = $form['items_per_page'];
+    unset($form['items_per_page']);
+  }
   $variables['tv_facet_controls'] = [];
   $variables['tv_facet_selected_count'] = 0;
   $query = \Drupal::request()->query->all();

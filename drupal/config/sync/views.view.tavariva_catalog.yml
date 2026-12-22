@@ -29,8 +29,14 @@ display:
       pager:
         type: full
         options:
-          items_per_page: 12
+          items_per_page: 16
           quantity: 5
+          expose:
+            items_per_page: true
+            items_per_page_label: 'Produktów na stronie'
+            items_per_page_options: '16, 32, 64, 100'
+            items_per_page_options_all: false
+            offset: false
       exposed_form:
         type: bef
         options:

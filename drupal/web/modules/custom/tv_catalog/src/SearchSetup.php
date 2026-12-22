@@ -57,7 +57,7 @@ final class SearchSetup {
       'cache' => ['type' => 'search_api_none'],
       'query' => ['type' => 'search_api_query', 'options' => ['skip_access' => FALSE, 'bypass_access' => FALSE]],
       'exposed_form' => ['type' => 'basic', 'options' => ['submit_button' => 'Szukaj produktów', 'reset_button' => TRUE, 'reset_button_label' => 'Wyczyść', 'exposed_sorts_label' => 'Sortowanie']],
-      'pager' => ['type' => 'full', 'options' => ['items_per_page' => 12, 'quantity' => 5]],
+      'pager' => CatalogPagerSetup::options(['type' => 'full', 'options' => ['quantity' => 5]]),
       'style' => ['type' => 'default', 'options' => ['row_class' => 'tv-product-grid__item']],
       'row' => ['type' => 'search_api', 'options' => ['view_modes' => ['entity:commerce_product' => [':default' => 'tv_card']]]],
       'filters' => [

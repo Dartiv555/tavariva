@@ -20,3 +20,10 @@ function tv_catalog_update_13001(): void { \Drupal\tv_catalog\StorefrontSetup::i
 
 /** Add editorial labels and native author/date widgets. */
 function tv_catalog_update_19001(): void { \Drupal\tv_catalog\EditorialSetup::install(); }
+
+/** Expose supported catalog page sizes without replacing other view settings. */
+function tv_catalog_update_19002(): void {
+  if (\Drupal\views\Entity\View::load('tavariva_catalog')) {
+    \Drupal\tv_catalog\CatalogPagerSetup::install();
+  }
+}

@@ -61,3 +61,12 @@ Zapis ustawień bez zmiany ich wartości sprawdza `node scripts/check-facet-sett
 Nowe filtrowanie działa w głównej instalacji Drupal 11.5.1. Oficjalny Facets 3.0.7 deklaruje Drupal 10/11, dlatego modułu nie włączono w laboratorium Drupal 12. Istniejące laboratorium pozostaje osobną bazą z dotychczasowym katalogiem. Klonowanie nowego laboratorium z bazy zawierającej Facets jest blokowane przed zapisem kopii. Deklaracja zgodności kodu własnego `^12` nie zastępuje zgodności zależności.
 
 Źródła: [Facets i wspierane wersje](https://www.drupal.org/project/facets), [Better Exposed Filters](https://www.drupal.org/project/better_exposed_filters), [możliwości backendów Search API](https://www.drupal.org/docs/8/modules/search-api/getting-started/server-backends-and-features), [Search API](https://www.drupal.org/project/search_api).
+
+## Liczba produktów na stronie
+
+Katalog i kategorie udostępniają nad wynikami natywny wybór Views: 16, 32, 64
+lub 100 produktów, domyślnie 16. Zmiana działa przez istniejący mechanizm AJAX,
+zachowuje filtry i wraca do pierwszej strony. Odnośniki paginacji zachowują wybór.
+Aktualizację konfiguracji wykonuje `tv_catalog_update_19002`; ręcznie można
+uruchomić `scripts/configure-catalog-pager.php`. Nie przebudowuje to indeksów.
+Test interfejsu: `node scripts/check-catalog-page-size.cjs`.

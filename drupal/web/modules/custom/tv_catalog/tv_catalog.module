@@ -2,6 +2,19 @@
 
 use Drupal\Core\Form\FormStateInterface;
 
+/** Limit catalog page sizes before Views reads the exposed pager input. */
+function tv_catalog_views_pre_view(\Drupal\views\ViewExecutable $view, $display_id, array &$args): void {
+  if ($view->id() !== 'tavariva_catalog') return;
+  $query = $view->getRequest()->query;
+  $size = $query->all()['items_per_page'] ?? NULL;
+  if ($size !== NULL && !in_array($size, ['16', '32', '64', '100', 16, 32, 64, 100], TRUE)) {
+    $query->set('items_per_page', '16');
+    $input = $view->getExposedInput();
+    $input['items_per_page'] = '16';
+    $view->setExposedInput($input);
+  }
+}
+
 /** Link from this vocabulary's native overview to the category updater. */
 function tv_catalog_form_taxonomy_overview_terms_alter(array &$form, FormStateInterface $form_state): void {
   $vocabulary = $form_state->getBuildInfo()['args'][0] ?? NULL;

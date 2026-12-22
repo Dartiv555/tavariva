@@ -54,6 +54,7 @@ elseif (!View::load('tavariva_catalog')->status()) {
   View::load('tavariva_catalog')->enable()->save();
 }
 $categories = \Drupal\tv_catalog\CategoryTree::run(TRUE);
+\Drupal\tv_catalog\CatalogPagerSetup::install();
 echo 'Categories: ' . json_encode($categories['summary'], JSON_UNESCAPED_UNICODE) . PHP_EOL;
 foreach ($categories['conflicts'] as $conflict) {
   echo 'Category conflict requiring review: ' . $conflict . PHP_EOL;

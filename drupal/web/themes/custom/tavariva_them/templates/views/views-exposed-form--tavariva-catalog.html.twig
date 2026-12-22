@@ -1,5 +1,6 @@
 {% if tv_facet_controls is defined %}
   <div class="tv-faceted-toolbar">
+    {% if tv_catalog_page_size %}<div class="tv-catalog-page-size">{{ tv_catalog_page_size }}</div>{% endif %}
     <details class="tv-facet-sidebar">
       <summary><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/></svg><span>{{ 'Filtry produktów'|t }}</span>{% if tv_facet_selected_count %}<span class="tv-facet-count">{{ tv_facet_selected_count }}</span>{% endif %}<span class="tv-facet-chevron" aria-hidden="true">⌄</span></summary>
       <div class="tv-facet-panel">
