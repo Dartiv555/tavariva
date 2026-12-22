@@ -56,7 +56,7 @@
 
 {% if tv_is_checkout %}
 <footer class="tv-checkout-footer"><div class="tv-wrap">
-  <p>© {{ 'now'|date('Y') }} Tavariva · {{ tv_footer_seller }}</p>
+  <p>© {{ 'now'|date('Y') }} Tavariva</p>
   <nav aria-label="{{ 'Informacje o zakupie'|t }}">
     <a href="{{ path('tv_support.page', {'page': 'regulamin'}) }}">{{ 'Regulamin'|t }}</a>
     <a href="{{ path('tv_support.page', {'page': 'polityka-prywatnosci'}) }}">{{ 'Prywatność'|t }}</a>
@@ -72,7 +72,6 @@
       <div>
         <a class="tv-logo" href="{{ path('<front>') }}"><span class="tv-logo__mark" aria-hidden="true">T</span>Tavariva</a>
         <p class="tv-footer__description">{{ 'Zakupy w jednym miejscu. Przejrzyste ceny w PLN, wygodny wybór produktów i pomoc w obsłudze zamówień.'|t }}</p>
-        {% if tv_footer_seller %}<p class="tv-footer__seller">{{ tv_footer_seller }}<br>NIP {{ tv_footer_nip }}</p>{% endif %}
       </div>
       <nav aria-label="{{ 'Zakupy i obsługa'|t }}">
         <h2>{{ 'Zakupy i obsługa'|t }}</h2>
@@ -105,7 +104,7 @@
       </nav>
     </div>
     {{ page.footer }}
-    <div class="tv-footer__bottom"><p>© {{ 'now'|date('Y') }} Tavariva · {{ tv_footer_seller }}</p><p>{{ 'Jedno konto · Jeden koszyk · Ceny w PLN'|t }}</p></div>
+    <div class="tv-footer__bottom"><p>© {{ 'now'|date('Y') }} Tavariva</p><p>{{ 'Jedno konto · Jeden koszyk · Ceny w PLN'|t }}</p></div>
   </div>
 </footer>
 {% endif %}
