@@ -235,6 +235,33 @@ h3 {
   inline-size: 100%;
 }
 
+/* Long fields and rich-text editors follow the available form column. */
+.tavariva-admin form .form-textarea-wrapper,
+.tavariva-admin form textarea.form-textarea,
+.tavariva-admin form .ck-editor,
+.tavariva-admin form .ck-editor__main {
+  width: 100%;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.tavariva-admin form :is(.form-text, .form-email, .form-url, .form-search, .form-tel) {
+  width: 100%;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.tavariva-admin form textarea.form-textarea {
+  min-block-size: 14rem;
+  resize: vertical;
+}
+
+.tavariva-admin form .ck-editor__editable {
+  min-block-size: 18rem;
+  overflow-wrap: anywhere;
+}
+
 .ta-workspace :is(input, select, textarea).error {
   border-color: #b4232a;
 }

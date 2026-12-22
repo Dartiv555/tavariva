@@ -2,3 +2,8 @@
 function tv_content_install(): void {
   if (!\Drupal::service('config.installer')->isSyncing()) \Drupal\tv_content\ContentSetup::install();
 }
+
+/** Restore missing Basic HTML and CKEditor settings on minimal installations. */
+function tv_content_update_10001(): void {
+  \Drupal\tv_content\TextFormatSetup::install();
+}

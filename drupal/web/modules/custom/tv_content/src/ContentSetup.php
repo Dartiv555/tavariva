@@ -16,6 +16,7 @@ final class ContentSetup {
     if (!FieldConfig::loadByName($entity, $bundle, $name)) FieldConfig::create(['field_storage' => $storage, 'bundle' => $bundle, 'label' => $label, 'settings' => $settings])->save();
   }
   public static function install(): void {
+    TextFormatSetup::install();
     $type = NodeType::load('tv_information');
     if (!$type) { $type = NodeType::create(['type' => 'tv_information', 'name' => 'Strona informacyjna', 'description' => 'Regulamin, dostawa i pozostałe informacje w stopce.', 'new_revision' => TRUE, 'display_submitted' => FALSE]); $type->save(); }
     self::field('node', 'tv_information', 'body', 'text_with_summary', 'Treść');

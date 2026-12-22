@@ -59,6 +59,7 @@ echo 'Categories: ' . json_encode($categories['summary'], JSON_UNESCAPED_UNICODE
 foreach ($categories['conflicts'] as $conflict) {
   echo 'Category conflict requiring review: ' . $conflict . PHP_EOL;
 }
+\Drupal\tv_content\TextFormatSetup::install();
 if (!\Drupal\node\Entity\NodeType::load('tv_information')) {
   \Drupal\tv_content\ContentSetup::install();
 }

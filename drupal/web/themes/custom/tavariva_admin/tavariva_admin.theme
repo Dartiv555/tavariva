@@ -1,5 +1,10 @@
 <?php
 
+/** Scope form sizing across both standard and specialized admin page layouts. */
+function tavariva_admin_preprocess_html(array &$variables): void {
+  $variables['attributes']['class'][] = 'tavariva-admin';
+}
+
 /** Use the catalog editor instead of the base theme's empty node sidebar. */
 function tavariva_admin_form_alter(array &$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id): void {
   if (!isset($form['#attributes']['data-tv-product-editor'])) return;
