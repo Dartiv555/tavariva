@@ -26,3 +26,27 @@ Po uruchomieniu:
 Skrypt nie tworzy produktów, sklepu z fikcyjnym adresem ani bramek testowych.
 Nie przenosi kont, haseł, kluczy API lub ustawień indeksowania z lokalnej instalacji.
 Nie należy zastępować go importem całego lokalnego `config/sync` ani `seed-local.php`.
+
+## Raport stanu, media i formularze
+
+Fragment `drupal/settings.production-health.php` ustawia zaufane domeny
+`tavariva.pl` i `www.tavariva.pl` oraz walidację formularzy po stronie Drupala.
+W produkcyjnym `web/sites/default/settings.php` dodaj raz:
+
+```php
+require dirname(__DIR__, 3) . '/settings.production-health.php';
+```
+
+Po `composer install` uruchom w katalogu `drupal` (PHP CLI musi wskazywać 8.4):
+
+```bash
+php8.4 vendor/drush/drush/drush.php --uri=https://tavariva.pl en honeypot -y
+php8.4 vendor/drush/drush/drush.php --uri=https://tavariva.pl php:script /home/host844835/domains/tavariva.pl/public_html/scripts/configure-production-health.php
+php8.4 vendor/drush/drush/drush.php --uri=https://tavariva.pl webform:libraries:download -y
+php8.4 vendor/drush/drush/drush.php --uri=https://tavariva.pl cr
+```
+
+Przed aktualizacją bibliotek wykonaj ich kopię: polecenie Webform zastępuje
+lokalne kopie zarządzanych bibliotek. Zależności PHP i ich wersje są w Composer,
+a wersje bibliotek JavaScript określa zainstalowana wersja Webform.
+Nie dodawaj pobranych bibliotek, ustawień bazy ani kopii zapasowych do Gita.

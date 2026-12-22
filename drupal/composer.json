@@ -25,6 +25,7 @@
         "drupal/core-recipe-unpack": "^11.5",
         "drupal/core-recommended": "^11.5",
         "drupal/facets": "^3.0",
+        "drupal/honeypot": "^2.2",
         "drupal/key": "^1",
         "drupal/klaro": "^3.1",
         "drupal/metatag": "^2.2",
