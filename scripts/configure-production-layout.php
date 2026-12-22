@@ -8,7 +8,7 @@ use Drupal\language\Entity\ConfigurableLanguage;
 use Drupal\system\Entity\Menu;
 use Drupal\views\Entity\View;
 
-foreach (['tv_catalog', 'tv_catalog_facets', 'tv_menu', 'tv_admin_menu', 'tv_content', 'tv_support', 'tv_supplier_import'] as $module) {
+foreach (['tv_catalog', 'tv_catalog_facets', 'tv_menu', 'tv_admin_menu', 'tv_content', 'tv_support', 'tv_supplier_import', 'tv_inventory', 'help'] as $module) {
   if (!\Drupal::moduleHandler()->moduleExists($module)) {
     throw new \RuntimeException('Enable the required module first: ' . $module);
   }
@@ -61,6 +61,12 @@ else {
   \Drupal\tv_content\ContentSetup::pages();
 }
 \Drupal\tv_supplier_import\ImportSetup::install();
+if (!\Drupal\field\Entity\FieldConfig::loadByName('commerce_product_variation', 'default', 'field_stock')) {
+  \Drupal\tv_inventory\InventorySetup::install();
+}
+else {
+  \Drupal\tv_inventory\InventorySetup::ensureLocation();
+}
 
 \Drupal::service('theme_installer')->install(['tavariva_them', 'tavariva_admin']);
 $created = 0;

@@ -1,5 +1,6 @@
 # Local runtime, database, logs and credentials.
 /.local/
+/drupal/private/
 *.ppk
 *.pem
 *.key

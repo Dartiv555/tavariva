@@ -14,7 +14,9 @@ final class Stock {
     $lock = \Drupal::lock(); $key = 'tv_inventory:' . $variant->id();
     if (!$lock->acquire($key, 120)) throw new \RuntimeException('Stan jest aktualizowany przez inny proces.');
     try {
-      $location = \Drupal::entityTypeManager()->getStorage('commerce_stock_location')->load(\Drupal::state()->get('tv_inventory.location'));
+      $locationId = \Drupal::state()->get('tv_inventory.location');
+      if (!$locationId) throw new \RuntimeException('Brak konfiguracji magazynu Tavariva. Uruchom InventorySetup::install().');
+      $location = \Drupal::entityTypeManager()->getStorage('commerce_stock_location')->load($locationId);
       if (!$location || !$location->isActive()) throw new \RuntimeException('Brak aktywnego stanu sklepu.');
       $current = (float) \Drupal::service('commerce_stock.local_stock_checker')->getTotalStockLevel($variant, [$location]);
       $delta = $quantity - $current;
