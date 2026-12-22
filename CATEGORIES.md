@@ -45,3 +45,12 @@ Definicja pod kontrolę Git: `drupal/web/modules/custom/tv_catalog/data/category
 Skrypt dopasowuje kategorię po rodzicu i nazwie, później zapamiętuje jej UUID w State API. Tworzy wyłącznie brakujące terminy, linki i aliasy, nie zmienia ręcznych opisów, kolejności ani istniejących przypisań. Jeśli wcześniej zarządzana kategoria została ręcznie przeniesiona, zatrzymuje zapis do czasu dostosowania definicji. Nowe aliasy obejmują całą ścieżkę, np. `/kategoria/firma-i-przemysl/magazyn-i-logistyka/opakowania-wysylkowe`. Ponowne wykonanie po tej instalacji tworzy zero duplikatów.
 
 Przed zmianami wykonano lokalną kopię bazy. `scripts/check-categories.php` porównuje istniejące przypisania produktów i aliasy z kopią, sprawdza rodziców terminów/linków oraz unikalność adresów. Opcjonalna zmienna `TAVARIVA_CATEGORIES_BASELINE` wskazuje plik SQLite kopii. `scripts/check-categories.cjs` sprawdza menu desktop/mobile, stronę nowej kategorii, listę kategorii w filtrze i AJAX starej kategorii Hydrostrefy. Przy większym menu sidebar i treść mają osobne przewijanie; przełączenie działu wraca do początku jego treści.
+# Tymczasowe ukrywanie pustych kategorii w menu
+
+Skrypt `scripts/hide-empty-categories.php` pokazuje podgląd odnośników bez
+opublikowanych produktów. Zmienna `TAVARIVA_HIDE_EMPTY_APPLY=1` włącza zapis.
+Kategorie nadrzędne pozostają widoczne, jeśli produkty są w ich podkategoriach.
+Zmienia się wyłącznie aktywność odnośników menu `tv-catalog`; strony kategorii
+i produkty pozostają w bazie. Dotychczasowe stany odnośników są zapisywane
+w `private://menu-backups`. Wcześniej ręcznie wyłączone odnośniki pozostają wyłączone.
+Odnośniki można ponownie włączyć w edycji menu Katalog Tavariva.
