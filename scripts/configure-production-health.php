@@ -8,6 +8,14 @@ if (!\Drupal::moduleHandler()->moduleExists('honeypot')) {
   throw new RuntimeException('Enable the Honeypot module before running this script.');
 }
 require __DIR__ . '/configure-image-styles.php';
+if (\Drupal::moduleHandler()->moduleExists('tv_service_forms')) {
+  foreach (['tv_contact', 'tv_withdrawal', 'tv_return', 'tv_complaint'] as $formId) {
+    if (!\Drupal\webform\Entity\Webform::load($formId)) {
+      \Drupal\tv_service_forms\FormsSetup::install();
+      break;
+    }
+  }
+}
 $mediaType = MediaType::load('tv_image');
 if (!$mediaType) {
   throw new RuntimeException('Product image media type is missing.');
