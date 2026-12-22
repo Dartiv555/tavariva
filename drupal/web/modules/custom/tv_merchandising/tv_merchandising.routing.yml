@@ -1,3 +1,11 @@
+tv_merchandising.home:
+  path: '/start'
+  defaults:
+    _controller: '\Drupal\tv_merchandising\Controller\HomepageController::build'
+    _title: 'Filtry do wody, dzbanki i akcesoria'
+  requirements:
+    _access: 'TRUE'
+
 tv_merchandising.settings:
   path: '/admin/structure/tavariva-merchandising'
   defaults:

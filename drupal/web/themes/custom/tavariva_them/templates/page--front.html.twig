@@ -1,6 +1,7 @@
 {% extends '@tavariva_them/page.html.twig' %}
 
 {% block campaigns %}
+  {% if not tv_dedicated_homepage %}
   {% if page.hero %}
     {{ page.hero }}
   {% else %}
@@ -8,6 +9,7 @@
   {% endif %}
   {% if page.shortcuts %}
     <div class="tv-shortcuts">{{ page.shortcuts }}</div>
+  {% endif %}
   {% endif %}
 {% endblock %}
 

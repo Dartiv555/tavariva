@@ -3,7 +3,7 @@ type: theme
 description: 'Motyw sklepu Tavariva.'
 base theme: false
 core_version_requirement: ^11.5 || ^12
-version: 1.8.0
+version: 1.9.0
 dependencies:
   - tv_catalog:tv_catalog
 libraries:

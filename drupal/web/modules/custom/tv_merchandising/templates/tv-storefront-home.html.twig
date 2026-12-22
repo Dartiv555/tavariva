@@ -1,0 +1,46 @@
+<div class="tv-home">
+  <section class="tv-home-hero" aria-labelledby="tv-home-title">
+    <div class="tv-home-hero__copy">
+      <p class="tv-home-eyebrow"><span></span>{{ 'TAVARIVA · DLA TWOJEGO DOMU'|t }}</p>
+      <h1 id="tv-home-title">{{ 'Dobry wybór'|t }}<br><span>{{ 'zaczyna się od wody.'|t }}</span></h1>
+      <p class="tv-home-hero__lead">{{ 'Dzbanki, wkłady i systemy filtracji. Odkryj rozwiązania do kuchni, domu i całej instalacji — w jednym miejscu.'|t }}</p>
+      <div class="tv-home-actions"><a class="tv-home-button" href="{{ path('view.tavariva_catalog.page_1') }}">{{ 'Odkryj całą ofertę'|t }} <span aria-hidden="true">↗</span></a><a class="tv-home-text-link" href="#tv-home-categories">{{ 'Wybierz kategorię'|t }} <span aria-hidden="true">↓</span></a></div>
+      <div class="tv-home-hero__note"><span aria-hidden="true">✓</span>{{ 'Sprawdź cenę, parametry i dostępność przed zakupem.'|t }}</div>
+    </div>
+    <div class="tv-home-hero__visual">
+      <div class="tv-home-orbit" aria-hidden="true"></div>
+      <span class="tv-home-hero__stamp">{{ 'Mała zmiana.'|t }}<br><strong>{{ 'Dobry początek.'|t }}</strong></span>
+      {% if hero %}
+        <a class="tv-home-hero__product" href="{{ hero.url }}" aria-label="{{ hero.title }}"><img src="{{ hero.image }}" alt="{{ hero.title }}" width="420" height="420" fetchpriority="high" decoding="async"></a>
+        <a class="tv-home-hero__caption" href="{{ hero.url }}"><span><small>{{ 'Poznaj ten model'|t }}</small><strong>{{ hero.title }}</strong></span><b>{{ hero.price }}</b><span aria-hidden="true">↗</span></a>
+      {% else %}<div class="tv-home-water-mark" aria-hidden="true">◒</div>{% endif %}
+      <span class="tv-home-hero__vertical" aria-hidden="true">TAVARIVA / DOBRE WYBORY NA CO DZIEŃ</span>
+    </div>
+  </section>
+
+  <div class="tv-home-benefits" aria-label="{{ 'Zakupy w Tavariva'|t }}">
+    <div><span class="tv-home-benefits__icon" aria-hidden="true">✓</span><p><strong>{{ 'Wiesz, co wybierasz'|t }}</strong><span>{{ 'Parametry i ceny przy produktach'|t }}</span></p></div>
+    <div><span class="tv-home-benefits__icon" aria-hidden="true">▤</span><p><strong>{{ 'Dostępność pod ręką'|t }}</strong><span>{{ 'Stan magazynowy na karcie produktu'|t }}</span></p></div>
+    <a href="{{ path('tv_support.contact') }}"><span class="tv-home-benefits__icon" aria-hidden="true">↗</span><p><strong>{{ 'Masz pytanie?'|t }}</strong><span>{{ 'Napisz do obsługi sklepu'|t }}</span></p></a>
+  </div>
+
+  {% if categories %}
+  <section class="tv-home-section" id="tv-home-categories" aria-labelledby="tv-home-categories-title">
+    <div class="tv-home-section__heading"><div><p class="tv-home-eyebrow">{{ 'ZNAJDŹ SWOJE ROZWIĄZANIE'|t }}</p><h2 id="tv-home-categories-title">{{ 'Czego potrzebuje Twój dom?'|t }}</h2></div><a class="tv-home-text-link" href="{{ path('view.tavariva_catalog.page_1') }}">{{ 'Wszystkie produkty'|t }} <span aria-hidden="true">↗</span></a></div>
+    <div class="tv-home-categories">
+      {% for category in categories %}<a class="tv-home-category tv-home-category--{{ category.key }}" href="{{ category.url }}"><div class="tv-home-category__image">{% if category.image %}<img src="{{ category.image }}" alt="" width="240" height="200" loading="lazy" decoding="async">{% else %}<span aria-hidden="true">◇</span>{% endif %}</div><small>{{ category.description }}</small><h3>{{ category.name }}</h3><span class="tv-home-category__count">{{ 'W ofercie:'|t }} {{ category.count }} <b aria-hidden="true">↗</b></span></a>{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if products %}
+  <section class="tv-home-section" aria-labelledby="tv-home-products-title">
+    <div class="tv-home-section__heading"><div><p class="tv-home-eyebrow">{{ 'OD DZBANKA PO CAŁĄ INSTALACJĘ'|t }}</p><h2 id="tv-home-products-title">{{ 'Dobre miejsce, żeby zacząć.'|t }}</h2></div><a class="tv-home-text-link" href="{{ path('view.tavariva_catalog.page_1') }}">{{ 'Przeglądaj katalog'|t }} <span aria-hidden="true">↗</span></a></div>
+    <div class="tv-home-products">{% for product in products %}<article class="tv-home-product"><a class="tv-home-product__image" href="{{ product.url }}"><span>{{ 'Dostępny'|t }}</span><img src="{{ product.image }}" alt="{{ product.title }}" width="320" height="280" loading="lazy" decoding="async"></a><div class="tv-home-product__body"><small>{{ product.category }}</small><h3><a href="{{ product.url }}">{{ product.title }}</a></h3><div class="tv-home-product__bottom"><strong>{{ product.price }}</strong><a href="{{ product.url }}" aria-label="{{ 'Zobacz produkt:'|t }} {{ product.title }}">{{ 'Zobacz'|t }} <span aria-hidden="true">↗</span></a></div></div></article>{% endfor %}</div>
+  </section>
+  {% endif %}
+
+  <section class="tv-home-guide" aria-labelledby="tv-home-guide-title"><div class="tv-home-guide__intro"><p class="tv-home-eyebrow">{{ 'PO PROSTU. KROK PO KROKU.'|t }}</p><h2 id="tv-home-guide-title">{{ 'Wybierz filtrację'|t }}<br>{{ 'do swoich potrzeb.'|t }}</h2><p>{{ 'Zacznij od miejsca, w którym chcesz korzystać z przefiltrowanej wody. Później porównaj parametry i wymagania instalacyjne.'|t }}</p><a class="tv-home-text-link" href="{{ path('tv_support.contact') }}">{{ 'Potrzebujesz pomocy? Napisz do nas'|t }} <span aria-hidden="true">↗</span></a></div><div class="tv-home-guide__steps"><div><span>01</span><h3>{{ 'Na co dzień w kuchni'|t }}</h3><p>{{ 'Zobacz dzbanki filtrujące i dopasowane do nich wkłady. Sprawdź zgodność wkładu z modelem dzbanka.'|t }}</p></div><div><span>02</span><h3>{{ 'Bezpośrednio przy kranie'|t }}</h3><p>{{ 'Porównaj systemy podzlewowe, membrany i osprzęt. Zwróć uwagę na wymiary, przyłącza i wymagania montażowe.'|t }}</p></div><div><span>03</span><h3>{{ 'Dla całej instalacji'|t }}</h3><p>{{ 'Dobór urządzenia oprzyj na wynikach badania wody, zużyciu i warunkach instalacji. Sprawdź filtry oraz zmiękczacze.'|t }}</p></div></div></section>
+
+  <section class="tv-home-closing"><div><p class="tv-home-eyebrow">{{ 'JESZCZE WIĘCEJ DO ODKRYCIA'|t }}</p><h2>{{ 'Znajdź to, czego szukasz.'|t }}</h2><p>{{ 'Szukaj po nazwie, SKU lub EAN. Porównuj produkty i filtruj po ich parametrach.'|t }}</p></div><a class="tv-home-button" href="{{ path('view.tavariva_catalog.page_1') }}">{{ 'Przejdź do katalogu'|t }} <span aria-hidden="true">↗</span></a></section>
+</div>

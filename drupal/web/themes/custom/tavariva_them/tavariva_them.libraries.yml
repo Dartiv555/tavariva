@@ -1,3 +1,11 @@
+homepage:
+  version: 1.0.0
+  css:
+    theme:
+      css/homepage.css: {}
+  dependencies:
+    - tavariva_them/storefront
+
 storefront:
   version: 1.0.0
   css:

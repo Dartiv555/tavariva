@@ -8,7 +8,7 @@ slogan: ''
 page:
   403: ''
   404: ''
-  front: /katalog
+  front: /start
 weight_select_max: 100
 default_langcode: pl
 mail_notification: null

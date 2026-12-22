@@ -28,7 +28,7 @@ final class Products {
     if (!$media->isPublished() || !$access->isAllowed() || $media->getSource()->getPluginId() !== 'image') return NULL;
     $field = $media->getSource()->getSourceFieldDefinition(MediaType::load($media->bundle()))->getName();
     $file = $media->get($field)->entity;
-    if (!$file || !str_starts_with($file->getFileUri(), 'public://')) return NULL;
+    if (!$file || !str_starts_with($file->getFileUri(), 'public://') || !is_file($file->getFileUri())) return NULL;
     $cache->addCacheableDependency($file);
     $style = ImageStyle::load('tv_promotion');
     if ($style) $cache->addCacheableDependency($style);

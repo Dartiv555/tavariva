@@ -3,7 +3,7 @@ type: module
 description: Edytowalny slider produktowy i promocje w menu katalogu.
 package: Tavariva
 core_version_requirement: ^11.2
-version: 1.0.0
+version: 1.1.0
 dependencies:
   - hs_slider:hs_slider
   - tv_menu:tv_menu

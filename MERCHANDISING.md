@@ -20,3 +20,15 @@ Instalacja: `drush en tv_merchandising -y`, następnie `drush php:script scripts
 Zweryfikowano na lokalnym Drupal 11.5. Moduł nie został dodany do laboratorium Drupal 12, ponieważ zależności slidera i Commerce nie mają tu zweryfikowanego wsparcia tej wersji.
 
 Testy: `scripts/check-merchandising.php` (publikacja, dostępność, wybór działu, domyślne pola, tagi cache, pochodne zdjęć) oraz `scripts/check-merchandising.cjs` (desktop, mobile, przewijanie, linki, menu i panel). Opcja `--save-test-block` wymaga wcześniej utworzonego wyłączonego bloku `tv_merchandising_test`; używa wyłącznie jego konfiguracji, po teście należy go usunąć.
+# Strona startowa
+
+Dedykowana strona `/start` zastępuje katalog jako stronę główną. Katalog,
+filtry i wybór liczby wyników pozostają pod `/katalog`. Przełączenie wykonuje
+`scripts/configure-frontpage.php`, zachowując pozostałe ustawienia witryny.
+
+Na stronie startowej są baner z rzeczywistym produktem, sześć kategorii z
+opublikowanym asortymentem, do ośmiu dostępnych produktów i przewodnik po filtracji.
+Dobór korzysta z ograniczonej puli kandydatów oraz publicznych zdjęć, aktualnych
+cen i natywnego stanu Commerce Stock. Nie używa kosztów zakupu ani danych klientów.
+Cache ma maksymalny czas 15 minut i tagi produktów, wariantów, mediów i kategorii.
+Oryginalne zdjęcia muszą istnieć; usunięty plik nie trafia do poleceń.

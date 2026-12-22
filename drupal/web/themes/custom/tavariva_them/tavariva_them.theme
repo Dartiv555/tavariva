@@ -59,6 +59,10 @@ function tavariva_them_preprocess_commerce_product(array &$variables): void {
 
 /** Product templates supply their own title. */
 function tavariva_them_preprocess_page(array &$variables): void {
+  $variables['tv_dedicated_homepage'] = \Drupal::routeMatch()->getRouteName() === 'tv_merchandising.home';
+  if ($variables['tv_dedicated_homepage']) {
+    unset($variables['page']['content']['tavariva_them_title'], $variables['page']['breadcrumb']);
+  }
   $variables['tv_header_account'] = ['#lazy_builder' => ['tv_auth.header:build', []], '#create_placeholder' => TRUE];
   if (\Drupal::routeMatch()->getRouteName() === 'commerce_cart.page') { $variables['page']['content']['tv_cart_recommendations'] = \Drupal\tv_catalog\CartRecommendations::build(); }
   $variables['tv_is_checkout'] = \Drupal::routeMatch()->getRouteName() === 'commerce_checkout.form';
@@ -69,10 +73,17 @@ function tavariva_them_preprocess_page(array &$variables): void {
   $settings = \Drupal::config('tv_support.settings');
   $variables['tv_footer_seller'] = $settings->get('seller_name');
   $variables['tv_footer_nip'] = $settings->get('nip');
-  $cache = (new CacheableMetadata())->addCacheTags(['config:tv_support.settings', 'taxonomy_term_list:tv_categories'])->addCacheContexts(['user.permissions', 'languages:language_interface']);
+  $cache = (new CacheableMetadata())->addCacheTags(['config:tv_support.settings', 'taxonomy_term_list:tv_categories', 'config:system.menu.tv-catalog'])->addCacheContexts(['user.permissions', 'languages:language_interface']);
   $variables['tv_footer_categories'] = [];
   $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
-  $ids = $storage->getQuery()->accessCheck(TRUE)->condition('vid', 'tv_categories')->condition('parent.target_id', 0)->sort('weight')->sort('name')->range(0, 5)->execute();
+  $roots = [];
+  foreach (\Drupal::entityTypeManager()->getStorage('menu_link_content')->loadByProperties(['menu_name' => 'tv-catalog', 'enabled' => TRUE]) as $link) {
+    if (!$link->getParentId() && preg_match('~^internal:/kategoria/(\d+)$~D', $link->get('link')->uri, $match)) {
+      $roots[] = (int) $match[1];
+      $cache->addCacheableDependency($link);
+    }
+  }
+  $ids = $storage->getQuery()->accessCheck(TRUE)->condition('vid', 'tv_categories')->condition('parent.target_id', 0)->condition('tid', $roots ?: [0], 'IN')->sort('weight')->sort('name')->range(0, 5)->execute();
   foreach ($storage->loadMultiple($ids) as $term) {
     $access = $term->access('view', NULL, TRUE);
     $cache->addCacheableDependency($term)->addCacheableDependency($access);

@@ -89,7 +89,7 @@ if ($legacyMenu = Block::load('tavariva_them_menu')) {
 }
 \Drupal\tv_catalog\StorefrontSetup::install();
 \Drupal::configFactory()->getEditable('system.theme')->set('default', 'tavariva_them')->set('admin', 'tavariva_admin')->save();
-\Drupal::configFactory()->getEditable('system.site')->set('name', 'Tavariva')->set('default_langcode', 'pl')->set('page.front', '/katalog')->save();
+\Drupal::configFactory()->getEditable('system.site')->set('name', 'Tavariva')->set('default_langcode', 'pl')->set('page.front', \Drupal::moduleHandler()->moduleExists('tv_merchandising') ? '/start' : '/katalog')->save();
 \Drupal::configFactory()->getEditable('system.date')->set('timezone.default', 'Europe/Warsaw')->set('country.default', 'PL')->save();
 foreach (['anonymous', 'authenticated'] as $roleId) {
   $role = \Drupal\user\Entity\Role::load($roleId);

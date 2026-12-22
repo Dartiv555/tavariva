@@ -2,5 +2,8 @@
 
 /** Implements hook_theme(). */
 function tv_merchandising_theme() {
-  return ['tv_product_promotion' => ['variables' => ['product' => NULL, 'heading' => 'Polecamy w tym dziale']]];
+  return [
+    'tv_product_promotion' => ['variables' => ['product' => NULL, 'heading' => 'Polecamy w tym dziale']],
+    'tv_storefront_home' => ['variables' => ['hero' => NULL, 'categories' => [], 'products' => []]],
+  ];
 }
