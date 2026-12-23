@@ -11,13 +11,14 @@ final class SettingsForm extends ConfigFormBase {
   protected function getEditableConfigNames(): array { return ['tv_support.settings', 'tv_support.pages']; }
   public function buildForm(array $form, FormStateInterface $form_state): array {
     $settings = $this->config('tv_support.settings');
+    $form['shared_help'] = ['#type' => 'html_tag', '#tag' => 'p', '#value' => $this->t('Te dane są wyświetlane automatycznie nad regulaminem i innymi stronami informacyjnymi. Zapis aktualizuje je we wszystkich dokumentach. Treść poszczególnych stron edytujesz przez odnośniki poniżej.')];
     foreach (['seller_name' => 'Nazwa sprzedawcy', 'nip' => 'NIP', 'regon' => 'REGON', 'address' => 'Adres sprzedawcy', 'returns_address' => 'Adres zwrotów', 'email' => 'E-mail obsługi klienta', 'phone' => 'Telefon'] as $key => $label) {
       $form[$key] = ['#type' => str_contains($key, 'address') ? 'textarea' : ($key === 'email' ? 'email' : 'textfield'), '#title' => $label, '#default_value' => $form_state->getValue($key) ?? $settings->get($key), '#required' => in_array($key, ['seller_name', 'nip']), '#maxlength' => 500];
     }
     $form['lookup'] = ['#type' => 'submit', '#value' => 'Pobierz dane firmy po NIP z rejestru MF', '#submit' => ['::lookup'], '#limit_validation_errors' => [['nip']]];
     $form['lookup_gus'] = ['#type' => 'submit', '#value' => 'Pobierz dane z GUS po NIP', '#submit' => ['::lookup'], '#limit_validation_errors' => [['nip']], '#disabled' => !\Drupal\Core\Site\Settings::get('tv_gus_api_key') || !extension_loaded('soap')];
     $form['lookup_help'] = ['#markup' => '<p>Pobranie uzupełnia formularz; zapisz dopiero po sprawdzeniu danych. To oficjalny wykaz MF, nie GUS. Bezpośrednie API GUS BIR wymaga indywidualnego klucza. <a href="https://api.stat.gov.pl/Home/RegonApi" target="_blank" rel="noopener noreferrer">Dostęp do GUS BIR</a>. Nie kopiujemy automatycznie adresu do zwrotów ani e-maila z rejestrów.</p>'];
-    $form['documents_approved'] = ['#type' => 'checkbox', '#title' => 'Dane, dokumenty i zasady sklepu zostały zweryfikowane i zatwierdzone do publikacji', '#default_value' => $settings->get('documents_approved')];
+    $form['documents_approved'] = ['#type' => 'checkbox', '#title' => 'Dane, dokumenty i zasady sklepu zostały zweryfikowane i zatwierdzone do publikacji', '#default_value' => $settings->get('documents_approved'), '#description' => $this->t('Zaznaczenie i zapisanie usuwa komunikat „Wersja robocza do testów” ze wszystkich stron informacyjnych. Nie zmienia publikacji samych stron.')];
     $form['pages'] = ['#type' => 'details', '#title' => 'Treści dokumentów i informacji', '#tree' => TRUE];
     foreach ($this->config('tv_support.pages')->get('pages') ?? [] as $id => $page) {
       if (\Drupal::moduleHandler()->moduleExists('tv_content')) {

@@ -1,6 +1,17 @@
 <?php
 use Drupal\Core\Menu\MenuTreeParameters;
 
+/** Explain shared document fields in the native content editing form. */
+function tv_content_form_node_form_alter(array &$form, \Drupal\Core\Form\FormStateInterface $form_state): void {
+  $node = $form_state->getFormObject()->getEntity();
+  if ($node->bundle() !== 'tv_information') return;
+  $form['tv_document_settings'] = [
+    '#type' => 'details', '#title' => t('Dane sprzedawcy i status dokumentów'), '#open' => TRUE, '#weight' => -50,
+    'help' => ['#type' => 'html_tag', '#tag' => 'p', '#value' => t('Dane firmy oraz komunikat „Wersja robocza do testów” są dodawane automatycznie nad treścią. Edytujesz je we wspólnych ustawieniach sprzedawcy i dokumentów. Poniżej edytujesz treść tej strony.')],
+    'edit' => \Drupal\tv_support\SellerDetails::editLink(),
+  ];
+}
+
 function tv_content_preprocess_paragraph(array &$variables): void {
   if ($variables['paragraph']->bundle() !== 'tv_image_text') return;
   $variables['tv_image_side'] = $variables['paragraph']->get('field_image_side')->value ?: 'left';
@@ -16,12 +27,10 @@ function tv_content_preprocess_page(array &$variables): void {
 }
 function tv_content_node_view_alter(array &$build, $node, $display): void {
   if ($node->bundle() !== 'tv_information' || ($build['#view_mode'] ?? '') === 'teaser') return;
-  $settings = \Drupal::config('tv_support.settings');
-  \Drupal\Core\Cache\CacheableMetadata::createFromRenderArray($build)->addCacheableDependency($settings)->applyTo($build);
+  $seller = \Drupal\tv_support\SellerDetails::build();
+  \Drupal\Core\Cache\CacheableMetadata::createFromRenderArray($build)->merge(\Drupal\Core\Cache\CacheableMetadata::createFromRenderArray($seller))->applyTo($build);
   $build['#attached']['library'][] = 'tv_content/sections';
-  if (!$settings->get('documents_approved')) $build['tv_draft'] = ['#type' => 'html_tag', '#tag' => 'p', '#attributes' => ['class' => ['tv-draft-notice']], '#value' => t('Wersja robocza do testów. Dokument wymaga uzupełnienia i zatwierdzenia przed rozpoczęciem sprzedaży.'), '#weight' => -30];
-  $details = array_filter([$settings->get('seller_name'), 'NIP: ' . $settings->get('nip'), $settings->get('address') ?: 'Adres sprzedawcy: do uzupełnienia', $settings->get('email') ? 'Kontakt: ' . $settings->get('email') : 'E-mail kontaktowy: do uzupełnienia', $settings->get('returns_address') ? 'Adres zwrotów: ' . $settings->get('returns_address') : 'Adres zwrotów: do uzupełnienia']);
-  $build['tv_seller'] = ['#type' => 'html_tag', '#tag' => 'p', '#attributes' => ['class' => ['tv-seller-details']], '#value' => nl2br(\Drupal\Component\Utility\Html::escape(implode("\n", $details))), '#weight' => -20];
+  foreach (['tv_seller_edit', 'tv_draft', 'tv_seller'] as $key) if (isset($seller[$key])) $build[$key] = $seller[$key];
   foreach (\Drupal::state()->get('tv_content.pages', []) as $key => $id) {
     if ((int) $id !== (int) $node->id()) continue;
     if ($key === 'cookies') $build['tv_preferences'] = ['#type' => 'html_tag', '#tag' => 'button', '#value' => t('Zmień ustawienia cookies'), '#attributes' => ['type' => 'button', 'data-tv-consent-settings' => '', 'class' => ['tv-service-link']], '#weight' => 20];

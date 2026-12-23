@@ -30,11 +30,7 @@ final class InformationController extends ControllerBase {
     if (!$data) { throw new NotFoundHttpException(); }
     $seller = $this->config('tv_support.settings');
     $build = ['#attributes' => ['class' => ['tv-information']], '#type' => 'container', '#cache' => ['tags' => ['config:tv_support.pages', 'config:tv_support.settings']]];
-    if (!$seller->get('documents_approved')) {
-      $build['draft'] = ['#type' => 'html_tag', '#tag' => 'p', '#attributes' => ['class' => ['tv-draft-notice']], '#value' => $this->t('Wersja robocza do testów. Dokument wymaga uzupełnienia i zatwierdzenia przed rozpoczęciem sprzedaży.')];
-    }
-    $details = implode("\n", array_filter([$seller->get('seller_name'), 'NIP: ' . $seller->get('nip'), $seller->get('address') ?: 'Adres sprzedawcy: do uzupełnienia', $seller->get('email') ? 'Kontakt: ' . $seller->get('email') : 'E-mail kontaktowy: do uzupełnienia', $seller->get('phone') ? 'Telefon: ' . $seller->get('phone') : '', $seller->get('returns_address') ? 'Adres zwrotów: ' . $seller->get('returns_address') : 'Adres zwrotów: do uzupełnienia']));
-    $build['seller'] = ['#type' => 'html_tag', '#tag' => 'p', '#attributes' => ['class' => ['tv-seller-details']], '#value' => nl2br(\Drupal\Component\Utility\Html::escape($details))];
+    $build['seller_panel'] = \Drupal\tv_support\SellerDetails::build() + ['#weight' => -20];
     $build['body'] = ['#type' => 'processed_text', '#text' => $data['body'], '#format' => 'basic_html'];
     if (in_array($page, ['zwroty-i-reklamacje', 'regulamin'])) {
       $build['withdrawal'] = ['#type' => 'link', '#title' => 'Otwórz formularz odstąpienia od umowy', '#url' => Url::fromRoute('tv_support.withdrawal'), '#attributes' => ['class' => ['tv-service-link']]];
