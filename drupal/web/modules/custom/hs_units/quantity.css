@@ -8,7 +8,7 @@
   max-width: 100%;
 }
 .hs-quantity > label { grid-column: 1 / -1; margin: 0; }
-.hs-quantity > input[type=number] {
+.hs-quantity.form-item > input[type=number] {
   grid-column: 1;
   grid-row: 2;
   box-sizing: border-box;
