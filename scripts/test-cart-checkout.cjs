@@ -68,6 +68,8 @@ try {
     assert((await page.locator('.tv-cart-item__title').allInnerTexts()).some(t=>t.replace(/\s+/g,' ').trim()===recommendedTitle.replace(/\s+/g,' ').trim()),'Selected recommendation appears in cart');
     assert.equal(await page.locator('.tv-cart-recommendations').getAttribute('data-cart-id'),String(checkoutId),'Recommendation keeps same cart ID');
     await page.getByRole('button',{name:'Przejdź do zamówienia',exact:true}).click();await page.waitForLoadState('networkidle');
+    const guestAgain=page.getByRole('button',{name:'Kontynuuj bez konta',exact:true});
+    if(await guestAgain.count()){await guestAgain.click();await page.waitForLoadState('networkidle');}
     assert.equal(await page.locator('.tv-checkout-summary__items li').count(),2,'Checkout includes the added recommendation');
     await page.goto(base+'/cart',{waitUntil:'networkidle',timeout:60000});
   }
