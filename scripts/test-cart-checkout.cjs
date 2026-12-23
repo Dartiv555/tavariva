@@ -47,7 +47,7 @@ try {
   fs.writeFileSync('.local/checkout-test-'+i+'.html',await page.content());
   assert.equal(await page.locator('.tv-checkout-summary__items li').count(),1,'Checkout summary uses exact current cart');
   assert((await page.locator('.tv-checkout-summary__details').innerText()).includes('2'),'Updated quantity in checkout');
-  assert((await page.locator('.tv-checkout-summary__name').innerText()).replace(/\\s+/g,' ').includes(title.replace(/\\s+/g,' ')),'Checkout contains current cart product');
+  assert((await page.locator('.tv-checkout-summary__name').innerText()).replace(/\s+/g,' ').includes(title.replace(/\s+/g,' ')),'Checkout contains current cart product');
   assert(!(await page.locator('body').innerText()).includes('unexpected error'),'No fatal checkout');
   assert(!(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)),'Checkout fits viewport');
   await page.screenshot({path:'.local/checkout-fixed-'+i+'.png',fullPage:true});
@@ -57,8 +57,13 @@ try {
   const recommendedAdd=page.locator('.tv-cart-recommendation__add input[type=submit]').first();
   if(i===0 && await recommendedAdd.count()) {
     const recommendedTitle=await page.locator('.tv-cart-recommendation').first().locator('.tv-product-card h2, .tv-product-card h3').first().innerText();
+    console.log(JSON.stringify({quickAddForm:await recommendedAdd.evaluate(e=>({action:e.form.action,id:e.form.id,quantity:e.form.querySelector('input[type=number]')?.value}))}));
     await recommendedAdd.click();await page.waitForLoadState('networkidle');
+    fs.writeFileSync('.local/cart-recommendation-post.html',await page.content());
+    console.log(JSON.stringify({postUrl:page.url(),postMessages:await page.locator('[role=alert], .messages, .form-item--error-message').allInnerTexts()}));
     await page.goto(base+'/cart',{waitUntil:'networkidle',timeout:60000});
+    fs.writeFileSync('.local/cart-after-recommendation.html',await page.content());
+    console.log(JSON.stringify({afterRecommendation:await page.locator('[role=alert], .messages').allInnerTexts()}));
     assert.equal(await page.locator('.tv-cart-item').count(),2,'Recommendation adds to the same current cart');
     assert((await page.locator('.tv-cart-item__title').allInnerTexts()).some(t=>t.replace(/\s+/g,' ').trim()===recommendedTitle.replace(/\s+/g,' ').trim()),'Selected recommendation appears in cart');
     assert.equal(await page.locator('.tv-cart-recommendations').getAttribute('data-cart-id'),String(checkoutId),'Recommendation keeps same cart ID');

@@ -61,7 +61,7 @@ final class CartRecommendations {
       $card['product']['#tv_matching_variation'] = $variation->id();
       // Only offer quick add when there is a single unambiguous enabled variant.
       if (count($enabled) === 1) {
-        $card['form'] = ['#lazy_builder' => ['commerce_product.lazy_builders:addToCartForm', [$product->id(), 'tv_card', TRUE, $product->language()->getId()]], '#create_placeholder' => TRUE];
+        $card['form'] = ['#lazy_builder' => [CartRecommendationForm::class . '::build', [$product->id(), $product->language()->getId()]], '#create_placeholder' => TRUE];
       }
       $cards[] = $card;
       if (count($cards) >= $limit) { break; }
