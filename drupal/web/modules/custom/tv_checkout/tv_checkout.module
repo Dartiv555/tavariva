@@ -3,6 +3,15 @@
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\tv_checkout\CheckoutExperience;
 
+/** Polish actions retain the native Commerce validation and submit handlers. */
+function tv_checkout_form_views_form_commerce_cart_form_default_alter(array &$form, FormStateInterface $form_state): void {
+  $form['#attributes']['class'][] = 'tv-cart-form';
+  $form['#attached']['library'][] = 'tavariva_them/cart';
+  if (isset($form['actions']['submit'])) $form['actions']['submit']['#value'] = t('Przelicz koszyk');
+  if (isset($form['actions']['checkout'])) $form['actions']['checkout']['#value'] = t('Przejdź do zamówienia');
+  $form['tv_continue'] = ['#type' => 'link', '#title' => t('Kontynuuj zakupy'), '#url' => \Drupal\Core\Url::fromRoute('view.tavariva_catalog.page_1'), '#weight' => 99, '#attributes' => ['class' => ['tv-cart-continue']]];
+}
+
 /** Implements hook_form_BASE_FORM_ID_alter(). */
 function tv_checkout_form_commerce_checkout_flow_alter(array &$form, FormStateInterface $form_state): void {
   $form = CheckoutExperience::alterForm($form, $form_state);

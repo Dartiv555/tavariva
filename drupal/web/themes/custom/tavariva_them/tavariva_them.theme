@@ -3,6 +3,21 @@
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Url;
 
+/** Localized cart title, independent of the installed translation catalogue. */
+function tavariva_them_preprocess_page_title(array &$variables): void {
+  if (\Drupal::routeMatch()->getRouteName() === 'commerce_cart.page') $variables['title'] = t('Twój koszyk');
+}
+
+/** Preserve column labels when the native cart table becomes mobile cards. */
+function tavariva_them_preprocess_views_view_table(array &$variables): void {
+  if ($variables['view']->id() !== 'commerce_cart_form') return;
+  foreach ($variables['rows'] as &$row) {
+    foreach ($row['columns'] as $key => &$column) {
+      $column['attributes']->setAttribute('data-label', strip_tags((string) ($variables['header'][$key]['content'] ?? '')));
+    }
+  }
+}
+
 /** Keep the checkout footer at the bottom of short pages. */
 function tavariva_them_preprocess_html(array &$variables): void {
   if (\Drupal::routeMatch()->getRouteName() === 'commerce_checkout.form') { $variables['attributes']['class'][] = 'tv-checkout-body'; }
@@ -64,7 +79,10 @@ function tavariva_them_preprocess_page(array &$variables): void {
     unset($variables['page']['content']['tavariva_them_title'], $variables['page']['breadcrumb']);
   }
   $variables['tv_header_account'] = ['#lazy_builder' => ['tv_auth.header:build', []], '#create_placeholder' => TRUE];
-  if (\Drupal::routeMatch()->getRouteName() === 'commerce_cart.page') { $variables['page']['content']['tv_cart_recommendations'] = \Drupal\tv_catalog\CartRecommendations::build(); }
+  if (\Drupal::routeMatch()->getRouteName() === 'commerce_cart.page') {
+    $variables['page']['content']['tv_cart_recommendations'] = \Drupal\tv_catalog\CartRecommendations::build();
+    $variables['#attached']['library'][] = 'tavariva_them/cart';
+  }
   $variables['tv_is_checkout'] = \Drupal::routeMatch()->getRouteName() === 'commerce_checkout.form';
   if ($variables['tv_is_checkout']) {
     unset($variables['page']['content']['tavariva_them_title'], $variables['page']['breadcrumb']);

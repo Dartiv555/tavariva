@@ -12,7 +12,7 @@ final class CartRecommendationsSettingsForm extends ConfigFormBase {
     $form['enabled'] = ['#type' => 'checkbox', '#title' => $this->t('Wyświetlaj polecane produkty w koszyku'), '#default_value' => $config->get('enabled') ?? TRUE];
     $form['heading'] = ['#type' => 'textfield', '#title' => $this->t('Nagłówek sekcji'), '#default_value' => $config->get('heading') ?: 'Dobierz do zamówienia', '#required' => TRUE, '#maxlength' => 100];
     $form['limit'] = ['#type' => 'select', '#title' => $this->t('Maksymalna liczba propozycji'), '#options' => array_combine(range(2, 6), range(2, 6)), '#default_value' => $config->get('limit') ?: 4];
-    $form['fallback'] = ['#type' => 'checkbox', '#title' => $this->t('Uzupełniaj propozycje innymi dostępnymi produktami'), '#default_value' => $config->get('fallback') ?? TRUE, '#description' => $this->t('Najpierw wybierane są produkty z pola „Powiązane produkty”, następnie z tych samych kategorii. Ta opcja pozwala uzupełnić listę innymi produktami dostępnymi w sklepie.')];
+    $form['fallback'] = ['#type' => 'checkbox', '#title' => $this->t('Uzupełniaj propozycje produktami z tych samych szczegółowych kategorii'), '#default_value' => $config->get('fallback') ?? TRUE, '#description' => $this->t('Najpierw wybierane są produkty z pola „Powiązane produkty”. Uzupełnienie obejmuje wyłącznie szczegółowe kategorie produktów z aktualnego koszyka, bez szerokich działów nadrzędnych.')];
     $form['help'] = ['#markup' => '<p>' . $this->t('Lista pomija produkty już w koszyku, nieopublikowane i bez dodatniego stanu magazynowego. Polecenia wynikają z konfiguracji katalogu, nie ze statystyk wspólnych zakupów klientów.') . '</p>'];
     return parent::buildForm($form, $form_state);
   }

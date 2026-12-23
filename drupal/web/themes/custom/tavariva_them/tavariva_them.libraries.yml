@@ -1,3 +1,11 @@
+cart:
+  version: 1.0.0
+  css:
+    theme:
+      css/cart.css: {}
+  dependencies:
+    - tavariva_them/products
+
 homepage:
   version: 1.1.0
   css:
@@ -40,6 +48,7 @@ checkout:
     - core/drupal
     - core/once
 cart_recommendations:
+  version: 1.1.0
   css:
     theme:
       css/cart-recommendations.css: {}

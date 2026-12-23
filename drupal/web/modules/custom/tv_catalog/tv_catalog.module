@@ -33,7 +33,8 @@ function tv_catalog_theme(): array {
   return [
     'tv_media_gallery' => ['variables' => ['photos' => [], 'gallery_id' => '']],
     'tv_documents' => ['variables' => ['documents' => []]],
-    'tv_cart_recommendations' => ['variables' => ['cards' => [], 'heading' => NULL]],
+    'tv_cart_recommendations' => ['variables' => ['cards' => [], 'heading' => NULL, 'cart_id' => NULL]],
+    'tv_cart_item' => ['variables' => ['title' => '', 'url' => NULL, 'sku' => '', 'variant' => '', 'image' => []]],
     'tv_product_editor_form' => ['render element' => 'form'],
   ];
 }
