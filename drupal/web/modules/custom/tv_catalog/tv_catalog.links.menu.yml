@@ -1,3 +1,21 @@
+tv_catalog.product_fields:
+  title: 'Pola produktów'
+  description: 'Dodawaj i konfiguruj pola wspólne dla produktu.'
+  route_name: entity.commerce_product.field_ui_fields
+  route_parameters:
+    commerce_product_type: default
+  parent: commerce_product.configuration
+  weight: 0
+
+tv_catalog.variation_fields:
+  title: 'Pola wariantów'
+  description: 'Dodawaj i konfiguruj pola poszczególnych wariantów.'
+  route_name: entity.commerce_product_variation.field_ui_fields
+  route_parameters:
+    commerce_product_variation_type: default
+  parent: commerce_product.configuration
+  weight: 1
+
 tv_catalog.category_update:
   title: 'Aktualizuj dane kategorii'
   description: 'Podgląd i aktualizacja kategorii, opisów, menu i brakujących adresów.'

@@ -94,9 +94,45 @@ final class ProductEditor {
       self::secondaryGroup($form, 'tv_legacy_specs', t('Dotychczasowa tabela specyfikacji'), 'tv_technical', ['field_specifications'], 90);
       self::variants($form, $entity);
     }
+    self::additionalFields($form, $entity);
+    self::fieldSettings($form, $entity, $variant);
     if (isset($form['actions']['submit'])) { $form['actions']['submit']['#value'] = $variant ? t('Zapisz wariant') : t('Zapisz produkt'); }
     if (isset($form['actions']['submit_continue'])) { $form['actions']['submit_continue']['#value'] = t('Zapisz i dodaj warianty'); }
     if (isset($form['actions'])) { $form['actions']['#attributes']['class'][] = 'tv-editor-actions'; }
+  }
+
+  /** Group new configurable widgets without changing field access or paths. */
+  private static function additionalFields(array &$form, $entity): void {
+    $fields = [];
+    foreach ($entity->getFieldDefinitions() as $name => $definition) {
+      if ($definition instanceof \Drupal\field\FieldConfigInterface && isset($form[$name]) && empty($form[$name]['#group']) && ($form[$name]['#access'] ?? TRUE) !== FALSE) $fields[] = $name;
+    }
+    if (!$fields) return;
+    $form['tv_additional'] = ['#type' => 'details', '#title' => t('Dodatkowe pola'), '#group' => 'tv_editor_tabs', '#open' => TRUE, '#weight' => 80, '#attributes' => ['class' => ['tv-editor-section']]];
+    foreach ($fields as $name) $form[$name]['#group'] = 'tv_additional';
+  }
+
+  /** Link to native Field UI configuration using its own access checks. */
+  private static function fieldSettings(array &$form, $entity, bool $variant): void {
+    if (!\Drupal::moduleHandler()->moduleExists('field_ui')) return;
+    $type = $entity->getEntityTypeId();
+    $bundleType = $entity->getEntityType()->getBundleEntityType();
+    $productBundle = $variant ? ($entity->getProduct()?->bundle() ?? 'default') : $entity->bundle();
+    $links = [
+      'product' => [t('Pola produktu'), 'entity.commerce_product.field_ui_fields', ['commerce_product_type' => $productBundle]],
+      'variation' => [t('Pola wariantu'), 'entity.commerce_product_variation.field_ui_fields', ['commerce_product_variation_type' => $variant ? $entity->bundle() : 'default']],
+      'form' => [t('Układ formularza edycji'), 'entity.entity_form_display.' . $type . '.default', [$bundleType => $entity->bundle()]],
+      'display' => [t('Wyświetlanie pól na stronie'), 'entity.entity_view_display.' . $type . '.default', [$bundleType => $entity->bundle()]],
+    ];
+    $section = ['#type' => 'details', '#title' => t('Własne pola i układ'), '#group' => 'tv_editor_sidebar', '#open' => TRUE, '#weight' => 60];
+    $visible = FALSE;
+    foreach ($links as $key => [$title, $route, $parameters]) {
+      $url = Url::fromRoute($route, $parameters);
+      if (!$url->access()) continue;
+      $section[$key] = ['#type' => 'link', '#title' => $title, '#url' => $url, '#prefix' => '<p>', '#suffix' => '</p>'];
+      $visible = TRUE;
+    }
+    if ($visible) $form['tv_editor_field_settings'] = $section;
   }
 
   private static function secondaryGroup(array &$form, string $name, $label, string $parent, array $fields, int $weight): void {

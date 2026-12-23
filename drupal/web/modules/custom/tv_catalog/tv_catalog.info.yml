@@ -11,6 +11,7 @@ dependencies:
   - drupal:ckeditor5
   - drupal:image
   - drupal:views
+  - drupal:field_ui
   - drupal:taxonomy
   - drupal:options
   - drupal:text

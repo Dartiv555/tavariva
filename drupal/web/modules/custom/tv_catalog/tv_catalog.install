@@ -27,3 +27,8 @@ function tv_catalog_update_19002(): void {
     \Drupal\tv_catalog\CatalogPagerSetup::install();
   }
 }
+
+/** Restore the native field configuration screens on minimal-profile sites. */
+function tv_catalog_update_19003(): void {
+  \Drupal::service('module_installer')->install(['field_ui']);
+}
