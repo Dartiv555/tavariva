@@ -24,7 +24,7 @@
         const options = { signal: controller.signal };
         const instance = ++instanceCount;
         const initial = sections.findIndex((section) => section.hasAttribute('data-tv-active'));
-        let active = initial < 0 ? Math.max(0, sections.findIndex((section) => section.dataset.tvKey === 'Headphones')) : initial;
+        let active = initial < 0 ? 0 : initial;
         let hoverTimer;
         let hoverOpened = false;
         menu.classList.add('tv-menu--enhanced');

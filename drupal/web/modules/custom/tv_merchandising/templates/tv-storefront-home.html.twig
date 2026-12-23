@@ -24,6 +24,13 @@
     <a href="{{ path('tv_support.contact') }}"><span class="tv-home-benefits__icon" aria-hidden="true">↗</span><p><strong>{{ 'Masz pytanie?'|t }}</strong><span>{{ 'Napisz do obsługi sklepu'|t }}</span></p></a>
   </div>
 
+  {% if offers %}
+  <section class="tv-home-section" aria-labelledby="tv-home-offers-title">
+    <div class="tv-home-section__heading"><div><p class="tv-home-eyebrow">{{ 'KILKA POTRZEB. KONKRETNE PROPOZYCJE.'|t }}</p><h2 id="tv-home-offers-title">{{ 'Znajdź coś dla swojego domu.'|t }}</h2></div><a class="tv-home-text-link" href="{{ path('view.tavariva_catalog.page_1') }}">{{ 'Zobacz całą ofertę'|t }} <span aria-hidden="true">↗</span></a></div>
+    <div class="tv-home-offers">{% for offer in offers %}<a class="tv-home-offer tv-home-offer--{{ offer.key }}" href="{{ offer.product.url }}"><div class="tv-home-offer__copy"><span class="tv-home-offer__label">{{ offer.label }}</span><h3>{{ offer.title }}</h3><p>{{ offer.description }}</p><small>{{ offer.product.title }}</small><strong>{{ offer.product.price }}</strong><span class="tv-home-offer__cta">{{ 'Zobacz propozycję'|t }} <b aria-hidden="true">↗</b></span></div><div class="tv-home-offer__image"><img src="{{ offer.product.image }}" alt="{{ offer.product.title }}" width="240" height="280" loading="lazy" decoding="async"></div></a>{% endfor %}</div>
+  </section>
+  {% endif %}
+
   {% if categories %}
   <section class="tv-home-section" id="tv-home-categories" aria-labelledby="tv-home-categories-title">
     <div class="tv-home-section__heading"><div><p class="tv-home-eyebrow">{{ 'ZNAJDŹ SWOJE ROZWIĄZANIE'|t }}</p><h2 id="tv-home-categories-title">{{ 'Czego potrzebuje Twój dom?'|t }}</h2></div><a class="tv-home-text-link" href="{{ path('view.tavariva_catalog.page_1') }}">{{ 'Wszystkie produkty'|t }} <span aria-hidden="true">↗</span></a></div>
@@ -35,7 +42,7 @@
 
   {% if products %}
   <section class="tv-home-section" aria-labelledby="tv-home-products-title">
-    <div class="tv-home-section__heading"><div><p class="tv-home-eyebrow">{{ 'OD DZBANKA PO CAŁĄ INSTALACJĘ'|t }}</p><h2 id="tv-home-products-title">{{ 'Dobre miejsce, żeby zacząć.'|t }}</h2></div><a class="tv-home-text-link" href="{{ path('view.tavariva_catalog.page_1') }}">{{ 'Przeglądaj katalog'|t }} <span aria-hidden="true">↗</span></a></div>
+    <div class="tv-home-section__heading"><div><p class="tv-home-eyebrow">{{ 'WYBRANE Z RÓŻNYCH KATEGORII'|t }}</p><h2 id="tv-home-products-title">{{ 'Różne potrzeby. Różne rozwiązania.'|t }}</h2></div><a class="tv-home-text-link" href="{{ path('view.tavariva_catalog.page_1') }}">{{ 'Przeglądaj katalog'|t }} <span aria-hidden="true">↗</span></a></div>
     <div class="tv-home-products">{% for product in products %}<article class="tv-home-product"><a class="tv-home-product__image" href="{{ product.url }}"><span>{{ 'Dostępny'|t }}</span><img src="{{ product.image }}" alt="{{ product.title }}" width="320" height="280" loading="lazy" decoding="async"></a><div class="tv-home-product__body"><small>{{ product.category }}</small><h3><a href="{{ product.url }}">{{ product.title }}</a></h3><div class="tv-home-product__bottom"><strong>{{ product.price }}</strong><a href="{{ product.url }}" aria-label="{{ 'Zobacz produkt:'|t }} {{ product.title }}">{{ 'Zobacz'|t }} <span aria-hidden="true">↗</span></a></div></div></article>{% endfor %}</div>
   </section>
   {% endif %}

@@ -32,3 +32,8 @@ Dobór korzysta z ograniczonej puli kandydatów oraz publicznych zdjęć, aktual
 cen i natywnego stanu Commerce Stock. Nie używa kosztów zakupu ani danych klientów.
 Cache ma maksymalny czas 15 minut i tagi produktów, wariantów, mediów i kategorii.
 Oryginalne zdjęcia muszą istnieć; usunięty plik nie trafia do poleceń.
+
+Oferta na głównej wybiera najwyżej jeden produkt z danej kategorii. Oprócz
+sześciu kafelków kategorii pokazuje trzy propozycje tematyczne i przekrój
+asortymentu, obejmujący również UV oraz narzędzia serwisowe. Banery pokazują
+cenę konkretnego dostępnego modelu; ich link otwiera właśnie ten wariant.

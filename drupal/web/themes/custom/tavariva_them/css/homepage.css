@@ -42,6 +42,22 @@
 .tv-home-benefits p span { margin-top: .2rem; font-size: .72rem; color: #45536b; }
 .tv-home-benefits__icon { display: grid; place-items: center; flex: 0 0 2.5rem; height: 2.5rem; border-radius: 50%; color: #fff; background: #0d3157; font-size: 1.1rem; }
 .tv-home-section { margin-block: 3.5rem; }
+.tv-home-offers { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.tv-home-offer { display: grid; grid-template-columns: 1.15fr .85fr; min-width: 0; overflow: hidden; border: 1px solid #b8c5d5; border-top: 4px solid #075ac8; border-radius: .9rem; background: #fff; color: #081a33; }
+.tv-home-offer:nth-child(2) { border-top-color: #ffbd2e; }
+.tv-home-offer:nth-child(3) { border-top-color: #071d38; }
+.tv-home-offer:hover { border-color: #075ac8; box-shadow: 0 6px 20px #071d3810; }
+.tv-home-offer__copy { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; padding: 1.3rem 0 1.3rem 1.3rem; }
+.tv-home-offer__label { color: #0754a4; font-size: .64rem; font-weight: 850; text-transform: uppercase; letter-spacing: .07em; }
+.tv-home-offer h3 { margin: .65rem 0; font-size: 1.25rem; line-height: 1.25; }
+.tv-home-offer p { margin: 0 0 1rem; color: #45536b; font-size: .74rem; line-height: 1.7; }
+.tv-home-offer small { margin-top: auto; font-size: .65rem; color: #45536b; }
+.tv-home-offer strong { display: block; margin-top: .4rem; font-size: 1.2rem; }
+.tv-home-offer__cta { display: flex; align-items: center; gap: .75rem; margin-top: .75rem; color: #0754a4; font-size: .75rem; font-weight: 800; }
+.tv-home-offer__image { display: flex; align-items: center; padding: .8rem; min-width: 0; }
+.tv-home-offer__image img { width: 100%; height: 13rem; object-fit: contain; }
+@media(max-width:70rem) { .tv-home-offers { grid-template-columns: 1fr; } .tv-home-offer { grid-template-columns: minmax(0,1fr) 12rem; } .tv-home-offer__image img { height: 11rem; } }
+@media(max-width:36rem) { .tv-home-offer { grid-template-columns: minmax(0,1fr) 8rem; } .tv-home-offer h3 { font-size: 1.15rem; } .tv-home-offer__image { padding: .5rem; } }
 .tv-home-section__heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.5rem; }
 .tv-home-section h2, .tv-home-guide h2, .tv-home-closing h2 { margin: 0; font-size: clamp(1.6rem,2.4vw,2rem); letter-spacing: -.035em; line-height: 1.2; }
 .tv-home-categories { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .85rem; }

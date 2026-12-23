@@ -54,3 +54,11 @@ Zmienia się wyłącznie aktywność odnośników menu `tv-catalog`; strony kate
 i produkty pozostają w bazie. Dotychczasowe stany odnośników są zapisywane
 w `private://menu-backups`. Wcześniej ręcznie wyłączone odnośniki pozostają wyłączone.
 Odnośniki można ponownie włączyć w edycji menu Katalog Tavariva.
+
+## Układ nawigacji sklepu
+
+`tv_menu/CatalogPresentation` przedstawia aktywne odnośniki jako działy:
+filtry i uzdatnianie, woda w kuchni, montaż i akcesoria, narzędzia i pomiary
+oraz filtracja w podróży. Długa lista uzdatniania jest dzielona na trzy kolumny.
+Zmienia to prezentację menu, zachowując istniejące terminy, adresy kategorii,
+przypisania produktów oraz reguły dostępu i wyłączone odnośniki.

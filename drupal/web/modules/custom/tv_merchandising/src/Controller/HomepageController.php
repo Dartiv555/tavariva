@@ -26,6 +26,11 @@ final class HomepageController extends ControllerBase {
       'Zmiękczacze wody' => ['Rozwiązania dla domu', 'zmiekczacze'],
       'Filtry mechaniczne' => ['Pierwszy etap filtracji', 'filtry'],
       'Złączki i akcesoria RO' => ['Dopracuj swoją instalację', 'akcesoria'],
+      'Sterylizatory UV' => ['Rozwiązania do instalacji', 'uv'],
+      'Narzędzia i sprzęt serwisowy' => ['Do montażu i serwisu', 'narzedzia'],
+      'Baterie i wylewki' => ['Przy Twoim zlewie', 'baterie'],
+      'Złoża filtracyjne' => ['Eksploatacja urządzeń', 'zloza'],
+      'Filtry przenośne' => ['Na wyjazd i w teren', 'podroz'],
     ];
     $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties(['vid' => 'tv_categories', 'name' => array_keys($departments)]);
     $byName = [];
@@ -40,6 +45,7 @@ final class HomepageController extends ControllerBase {
     $categories = [];
     $selected = [];
     foreach ($departments as $name => [$description, $key]) {
+      if (count($selected) >= 8) break;
       if (!isset($byName[$name])) continue;
       $term = $byName[$name];
       $ids = $this->candidates((int) $term->id());
@@ -48,13 +54,14 @@ final class HomepageController extends ControllerBase {
         if ($data = Products::data($product, $cache)) {
           $cover ??= $data;
           $data['category'] = $name;
+          $data['category_url'] = $term->toUrl();
           $selected[$product->id()] = $data;
           break;
         }
       }
-      $categories[] = ['name' => $name, 'description' => $description, 'key' => $key, 'count' => (int) $counts[$term->id()], 'url' => $term->toUrl(), 'image' => $cover['image'] ?? NULL];
+      if (count($categories) < 6) $categories[] = ['name' => $name, 'description' => $description, 'key' => $key, 'count' => (int) $counts[$term->id()], 'url' => $term->toUrl(), 'image' => $cover['image'] ?? NULL];
     }
-    // At most eight candidates per category plus sixteen fallback products.
+    // At most eight candidates per department plus sixteen fallback products.
     foreach ($storage->loadMultiple($this->candidates()) as $product) {
       if (count($selected) >= 8) break;
       if (isset($selected[$product->id()])) continue;
@@ -64,18 +71,32 @@ final class HomepageController extends ControllerBase {
           $cache->addCacheableDependency($term);
           if ($term->isPublished() && $term->access('view', new AnonymousUserSession())) {
             $data['category'] = $term->label();
+            $data['category_url'] = $term->toUrl();
             break;
           }
         }
-        $selected[$product->id()] = $data;
+        if (!in_array($data['category'], array_column($selected, 'category'), TRUE)) $selected[$product->id()] = $data;
       }
     }
     $products = array_values($selected);
+    $byCategory = array_column($products, NULL, 'category');
+    $offers = [];
+    foreach ([
+      ['Dzbanki filtrujące', 'Do Twojej kuchni', 'Mała zmiana na co dzień.', 'Sprawdź dzbanek do codziennego użytku i dobierz pasujące wkłady.', 'kitchen'],
+      ['Zmiękczacze wody', 'Dla całej instalacji', 'Pomyśl o całym domu.', 'Porównaj urządzenia i wybierz parametry odpowiednie do swojej instalacji.', 'home'],
+      ['Narzędzia i sprzęt serwisowy', 'Montaż i serwis', 'Dobrze mieć je pod ręką.', 'Zobacz narzędzia przydatne podczas montażu i obsługi instalacji.', 'tools'],
+    ] as [$category, $label, $title, $description, $key]) {
+      if (isset($byCategory[$category])) $offers[] = ['product' => $byCategory[$category], 'label' => $label, 'title' => $title, 'description' => $description, 'key' => $key];
+    }
+    if (count($offers) < 3 && isset($byCategory['Wkłady do dzbanków'])) {
+      $offers[] = ['product' => $byCategory['Wkłady do dzbanków'], 'label' => 'Wymiana i eksploatacja', 'title' => 'Czas na nowy wkład?', 'description' => 'Sprawdź zgodność z dzbankiem i wybierz wkład do swojego modelu.', 'key' => 'replacement'];
+    }
     $build = [
       '#theme' => 'tv_storefront_home',
       '#hero' => $products[0] ?? NULL,
       '#categories' => $categories,
       '#products' => $products,
+      '#offers' => $offers,
       '#attached' => ['library' => ['tavariva_them/homepage']],
     ];
     $cache->applyTo($build);

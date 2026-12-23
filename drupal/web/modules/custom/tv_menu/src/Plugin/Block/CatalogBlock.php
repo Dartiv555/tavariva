@@ -80,6 +80,8 @@ final class CatalogBlock extends BlockBase implements ContainerFactoryPluginInte
     if (empty($build['#items'])) {
       return $build;
     }
+    $nativeItems = $build['#items'];
+    $build['#items'] = \Drupal\tv_menu\CatalogPresentation::arrange($nativeItems);
 
     $shortcuts = $this->buildMenu(self::SHORTCUTS, 1);
     CacheableMetadata::createFromRenderArray($build)
@@ -91,7 +93,7 @@ final class CatalogBlock extends BlockBase implements ContainerFactoryPluginInte
     $department_shortcuts = [];
     foreach ($build['#items'] as &$item) {
       $key = $this->getKey((string) $item['title']);
-      $item['design'] = $design[$key] ?? [];
+      $item['design'] = ($item['design'] ?? []) + ($design[$key] ?? []);
       $item['has_page'] = !$item['url']->isRouted() || !in_array($item['url']->getRouteName(), ['<nolink>', '<button>'], TRUE);
       if (!empty($item['design']['imageUrl'])) {
         $item['design']['imageUrl'] = base_path() . $module_path . '/images/' . $item['design']['imageUrl'];
@@ -121,6 +123,7 @@ final class CatalogBlock extends BlockBase implements ContainerFactoryPluginInte
     }
     unset($shortcut);
     $build['#department_shortcuts'] = array_filter(array_replace(array_fill_keys(self::QUICK_DEPARTMENTS, NULL), $department_shortcuts));
+    $build['#department_shortcuts'] = \Drupal\tv_menu\CatalogPresentation::shortcuts($nativeItems) ?: $build['#department_shortcuts'];
     $build['#attached']['library'][] = 'tv_menu/navigation';
     return $build;
   }
