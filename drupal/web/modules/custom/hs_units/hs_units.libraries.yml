@@ -1,3 +1,9 @@
+quantity_style:
+  version: 1.0.0
+  css:
+    theme:
+      quantity.css: {}
+
 quantity:
   js:
     quantity.js: {}

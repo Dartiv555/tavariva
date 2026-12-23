@@ -59,10 +59,10 @@
 .tv-product__buy .form-item { margin-block: .7rem; }
 .tv-product__buy .form-item label { display: block; font-size: .75rem; font-weight: 750; margin-bottom: .35rem; }
 .tv-product__buy select { width: 100%; }
-.tv-product__buy .field--name-quantity { width: 6rem; float: left; margin-right: .75rem; }
+.tv-product__buy .field--name-quantity { width: 100%; float: none; margin-right: 0; }
 .tv-product__buy .field--name-quantity input { width: 100%; height: 2.9rem; }
-.tv-product__buy .form-actions { padding-top: 1.85rem; }
-.tv-main .tv-product__buy .commerce-order-item-add-to-cart-form .form-submit { min-height: 2.9rem; width: calc(100% - 6.75rem); background: var(--tv-brand); font-size: .85rem; }
+.tv-product__buy .form-actions { padding-top: .25rem; }
+.tv-main .tv-product__buy .commerce-order-item-add-to-cart-form .form-submit { min-height: 2.9rem; width: 100%; background: var(--tv-brand); font-size: .85rem; }
 .tv-product__buy::after { content: ''; display: table; clear: both; }
 .tv-product__codes { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin: 1.2rem 0; font-size: .72rem; color: #64748b; }
 .tv-product__codes > div { display: flex; gap: .4rem; }

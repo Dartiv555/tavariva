@@ -135,6 +135,8 @@ function hs_units_form_alter(&$form, FormStateInterface $state, $id) {
 }
 
 function hs_units_input(&$field, Rule $r) {
+  $field['#wrapper_attributes']['class'][] = 'hs-quantity';
+  $field['#attached']['library'][] = 'hs_units/quantity_style';
   $field['#type'] = 'number';
   $field['#min'] = $r->min;
   $field['#step'] = $r->step;
@@ -142,7 +144,7 @@ function hs_units_input(&$field, Rule $r) {
     $field['#max'] = $r->max;
   }
   $field['#field_suffix'] = ['#plain_text' => $r->unit];
-  $field['#description'] = ['#plain_text' => $r->hint()];
+  $field['#description'] = ['#plain_text' => 'Minimum: ' . $r->min . ' ' . $r->unit . ($r->max ? ' · Maksimum: ' . $r->max . ' ' . $r->unit : '')];
 }
 
 function hs_units_add_validate(&$form, $state) {

@@ -30,7 +30,7 @@ storefront:
     - core/drupal
     - core/once
 products:
-  version: 1.8.0
+  version: 1.8.1
   css:
     theme:
       css/products.css: {}
