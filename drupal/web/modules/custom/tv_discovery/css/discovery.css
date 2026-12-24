@@ -34,3 +34,5 @@
 .tv-comparison td { font-size: .9rem; }
 @media(max-width:40rem) { .tv-discovery-card { max-width: none; } .tv-comparison th, .tv-comparison td { min-width: 10rem; padding: .8rem; } .tv-comparison thead img { width: 140px; height: 110px; } }
 .tv-article__cover { display: block; width: 100%; max-height: 28rem; object-fit: contain; margin: 0 0 2rem; background: #eef2f6; border-radius: 1rem; }
+.breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; list-style: none; padding: 0; margin: 0 0 1.5rem; font-size: .8rem; }
+.breadcrumb li + li::before { content: '/'; margin-right: .5rem; color: #64748b; }

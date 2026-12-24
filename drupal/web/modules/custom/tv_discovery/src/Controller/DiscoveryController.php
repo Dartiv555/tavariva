@@ -41,12 +41,12 @@ final class DiscoveryController extends ControllerBase {
     $cache = (new CacheableMetadata())->addCacheTags(['commerce_product_list', 'commerce_product_variation_list', 'media_list']);
     $storage = $this->entityTypeManager()->getStorage('commerce_product');
     $query = $storage->getQuery()->accessCheck(TRUE)->condition('type', 'default')->condition('status', 1)->condition('variations.entity.status', 1)->condition('variations.entity.field_stock_quantity', 0, '>');
-    if ($section === 'nowosci') $query->condition('created', time() - 30 * 86400, '>=');
+    if ($section === 'nowosci') $query->condition($query->orConditionGroup()->condition('created', time() - 30 * 86400, '>=')->condition('field_is_new', 1));
     else $query->condition($section === 'promocje' ? 'field_is_promotion' : 'field_is_recommended', 1);
     $ids = $query->sort('created', 'DESC')->pager(16)->execute();
     $cards = [];
     foreach ($storage->loadMultiple($ids) as $product) if ($data = Products::data($product, $cache)) $cards[] = ['type' => 'product', 'data' => $data];
-    $intros = ['nowosci' => 'Poznaj produkty dodane do katalogu w ostatnich 30 dniach.', 'promocje' => 'Aktualnie wyróżnione oferty promocyjne. Szczegóły cen i warunków znajdziesz na karcie produktu.', 'polecane' => 'Wybrane przez nas produkty z różnych działów. Sprawdź dostępność i dobierz rozwiązanie do swoich potrzeb.'];
+    $intros = ['nowosci' => 'Poznaj produkty dodane w ostatnich 30 dniach oraz pozycje wyróżnione jako nowości.', 'promocje' => 'Aktualnie wyróżnione oferty promocyjne. Szczegóły cen i warunków znajdziesz na karcie produktu.', 'polecane' => 'Wybrane przez nas produkty z różnych działów. Sprawdź dostępność i dobierz rozwiązanie do swoich potrzeb.'];
     return $this->page($section, $intros[$section], $cards, $cache, $section === 'promocje' ? 'Aktualnie nie ma opublikowanych ofert w tym dziale. Sprawdź polecane produkty lub zajrzyj do pełnego katalogu.' : 'Wkrótce pojawią się tu kolejne propozycje. Zobacz dostępne produkty w katalogu.');
   }
 }

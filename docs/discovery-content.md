@@ -21,7 +21,7 @@ uruchomienie skryptu konfiguracji nie nadpisuje ich treści.
 
 ## Kolekcje
 
-- `/nowosci`: opublikowane produkty dodane w ostatnich 30 dniach.
+- `/nowosci`: produkty dodane w ostatnich 30 dniach lub oznaczone jako **Nowość**.
 - `/promocje`: produkty oznaczone polem **Promocja**. Właściciel odpowiada
   za prawidłowe ceny, warunki i informacje o najniższej cenie przy obniżkach.
 - `/polecane`: produkty oznaczone polem **Polecany produkt** w sekcji
