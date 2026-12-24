@@ -1,17 +1,44 @@
 tv_discovery.articles:
-  path: '/{section}'
+  path: '/porownania'
   defaults:
     _controller: '\Drupal\tv_discovery\Controller\DiscoveryController::articles'
     _title_callback: '\Drupal\tv_discovery\Controller\DiscoveryController::title'
+    section: porownania
   requirements:
     _permission: 'access content'
-    section: 'porownania|poradniki'
+
+tv_discovery.guides:
+  path: '/poradniki'
+  defaults:
+    _controller: '\Drupal\tv_discovery\Controller\DiscoveryController::articles'
+    _title_callback: '\Drupal\tv_discovery\Controller\DiscoveryController::title'
+    section: poradniki
+  requirements:
+    _permission: 'access content'
 
 tv_discovery.collection:
-  path: '/{section}'
+  path: '/nowosci'
   defaults:
     _controller: '\Drupal\tv_discovery\Controller\DiscoveryController::collection'
     _title_callback: '\Drupal\tv_discovery\Controller\DiscoveryController::title'
+    section: nowosci
   requirements:
     _permission: 'access content'
-    section: 'nowosci|promocje|polecane'
+
+tv_discovery.promotions:
+  path: '/promocje'
+  defaults:
+    _controller: '\Drupal\tv_discovery\Controller\DiscoveryController::collection'
+    _title_callback: '\Drupal\tv_discovery\Controller\DiscoveryController::title'
+    section: promocje
+  requirements:
+    _permission: 'access content'
+
+tv_discovery.recommended:
+  path: '/polecane'
+  defaults:
+    _controller: '\Drupal\tv_discovery\Controller\DiscoveryController::collection'
+    _title_callback: '\Drupal\tv_discovery\Controller\DiscoveryController::title'
+    section: polecane
+  requirements:
+    _permission: 'access content'

@@ -75,7 +75,7 @@ function tavariva_them_preprocess_commerce_product(array &$variables): void {
 /** Product templates supply their own title. */
 function tavariva_them_preprocess_page(array &$variables): void {
   $variables['tv_dedicated_homepage'] = \Drupal::routeMatch()->getRouteName() === 'tv_merchandising.home';
-  if (in_array(\Drupal::routeMatch()->getRouteName(), ['tv_discovery.articles', 'tv_discovery.collection'], TRUE)) {
+  if (str_starts_with(\Drupal::routeMatch()->getRouteName() ?? '', 'tv_discovery.')) {
     unset($variables['page']['content']['tavariva_them_title'], $variables['page']['breadcrumb']);
   }
   if ($variables['tv_dedicated_homepage']) {
