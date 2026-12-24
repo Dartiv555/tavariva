@@ -1,0 +1,10 @@
+{{ attach_library('tv_discovery/discovery') }}
+<section class="tv-comparison" aria-labelledby="tv-comparison-heading"><h2 id="tv-comparison-heading">{{ 'Porównaj przed zakupem'|t }}</h2><p>{{ 'Ceny i dostępność pochodzą z aktualnego katalogu. Brak danych oznacza nieuzupełniony parametr.'|t }}</p>
+  <div class="tv-comparison__scroll" tabindex="0" role="region" aria-label="{{ 'Tabela porównania produktów — przewiń poziomo'|t }}">
+    <table><caption class="visually-hidden">{{ 'Porównanie wybranych produktów'|t }}</caption><thead><tr><th scope="col">{{ 'Cecha'|t }}</th>{% for product in products %}<th scope="col"><img src="{{ product.image }}" alt="" loading="lazy" width="180" height="140"><a href="{{ product.url }}">{{ product.title }}</a></th>{% endfor %}</tr></thead>
+      <tbody><tr><th scope="row">{{ 'Cena'|t }}</th>{% for product in products %}<td><strong>{{ product.price }}</strong></td>{% endfor %}</tr><tr><th scope="row">{{ 'Dostępność'|t }}</th>{% for product in products %}<td>{{ product.available ? 'Dostępny'|t : 'Obecnie niedostępny'|t }}</td>{% endfor %}</tr>
+      {% for row in rows %}<tr><th scope="row">{{ row.label }}</th>{% for value in row.values %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}
+      <tr><th scope="row">{{ 'Szczegóły i zakup'|t }}</th>{% for product in products %}<td><a class="tv-button" href="{{ product.url }}">{{ 'Zobacz produkt'|t }} →</a></td>{% endfor %}</tr></tbody>
+    </table>
+  </div>
+</section>

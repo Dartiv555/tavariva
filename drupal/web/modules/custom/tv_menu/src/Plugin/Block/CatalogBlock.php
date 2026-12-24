@@ -83,7 +83,8 @@ final class CatalogBlock extends BlockBase implements ContainerFactoryPluginInte
     $nativeItems = $build['#items'];
     $build['#items'] = \Drupal\tv_menu\CatalogPresentation::arrange($nativeItems);
 
-    $shortcuts = $this->buildMenu(self::SHORTCUTS, 1);
+    $discovery = $this->moduleHandler->moduleExists('tv_discovery');
+    $shortcuts = $this->buildMenu($discovery ? 'main' : self::SHORTCUTS, 1);
     CacheableMetadata::createFromRenderArray($build)
       ->merge(CacheableMetadata::createFromRenderArray($shortcuts))
       ->applyTo($build);
@@ -124,6 +125,7 @@ final class CatalogBlock extends BlockBase implements ContainerFactoryPluginInte
     unset($shortcut);
     $build['#department_shortcuts'] = array_filter(array_replace(array_fill_keys(self::QUICK_DEPARTMENTS, NULL), $department_shortcuts));
     $build['#department_shortcuts'] = \Drupal\tv_menu\CatalogPresentation::shortcuts($nativeItems) ?: $build['#department_shortcuts'];
+    if ($discovery) $build['#department_shortcuts'] = [];
     $build['#attached']['library'][] = 'tv_menu/navigation';
     return $build;
   }

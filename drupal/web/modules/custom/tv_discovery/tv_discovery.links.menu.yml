@@ -1,0 +1,7 @@
+tv_discovery.add_article:
+  title: 'Dodaj poradnik lub porównanie'
+  route_name: node.add
+  route_parameters:
+    node_type: tv_article
+  parent: system.admin_content
+  weight: 20

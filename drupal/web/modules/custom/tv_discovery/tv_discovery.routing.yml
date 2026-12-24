@@ -1,0 +1,17 @@
+tv_discovery.articles:
+  path: '/{section}'
+  defaults:
+    _controller: '\Drupal\tv_discovery\Controller\DiscoveryController::articles'
+    _title_callback: '\Drupal\tv_discovery\Controller\DiscoveryController::title'
+  requirements:
+    _permission: 'access content'
+    section: 'porownania|poradniki'
+
+tv_discovery.collection:
+  path: '/{section}'
+  defaults:
+    _controller: '\Drupal\tv_discovery\Controller\DiscoveryController::collection'
+    _title_callback: '\Drupal\tv_discovery\Controller\DiscoveryController::title'
+  requirements:
+    _permission: 'access content'
+    section: 'nowosci|promocje|polecane'

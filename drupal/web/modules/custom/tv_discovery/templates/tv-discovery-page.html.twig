@@ -1,0 +1,17 @@
+{{ attach_library('tv_discovery/discovery') }}
+<section class="tv-discovery">
+  <header class="tv-discovery__heading">{% if not nested %}<p class="tv-discovery__eyebrow">{{ 'WYBIERAJ Z TAVARIVA'|t }}</p>{% endif %}{% if nested %}<h2>{{ heading }}</h2>{% else %}<h1>{{ heading }}</h1>{% endif %}{% if intro %}<p>{{ intro }}</p>{% endif %}{{ admin_link }}</header>
+  {% if cards %}
+    <div class="tv-discovery__grid">
+      {% for card in cards %}{% set item = card.data %}
+        <article class="tv-discovery-card">
+          <a class="tv-discovery-card__image" href="{{ item.url }}" tabindex="-1" aria-hidden="true">{% if item.image %}<img src="{{ item.image }}" alt="" loading="lazy" decoding="async" width="640" height="480">{% else %}<span>{{ card.type == 'article' ? 'Poradnik Tavariva'|t : 'Tavariva' }}</span>{% endif %}</a>
+          <div class="tv-discovery-card__body"><p class="tv-discovery-card__kind">{{ item.kind|default('Z naszego katalogu'|t) }}</p><h2><a href="{{ item.url }}">{{ item.title }}</a></h2>{% if item.description %}<p>{{ item.description }}</p>{% endif %}
+            <div class="tv-discovery-card__action">{% if item.price %}<strong>{{ item.price }}</strong>{% endif %}<a class="tv-button" href="{{ item.url }}">{{ card.type == 'article' ? 'Czytaj i porównaj'|t : 'Zobacz produkt'|t }} <span aria-hidden="true">→</span></a></div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    {{ pager }}
+  {% elseif empty %}<div class="tv-discovery__empty"><p>{{ empty }}</p><a class="tv-button" href="{{ path('view.tavariva_catalog.page_1') }}">{{ 'Przejdź do katalogu'|t }} →</a></div>{% endif %}
+</section>

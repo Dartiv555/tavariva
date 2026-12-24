@@ -35,7 +35,7 @@ final class Products {
     return ['id' => $id, 'url' => $style ? $style->buildUrl($file->getFileUri()) : \Drupal::service('file_url_generator')->generateString($file->getFileUri())];
   }
 
-  public static function data(?Product $product, CacheableMetadata $cache): ?array {
+  public static function data(?Product $product, CacheableMetadata $cache, bool $requireStock = TRUE): ?array {
     if (!$product) { $cache->addCacheTags(['commerce_product_list']); return NULL; }
     $cache->addCacheableDependency($product);
     $access = $product->access('view', new AnonymousUserSession(), TRUE);
@@ -49,7 +49,9 @@ final class Products {
       $cache->addCacheableDependency($variant);
       $view = $variant->access('view', new AnonymousUserSession(), TRUE);
       $cache->addCacheableDependency($view);
-      if (!$variant->isPublished() || !$view->isAllowed() || !$variant->getPrice() || Stock::level($variant) < 1) continue;
+      if (!$variant->isPublished() || !$view->isAllowed() || !$variant->getPrice()) continue;
+      $stock = Stock::level($variant);
+      if ($requireStock && $stock < 1) continue;
       $mids = [];
       if ($variant->hasField('field_variant_image')) foreach ($variant->get('field_variant_image') as $item) $mids[] = (int) $item->target_id;
       if ($product->hasField('field_product_images')) foreach ($product->get('field_product_images') as $item) $mids[] = (int) $item->target_id;
@@ -58,7 +60,7 @@ final class Products {
       if (!$image) continue;
       $description = $product->hasField('field_short_description') ? (string) $product->get('field_short_description')->value : '';
       $description = mb_substr(trim(html_entity_decode(strip_tags($description), ENT_QUOTES, 'UTF-8')), 0, 170);
-      return ['id' => (int) $product->id(), 'uuid' => $product->uuid(), 'title' => $product->label(), 'description' => $description, 'image' => $image['url'], 'media_id' => $image['id'], 'url' => $product->toUrl()->setOption('query', ['v' => $variant->id()])->toString(), 'price' => \Drupal::service('commerce_price.currency_formatter')->format($variant->getPrice()->getNumber(), $variant->getPrice()->getCurrencyCode())];
+      return ['id' => (int) $product->id(), 'variation_id' => (int) $variant->id(), 'available' => $stock > 0, 'uuid' => $product->uuid(), 'title' => $product->label(), 'description' => $description, 'image' => $image['url'], 'media_id' => $image['id'], 'url' => $product->toUrl()->setOption('query', ['v' => $variant->id()])->toString(), 'price' => \Drupal::service('commerce_price.currency_formatter')->format($variant->getPrice()->getNumber(), $variant->getPrice()->getCurrencyCode())];
     }
     return NULL;
   }

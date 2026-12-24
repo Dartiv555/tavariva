@@ -1,0 +1,7 @@
+discovery:
+  version: 1.0.0
+  css:
+    theme:
+      css/discovery.css: {}
+  dependencies:
+    - tavariva_them/products

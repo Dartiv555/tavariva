@@ -1,0 +1,11 @@
+name: Tavariva — poradniki i porównania
+type: module
+description: Menu zakupowe, wpisy blogowe, porównania i kolekcje produktów.
+package: Tavariva
+core_version_requirement: ^11.5 || ^12
+dependencies:
+  - tv_catalog:tv_catalog
+  - tv_content:tv_content
+  - tv_merchandising:tv_merchandising
+  - drupal:menu_link_content
+  - drupal:options

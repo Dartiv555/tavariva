@@ -1,0 +1,21 @@
+<?php
+
+function tv_discovery_theme(): array {
+  return [
+    'tv_discovery_page' => ['variables' => ['heading' => '', 'intro' => '', 'cards' => [], 'pager' => [], 'empty' => '', 'admin_link' => [], 'nested' => FALSE]],
+    'tv_product_comparison' => ['variables' => ['products' => [], 'rows' => []]],
+  ];
+}
+
+/** Place live catalogue comparisons below the native article content. */
+function tv_discovery_node_view_alter(array &$build, $node, $display): void {
+  if ($node->bundle() !== 'tv_article' || ($build['#view_mode'] ?? '') === 'teaser') return;
+  $build['#attached']['library'][] = 'tv_discovery/discovery';
+  if ($node->get('field_article_image')->access('view') && ($mid = $node->get('field_article_image')->target_id)) {
+    $cache = new \Drupal\Core\Cache\CacheableMetadata();
+    if ($image = \Drupal\tv_merchandising\Products::media((int) $mid, $cache)) $build['tv_cover'] = ['#type' => 'html_tag', '#tag' => 'img', '#attributes' => ['src' => $image['url'], 'alt' => '', 'class' => ['tv-article__cover'], 'width' => 960, 'height' => 720], '#weight' => -20];
+    \Drupal\Core\Cache\CacheableMetadata::createFromRenderArray($build)->merge($cache)->applyTo($build);
+  }
+  unset($build['field_article_kind']);
+  $build['field_article_products'] = \Drupal\tv_discovery\Comparison::build($node) + ['#weight' => 20];
+}

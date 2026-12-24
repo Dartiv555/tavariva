@@ -56,7 +56,7 @@ final class ProductEditor {
       'tv_publication' => ['status', 'langcode', 'visibility_settings'],
       'tv_editor_author' => ['uid', 'created'],
       'tv_editor_sidebar' => ['path_settings', 'simple_sitemap'],
-      'tv_editor_labels' => ['field_is_new', 'field_is_promotion', 'field_is_best_price', 'field_is_limited'],
+      'tv_editor_labels' => ['field_is_new', 'field_is_promotion', 'field_is_best_price', 'field_is_limited', 'field_is_recommended'],
     ];
     foreach ($map as $group => $fields) {
       foreach ($fields as $order => $field) {

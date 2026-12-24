@@ -1,0 +1,6 @@
+<?php
+
+/** Create native, editable content structures. Demo content is opt-in. */
+function tv_discovery_install(): void {
+  if (!\Drupal::service('config.installer')->isSyncing()) \Drupal\tv_discovery\Setup::install();
+}

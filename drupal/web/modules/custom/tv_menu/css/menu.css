@@ -198,3 +198,9 @@
   .tv-menu--desktop .tv-menu__department--featured { display: block; }
   .tv-menu--desktop .tv-menu__feature { display: none; }
 }
+@media (max-width: 63.999rem) {
+  .tv-menu--enhanced .tv-menu__quick { display: flex; flex-wrap: nowrap; flex: 1 1 100%; max-width: 100%; min-width: 0; overflow-x: auto; gap: 1.1rem; padding-block: .4rem .65rem; scrollbar-width: thin; }
+  .tv-menu__quick .tv-menu__shortcut { flex: 0 0 auto; }
+  .tv-menu__quick a { display: inline-flex; align-items: center; min-height: 40px; }
+  .tv-menu__bar { gap: .3rem 1rem; }
+}
