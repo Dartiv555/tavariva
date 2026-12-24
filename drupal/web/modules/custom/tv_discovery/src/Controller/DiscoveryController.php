@@ -22,7 +22,7 @@ final class DiscoveryController extends ControllerBase {
     $kind = $section === 'porownania' ? 'comparison' : 'guide';
     $cache = (new CacheableMetadata())->addCacheTags(['node_list:tv_article', 'media_list', 'commerce_product_list', 'commerce_product_variation_list'])->addCacheContexts(['user.node_grants:view']);
     $storage = $this->entityTypeManager()->getStorage('node');
-    $ids = $storage->getQuery()->accessCheck(TRUE)->condition('type', 'tv_article')->condition('status', 1)->condition('field_article_kind', $kind)->sort('created', 'DESC')->pager(9)->execute();
+    $ids = $storage->getQuery()->accessCheck(TRUE)->condition('type', 'tv_article')->condition('status', 1)->condition('field_article_kind', $kind)->sort('created', 'DESC')->sort('nid', 'DESC')->pager(9)->execute();
     $cards = [];
     foreach ($storage->loadMultiple($ids) as $node) {
       $cache->addCacheableDependency($node);
@@ -43,7 +43,7 @@ final class DiscoveryController extends ControllerBase {
     $query = $storage->getQuery()->accessCheck(TRUE)->condition('type', 'default')->condition('status', 1)->condition('variations.entity.status', 1)->condition('variations.entity.field_stock_quantity', 0, '>');
     if ($section === 'nowosci') $query->condition($query->orConditionGroup()->condition('created', time() - 30 * 86400, '>=')->condition('field_is_new', 1));
     else $query->condition($section === 'promocje' ? 'field_is_promotion' : 'field_is_recommended', 1);
-    $ids = $query->sort('created', 'DESC')->pager(16)->execute();
+    $ids = $query->sort('created', 'DESC')->sort('product_id', 'DESC')->pager(16)->execute();
     $cards = [];
     foreach ($storage->loadMultiple($ids) as $product) if ($data = Products::data($product, $cache)) $cards[] = ['type' => 'product', 'data' => $data];
     $intros = ['nowosci' => 'Poznaj produkty dodane w ostatnich 30 dniach oraz pozycje wyróżnione jako nowości.', 'promocje' => 'Aktualnie wyróżnione oferty promocyjne. Szczegóły cen i warunków znajdziesz na karcie produktu.', 'polecane' => 'Wybrane przez nas produkty z różnych działów. Sprawdź dostępność i dobierz rozwiązanie do swoich potrzeb.'];
